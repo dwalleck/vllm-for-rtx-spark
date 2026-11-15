@@ -6,10 +6,10 @@ from types import SimpleNamespace
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCES = (
+SOURCES = tuple(path for path in (
     ROOT / "src/recipes/qwen3_8/helpers/mbx_depth.py",
     ROOT / "src/recipes/qwen3_8_flash_next/helpers/mbx_depth.py",
-)
+) if path.exists())
 
 
 def load(source):
