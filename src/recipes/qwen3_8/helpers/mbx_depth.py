@@ -67,6 +67,12 @@ def validate_recipe_domain(config, *, world_size):
 
 
 def _apply(config):
+    if str(config.get('mode', 'off')).lower() == 'off':
+        D.mode = 'off'
+        D.active = False
+        D.on = False
+        log.info('mbx depth: off (fixed K=%d)', getattr(D, 'K', 0))
+        return
     group = _tp()
     validate_recipe_domain(config, world_size=1 if group is None else group.world_size)
     return _apply_dynamic_original_region(config)
@@ -442,6 +448,9 @@ def init(speculator):
         D.mode = 'off'
         D.max = K
         _cfg(sync=True)
+        if D.mode == 'off':
+            D.on = False
+            return
         D.ring = _lib().mbx_d_ring()
         D.depth = [_lib().mbx_d_start()] * R
         D.own = torch.full((R,), _lib().mbx_d_start(), dtype=torch.int32, device=device)
