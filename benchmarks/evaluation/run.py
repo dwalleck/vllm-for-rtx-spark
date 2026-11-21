@@ -1,0 +1,111 @@
+"""Command-line report contract for the open-source replacement evaluation."""
+
+import argparse
+import json
+from pathlib import Path
+import sys
+from typing import Literal, TypedDict
+
+
+CHECK_NAMES = ("csf", "ple", "loader", "windows-build", "stripped-artifacts", "baseline", "basalt")
+
+
+class Evidence(TypedDict):
+    name: str
+    sha256: str
+
+
+class FailureReason(TypedDict):
+    code: str
+    message: str
+
+
+class CheckResult(TypedDict):
+    check: str
+    status: Literal["pass", "fail", "inconclusive", "not_run"]
+    evidence: list[Evidence]
+    candidate_version: dict[str, str] | None
+    failure_reason: FailureReason | None
+
+
+def unique_keys(pairs: list[tuple[str, object]]) -> dict[str, object]:
+    fields = dict(pairs)
+    if len(fields) != len(pairs):
+        raise ValueError("Duplicate JSON key")
+    return fields
+
+
+def load_pins(path: Path) -> tuple[dict[str, object], FailureReason | None]:
+    try:
+        pins = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_keys)
+    except OSError:
+        return {}, {"code": "pin_file_unreadable", "message": "Could not read the candidate pin file."}
+    except (ValueError, RecursionError):
+        return {}, {
+            "code": "pin_file_invalid",
+            "message": "The candidate pin file is not valid UTF-8 JSON with unique keys.",
+        }
+    if not isinstance(pins, dict) or any(name not in CHECK_NAMES for name in pins):
+        return {}, {
+            "code": "pin_file_invalid",
+            "message": "The candidate pin file must be an object keyed by check name.",
+        }
+    return pins, None
+
+
+def evaluate(check: str, pins: dict[str, object], pin_error: FailureReason | None) -> CheckResult:
+    result: CheckResult = {
+        "check": check,
+        "status": "not_run",
+        "evidence": [],
+        "candidate_version": None,
+        "failure_reason": {
+            "code": "adapter_not_available",
+            "message": "No adapter is available for this check.",
+        },
+    }
+    if pin_error is not None:
+        result["status"] = "fail"
+        result["failure_reason"] = pin_error
+    elif check in pins:
+        pin = pins[check]
+        if not isinstance(pin, dict) or not pin or any(
+            not key.strip() or not isinstance(value, str) or not value.strip()
+            for key, value in pin.items()
+        ):
+            result["status"] = "fail"
+            result["failure_reason"] = {
+                "code": "candidate_version_invalid",
+                "message": "A candidate pin must be a nonempty object with nonblank string keys and values.",
+            }
+        else:
+            result["candidate_version"] = pin
+    return result
+
+
+def summarize(checks: list[CheckResult]) -> tuple[str, int]:
+    if any(check["status"] == "fail" for check in checks):
+        return "fail", 1
+    if checks and all(check["status"] == "pass" for check in checks):
+        return "pass", 0
+    return "inconclusive", 3
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+    parser.add_argument("--check", action="append", choices=CHECK_NAMES,
+                        help="Select a check (repeatable; default: all checks).")
+    parser.add_argument("--pins", type=Path, help="Optional JSON file of candidate pins keyed by check name.")
+    args = parser.parse_args()
+
+    selected = set(args.check or CHECK_NAMES)
+    pins, pin_error = load_pins(args.pins) if args.pins is not None else ({}, None)
+    checks = [evaluate(name, pins, pin_error) for name in CHECK_NAMES if name in selected]
+    status, exit_code = summarize(checks)
+    report = {"schema_version": 1, "status": status, "checks": checks}
+    sys.stdout.buffer.write((json.dumps(report, indent=2, sort_keys=True) + "\n").encode("utf-8"))
+    return exit_code
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

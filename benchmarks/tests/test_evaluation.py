@@ -1,0 +1,120 @@
+"""Exercise the evaluation report through the CLI, without running any candidate."""
+
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+
+
+HARNESS = Path(__file__).resolve().parents[1] / "evaluation" / "run.py"
+CHECK_NAMES = ["csf", "ple", "loader", "windows-build", "stripped-artifacts", "baseline", "basalt"]
+NOT_RUN = {"code": "adapter_not_available", "message": "No adapter is available for this check."}
+
+
+class EvaluationCliTests(unittest.TestCase):
+    def run_cli(self, *arguments):
+        return subprocess.run(
+            [sys.executable, str(HARNESS), *map(str, arguments)],
+            capture_output=True, check=False, timeout=10,
+        )
+
+    def report(self, result, exit_code):
+        self.assertEqual(result.returncode, exit_code, result.stderr.decode(errors="replace"))
+        self.assertEqual(result.stderr, b"")
+        return json.loads(result.stdout)
+
+    def test_default_reports_all_seven_checks_as_not_run(self):
+        result = self.run_cli()
+        self.assertEqual(self.report(result, 3), {
+            "schema_version": 1,
+            "status": "inconclusive",
+            "checks": [{
+                "check": name,
+                "status": "not_run",
+                "evidence": [],
+                "candidate_version": None,
+                "failure_reason": NOT_RUN,
+            } for name in CHECK_NAMES],
+        })
+        self.assertEqual(result.stdout, self.run_cli().stdout)
+
+    def test_selected_checks_preserve_pins_in_canonical_order_without_passing(self):
+        with tempfile.TemporaryDirectory() as directory:
+            pins = Path(directory) / "candidate pins.json"
+            basalt = {
+                "commit": "ed32974855fed0273e84d03ac5e439f047527ea3a",
+                "model_pack_sha256": "06ed3577114cbe8bae972d6f0e45792483763056010d136ba5b255cb05718dc0c",
+            }
+            pins.write_text(json.dumps({"basalt": basalt, "csf": {"release": "0.7.5"}}), encoding="utf-8")
+            result = self.run_cli("--check", "basalt", "--check", "csf", "--check", "csf", "--pins", pins)
+            reordered = self.run_cli("--pins", pins, "--check", "csf", "--check", "basalt")
+
+        report = self.report(result, 3)
+        self.assertEqual(report["status"], "inconclusive")
+        self.assertEqual(report["checks"], [{
+            "check": name,
+            "status": "not_run",
+            "evidence": [],
+            "candidate_version": pin,
+            "failure_reason": NOT_RUN,
+        } for name, pin in [("csf", {"release": "0.7.5"}), ("basalt", basalt)]])
+        self.assertEqual(result.stdout, reordered.stdout)
+
+    def test_malformed_pin_for_a_selected_check_fails_without_masking_unrun_checks(self):
+        with tempfile.TemporaryDirectory() as directory:
+            pins = Path(directory) / "pins.json"
+            pins.write_text('{"csf": {"release": null}, "ple": {"release": "0.7.5"}}', encoding="utf-8")
+            result = self.run_cli("--check", "csf", "--check", "ple", "--pins", pins)
+
+        report = self.report(result, 1)
+        self.assertEqual(report["status"], "fail")
+        self.assertEqual(report["checks"], [{
+            "check": "csf",
+            "status": "fail",
+            "evidence": [],
+            "candidate_version": None,
+            "failure_reason": {
+                "code": "candidate_version_invalid",
+                "message": "A candidate pin must be a nonempty object with nonblank string keys and values.",
+            },
+        }, {
+            "check": "ple",
+            "status": "not_run",
+            "evidence": [],
+            "candidate_version": {"release": "0.7.5"},
+            "failure_reason": NOT_RUN,
+        }])
+
+    def test_unreadable_or_invalid_pin_file_produces_structured_failure(self):
+        with tempfile.TemporaryDirectory() as directory:
+            pins = Path(directory) / "pins.json"
+            cases = (
+                (None, "pin_file_unreadable"),
+                (b"\xff", "pin_file_invalid"),
+                (b"{", "pin_file_invalid"),
+                (b"[]", "pin_file_invalid"),
+                (b'{"windows": {"release": "0.7.5"}}', "pin_file_invalid"),
+                (b'{"csf": {"release": "0.7.5", "release": "0.7.6"}}', "pin_file_invalid"),
+            )
+            for contents, code in cases:
+                with self.subTest(contents=contents):
+                    if contents is not None:
+                        pins.write_bytes(contents)
+                    report = self.report(self.run_cli("--check", "baseline", "--pins", pins), 1)
+                    self.assertEqual(report["status"], "fail")
+                    self.assertEqual(len(report["checks"]), 1)
+                    check = report["checks"][0]
+                    self.assertEqual(check["check"], "baseline")
+                    self.assertEqual(check["status"], "fail")
+                    self.assertEqual(check["evidence"], [])
+                    self.assertIsNone(check["candidate_version"])
+                    self.assertEqual(check["failure_reason"]["code"], code)
+                    self.assertTrue(check["failure_reason"]["message"])
+
+    def test_unknown_check_is_a_usage_error_not_an_evaluation_result(self):
+        result = self.run_cli("--check", "unknown")
+        self.assertEqual(result.returncode, 2)
+        self.assertEqual(result.stdout, b"")
+        self.assertIn(b"invalid choice", result.stderr)

@@ -4,6 +4,7 @@ Reproduce the performance tables in the [main README](../README.md). Run command
 
 | Directory | Contents |
 |---|---|
+| [evaluation/](evaluation/) | Open-source replacement evaluation harness |
 | [throughput/](throughput/) | Workload runner and fixed prompts |
 | [reference/](reference/README.md) | NVIDIA reference benchmarks and upstream tools |
 | [tests/](tests/) | Offline runner tests |
@@ -33,6 +34,45 @@ Sampling uses temperature 1, top-p 0.95, thinking off and natural EOS. Other sam
 Throughput is the number of output token IDs received inside each window divided by 20 seconds, averaged across both runs. Warmup and tokens received after the window are excluded; concurrency 16 reports aggregate throughput. The runner requires SSE token IDs and matching completion usage.
 
 JSON uses schema-constrained generation. Only EOS-complete JSON responses are checked against the schema; capped responses are marked incomplete. Throughput is not a correctness score. Settings, prompts, streams and per-request results are saved in the output directory.
+
+## Open-source replacement evaluation
+
+Run from the repository root. The harness uses only the Python standard library and
+does not start a server or send requests.
+
+```powershell
+$Py = (uv python find --no-python-downloads 3.13).Trim()
+& $Py benchmarks/evaluation/run.py
+& $Py benchmarks/evaluation/run.py --check csf --check ple --pins candidate-pins.json > report.json
+```
+
+Omit `--check` to select all checks: `csf`, `ple`, `loader`, `windows-build`,
+`stripped-artifacts`, `baseline`, and `basalt`. Repeat `--check` to select a subset.
+Reports list each selected check once, in the order above.
+
+The optional `--pins` file is a UTF-8 JSON object keyed by check name. Each entry is a
+nonempty object of nonblank string keys and values, such as `{"csf": {"release": "0.7.5"}}`.
+Use separate fields for revisions and artifact digests (for example, Basalt's `commit`
+and `model_pack_sha256`). The harness records supplied pins for selected checks; it
+does not resolve or verify candidates. Omitted pins are reported as `null`. Malformed
+pin entries fail their selected checks; an unreadable or invalid file fails all
+selected checks. These input failures do not indicate candidate incompatibility.
+
+An evaluation writes one UTF-8 JSON report to stdout. Version 1 has `schema_version`,
+overall `status`, and a `checks` array. Each entry has a `check` name, `status`
+(`pass`, `fail`, `inconclusive`, or `not_run`), `evidence` (an array of records with
+`name` and lowercase hex `sha256`), `candidate_version`, and `failure_reason`.
+`failure_reason` is `null` on pass; otherwise its `code` is machine-readable and its
+`message` explains the result.
+
+| Exit code | Report status | Meaning |
+|---|---|---|
+| 0 | `pass` | Every selected check passed. |
+| 1 | `fail` | At least one selected check failed, even if others did not run. |
+| 3 | `inconclusive` | No check failed, but at least one was inconclusive or did not run. |
+
+Invalid CLI arguments exit 2 with a usage error and no report. There are no evaluation
+adapters yet, so valid inputs produce `not_run` entries with empty evidence, never a pass.
 
 ## NVIDIA reference
 
