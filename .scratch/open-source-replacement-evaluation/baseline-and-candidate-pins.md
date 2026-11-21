@@ -1,14 +1,15 @@
 # Baseline and candidate pins
 
-Evidence date: 2026-11-21. This is ticket 01 evidence, not a serving or throughput result. `01-*` evidence filenames refer to the run's `evidence/` directory, beside the dated ticket handoff.
+Evidence date: 2026-11-21. This is ticket 01 evidence, not a serving or throughput result. The [portable replay inputs](baseline-replay/) are committed here. `01-*` filenames mentioned below identify the original run's external logs, not replay prerequisites.
 
 ## Baseline source manifest
 
 | Input | Immutable identity |
 |---|---|
 | Windows ARM64 port snapshot | `39953840fc8d4ff751996cf4a99882089e600d70`, Git tree `a787318951afd48b84b43cd35c8d608d8ddfc2ab` |
-| Cached `origin/main` at kickoff | `8b8a427a4022603df01a625d7dd0c9fb590e9e93`; not fetched or merged for this build |
-| Local depth changes above that base | `1a82ca43158f6ded4360c4cf84d9f0dede1c1780` (fixed-K off mode), `efbfd32d1f166c4c16807be3dbedc77dd14467a4` (tests of both helper copies) |
+| Common ancestor of the port snapshot and cached `origin/main` | `a333935f01a21e4a0fabf257cbefc4286f031fd6` (`git merge-base`) |
+| Cached `origin/main` at kickoff | `8b8a427a4022603df01a625d7dd0c9fb590e9e93`, on a separate line of history; not fetched or merged for this build |
+| Snapshot ancestry from the common ancestor | `a333935f01a21e4a0fabf257cbefc4286f031fd6` → `1a82ca43158f6ded4360c4cf84d9f0dede1c1780` (fixed-K off mode) → `efbfd32d1f166c4c16807be3dbedc77dd14467a4` (tests of both helper copies) → `39953840fc8d4ff751996cf4a99882089e600d70` (captured working-tree inputs) |
 | vLLM upstream | [`v0.32.0` source commit](https://github.com/vllm-project/vllm/commit/5df63a7203cdb9328d824a27b682e77c7b9928be) `5df63a7203cdb9328d824a27b682e77c7b9928be` |
 | Patch/copy manifest and vendor provenance | `patches/vllm/manifest.json` (Git blob `ca4360eef50adf0085dc84866a03a40a8f8e2ef1`); `sources.lock.json` (Git blob `724f80b4fb777ed5604a785091531198ae52b7aa`) |
 | Registered recipe for `qwen3.8-flash-next` | `src/recipes/qwen3_8/` (Git tree `26f73b186390b7749971776af5b1daac47384263`), `assets/recipes/qwen3_8/` |
@@ -20,16 +21,29 @@ Evidence date: 2026-11-21. This is ticket 01 evidence, not a serving or throughp
 
 The build used native PowerShell 7.7.0, uv 0.13.7, ARM64 CPython 3.13.18, VS 2022 Community 17.14.45 with native host/target ARM64 (`cl` 19.44.35230, MSVC tools 14.44.35207, Windows SDK 10.0.22621.0), and CMake 4.4.4 / Ninja 1.13.2 from the isolated Python environment. The 104 dependencies resolved from the snapshot's runtime, vendor and build requirements (not the existing serving environment); see `01-build-dependencies.log` and `01-build-environment.txt`. The environment includes torch `2.14.0+cu134`, torchvision `0.29.0+cu134`, triton-windows `3.8.0.post29` and FlashAttention `2.8.4+cu13torch2.14`. The vLLM core extensions are built in Release mode with MSVC, `121a-real` / `12.1a`, external kernels disabled, and a two-job build. The resulting wheel is expected to bundle the checked-in native/kernel assets as inputs; it is not proof that the closed artifacts were removed or rebuilt.
 
-From the pinned port root, the dependency environment was prepared with:
+### Portable replay
+
+Use native ARM64 PowerShell, Git, uv with a locally available ARM64 CPython 3.13.18, and Visual Studio 2022 with ARM64-hosted MSVC 14.44.35207 and Windows SDK 10.0.22621.0. Allow several GB of disk space and network access to GitHub, PyPI, and NVIDIA. From the repository root containing this evidence, choose an existing short directory outside Git checkouts; both paths below must be new:
 
 ```powershell
-$Work = 'C:/Users/dwall/sb01'
-$BasePy = (uv python find --no-python-downloads 3.13).Trim()
-uv venv --python $BasePy --no-python-downloads "$Work/venv"
-$Py = "$Work/venv/Scripts/python.exe"
-uv pip install --python $Py --only-binary ':all:' --index-strategy unsafe-best-match -r requirements/runtime.txt -r requirements/vendor.txt -r requirements/build.txt
-& $BasePy -B -u scripts/build_vllm.py prepare --source-dir "$Work/src"
+$Parent = Read-Host 'Existing short work directory outside all checkouts'
+$PortWorktree = Join-Path $Parent 'spark-01-port'
+$WorkDirectory = Join-Path $Parent 'spark-01-build'
+$Replay = (Resolve-Path '.scratch/open-source-replacement-evaluation/baseline-replay/replay.ps1').Path
+git -c core.longpaths=true worktree add --detach $PortWorktree 39953840fc8d4ff751996cf4a99882089e600d70
+if ($LASTEXITCODE -ne 0) { throw 'Could not create the pinned port worktree' }
+pwsh -NoProfile -File $Replay -PortWorktree $PortWorktree -WorkDirectory $WorkDirectory
 ```
+
+The [replay script](baseline-replay/replay.ps1) installs the [104 resolved package pins](baseline-replay/requirements-win-arm64.txt), selects native ARM64 MSVC/SDK, and assembles CUDA 13.4.3 from the [19 pinned archives](baseline-replay/cuda-13.4.3-win-arm64.csv). A complete existing archive set can be passed with `-CudaArchiveDirectory`; files there are read-only inputs and are checked before extraction. Pass `-VisualStudioPath` to choose a specific installation. Pass `-PrepareOnly` with a separate fresh output directory to exercise toolchain and dependency setup and clean upstream source preparation without compiling. No mode requires the original run directory.
+
+The replay normalizes the isolated Python executable to forward slashes in-process, enters the unmodified pinned `scripts/build_vllm.py` via `runpy`, and sets `CUDA_VISIBLE_DEVICES=-1`. Its `build --jobs 2` fetches upstream anew, uses separate source/build/output directories, and compiles both extensions. It checks the resolved CUTLASS commit and runs that worktree's offline `scripts/check_wheels.py` on the new wheel; logs, validation JSON and SHA-256 are written to the new work directory. Compare with the [historical receipt](baseline-replay/historical-build.json) for provenance and the observed artifact digest; path changes may change compiled bytes, so the replay records the new digest rather than claiming a byte-identical rebuild.
+
+The portable script's `-PrepareOnly` path passed on the original ARM64 host with a new detached port worktree and new output directory: 104 packages matched the resolved set, all 19 cached CUDA archives passed integrity checks and were extracted anew, native nvcc 13.4.92 and MSVC/SDK checks passed, and the freshly prepared upstream receipt matched. Existing output and output nested in the source checkout were rejected. No second compilation or wheel was produced to verify the replay; the successful wheel below came from the recorded historical invocation.
+
+### Historical run
+
+The commands below describe the original run's locations and attempts. They are not portable replay inputs.
 
 The existing user-local CUDA Toolkit was `13.4.1` (nvcc `13.4.59`), not the manifest's `13.4.92`. The first diagnostic invoked the unmodified `build_vllm.py` directly after entering the same Visual Studio environment as `scripts/build-vllm.ps1`, to pass `--build-dir` (not exposed by the PowerShell wrapper). It used `--jobs 2 --source-dir C:/Users/dwall/sb01/src --build-dir C:/Users/dwall/sb01/b --output C:/Users/dwall/sb01/dist`. It exited 1 during CMake configure at `cmake/utils.cmake:6`: `Invalid character escape '\U'` in the Windows `-DVLLM_PYTHON_EXECUTABLE` path with policy CMP0219 unset. `01-baseline-build.log` preserves the error and command.
 
@@ -37,15 +51,7 @@ The `-NormalizePythonPath` diagnostic used a new out-of-tree build directory (`b
 
 The acceptance build uses NVIDIA's [CUDA Toolkit 13.4.3 redistributable manifest](https://developer.download.nvidia.com/compute/cuda/redist/redistrib_13.4.3.json), which pins the native Windows ARM64 nvcc and cudart at `13.4.92`. `01-assemble-cuda.ps1` assembled 19 components at `C:/Users/dwall/sb01/cuda-13.4.3` after checking each archive size and SHA-256 against that manifest. In particular, the nvcc archive SHA-256 is `8ca6e46052dba9e1a3e72d071ce83079e7edf70020f94eac54de55689b0d2141`; see `01-cuda-13.4.3-assembly.log` for all component digests. No toolkit, driver, or system settings were changed globally.
 
-Run `pwsh -NoProfile -File <run>/evidence/01-build.ps1 -PinnedToolkit`. This enters native ARM64 VS, makes the verified CUDA root explicit via `CUDA_PATH`, `CUDA_HOME`, `CUDAToolkit_ROOT` and `PATH`, normalizes the interpreter path as above, and invokes the pinned build script with `--jobs 2 --source-dir C:/Users/dwall/sb01/src-pinned --build-dir C:/Users/dwall/sb01/b-pinned --output C:/Users/dwall/sb01/dist-pinned`. All three directories must be absent before it starts; the script fetches the locked vLLM commit anew. CUDA devices are hidden during the build. The run log is `01-baseline-build-pinned.log`.
-
-The exact Python entry from the replay script, after setting up the compiler environment above, is:
-
-```powershell
-$Port = 'C:/Users/dwall/repos/sp-eval-01'
-$Entry = 'import pathlib, runpy, sys; sys.executable = pathlib.Path(sys.executable).as_posix(); sys.argv.pop(0); runpy.run_path(sys.argv[0], run_name="__main__")'
-& $Py -B -u -c $Entry "$Port/scripts/build_vllm.py" build --jobs 2 --source-dir "$Work/src-pinned" --build-dir "$Work/b-pinned" --output "$Work/dist-pinned"
-```
+The original successful invocation was `pwsh -NoProfile -File <run>/evidence/01-build.ps1 -PinnedToolkit`. With its ARM64 VS environment and isolated CUDA root active, the script normalized `sys.executable` as above and passed `build --jobs 2 --source-dir C:/Users/dwall/sb01/src-pinned --build-dir C:/Users/dwall/sb01/b-pinned --output C:/Users/dwall/sb01/dist-pinned` to the pinned port's `scripts/build_vllm.py`. These three paths were absent when it started. `01-baseline-build-pinned.log` is the historical log.
 
 CMake selected CUDA `13.4.92` from the isolated toolkit, ARM64 MSVC `19.44.35230.0`, the isolated Torch package, and CUTLASS [`v4.7.1` at `cb4247394dd82148787aed73e5dc7cef33cbf862`](https://github.com/NVIDIA/cutlass/commit/cb4247394dd82148787aed73e5dc7cef33cbf862) before the build script's CUTLASS compatibility adjustment. The resolved compiler paths and CMake cache settings are in `01-pinned-cmake-dependencies.txt`; `01-pinned-upstream-source-receipt.json` records the fresh source preparation.
 
@@ -86,11 +92,11 @@ The actual host is an ASUS ProArt P16 H7607BA, Windows 11 Pro ARM64 (`10.0.28000
 
 Use the snapshot's `configs/qwen3.8-flash-next/gpu-96gb-draft-kv-bf16.yaml` (SHA-256 `42089047992c063c4156afa57f92eb211c3f8a4bc275be433b49705db82f2af5`): one API server, TP=PP=1, NVMe PLE, target FP8 KV, BF16 draft KV, 18,000,000,000-byte KV budget, 409,600 configured context, 16 sequences, prefix caching, HEAD2, and dynamic MTP depth 3–7. The profile sets the min to 3 and speculative tokens cap to 7; the registered `qwen3_8` asset sets `mode: dynamic`. Do not substitute DFlash2 or fixed-K mode.
 
-After installing the newly verified wheel and pinned runtime dependencies in `$ServeEnv`, and only with the run's GPU lock and approval, start from the pinned port root:
+After installing the newly verified wheel and pinned runtime dependencies in `$ServeEnv`, set `$ModelPath` to the pinned local checkpoint. The historical path was `C:/models/Qwen3.8-Flash-Next-FP4-Local`. Only with the run's GPU lock and approval, start from the pinned port root:
 
 ```powershell
 $env:CUDA_VISIBLE_DEVICES = '0'
-& "$ServeEnv/Scripts/vllm.exe" serve C:/models/Qwen3.8-Flash-Next-FP4-Local --config configs/qwen3.8-flash-next/gpu-96gb-draft-kv-bf16.yaml
+& "$ServeEnv/Scripts/vllm.exe" serve $ModelPath --config configs/qwen3.8-flash-next/gpu-96gb-draft-kv-bf16.yaml
 ```
 
 Confirm health, the served ID below from `/v1/models`, and a completion before measuring. In a second process, `$ClientPy` is a native ARM64 Python with `benchmarks/requirements.txt` installed and `$ResultDir` is a new directory under the run's evidence path:

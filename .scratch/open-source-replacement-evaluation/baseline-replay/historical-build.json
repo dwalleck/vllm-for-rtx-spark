@@ -1,0 +1,41 @@
+{
+  "port_commit": "39953840fc8d4ff751996cf4a99882089e600d70",
+  "port_tree": "a787318951afd48b84b43cd35c8d608d8ddfc2ab",
+  "source": {
+    "upstream": "https://github.com/vllm-project/vllm",
+    "commit": "5df63a7203cdb9328d824a27b682e77c7b9928be",
+    "copy_rules": 6,
+    "copied_files": 2041
+  },
+  "toolchain": {
+    "python": "3.13.18",
+    "visual_studio": "17.14.45",
+    "msvc_compiler": "19.44.35230",
+    "msvc_tools": "14.44.35207",
+    "windows_sdk": "10.0.22621.0",
+    "cmake": "4.4.4",
+    "ninja": "1.13.2",
+    "cuda_toolkit": "13.4.3",
+    "nvcc": "13.4.92",
+    "cutlass_commit": "cb4247394dd82148787aed73e5dc7cef33cbf862"
+  },
+  "started_at": "2026-11-21T00:43:23.1229550-06:00",
+  "finished_at": "2026-11-21T01:04:36.7039581-06:00",
+  "build_exit": 0,
+  "wheel": "vllm-0.32.0+rtx_spark.0.1.3-cp313-cp313-win_arm64.whl",
+  "wheel_bytes": 80044960,
+  "wheel_sha256": "58e51e75bbe45792a6590eb0c3eba80d087fa14345e43409f9a0683378ada7de",
+  "native_extensions_recompiled": {
+    "vllm/_C_stable_libtorch.pyd": "AA64",
+    "vllm/_moe_C_stable_libtorch.pyd": "AA64"
+  },
+  "offline_check": {
+    "status": "passed_windows_arm64_release_wheel",
+    "zip_crc": true,
+    "record": true,
+    "files": 8020,
+    "packages_installed": false,
+    "native_libraries_loaded": false,
+    "gpu_executed": false
+  }
+}
