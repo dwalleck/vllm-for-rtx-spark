@@ -10,6 +10,13 @@
     "commit": "8d36258ed111619ec40186c28bbb22f1c2c8c23f",
     "image_digest": "sha256:ed5df971ee2ffada90d8801609fbfe7ee21088f8964ae2b28d6d8cddae52945f"
   },
+  "recover_ssm": {
+    "repository": "https://github.com/vllm-project/vllm",
+    "pull_request": 58863,
+    "upstream_status": "open-unmerged",
+    "head_at_investigation": "3694757f68bc9dc82f29be876a9de4c4da2b051a",
+    "scope": "RecoverSSM for Qwen GDN and the PLE short conv; local GDN/PLE adaptations, image base files sha256-checked"
+  },
   "csf": {
     "implementation": "original-cubin"
   },

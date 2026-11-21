@@ -2,6 +2,9 @@
 
 - vLLM 0.32.0: Apache-2.0. Selected Windows build and compatibility changes from SystemPanic/vllm-windows are incorporated in the patches. Builds start from upstream vLLM; the SystemPanic repository is not a separate install dependency. Revisions are recorded in `patches/vllm/manifest.json` and `sources.lock.json`.
 - Qwen3.8 integration is based on myllmbox/qwen38-flash-next-recipe v5.3.1 and its pinned image. Original notices accompany the reused files.
+- The optional drafter re-quantization (`mbx_opt_quant.py`) and two-stage draft head (`mbx_draft_head2.py`) are from Alssndr0's `qwen38-flash-next-recipe` fork, Apache-2.0. The original headers with the repository URL are retained in those files.
+- The optional FP8 side-layer dispatch (`vllm_fp8_hybrid.py`) is from `azampatti/Qwen3.8-Flash-Next-Int4-FAST` (`mods/flashnext-int4-b12x`), a port of `Saren-Arterius/spark-dflash-hybrid-fp8`, MIT. The original header is retained in the file.
+- The RecoverSSM files (`gdn_recoverssm.py`, `ple_recoverssm.py`, `mamba/ops/recoverssm.py`, `recoverssm_utils.py`, `gdn/recoverssm_gdn.py`) adapt the open, unmerged `vllm-project/vllm` PR #58863 by @jschmied, Apache-2.0, with local GDN/PLE adaptations. The original vLLM SPDX headers are retained; the PR was open as of 14 November 2026.
 - The CSF SM121a GPU object is the original object extracted from the recipe's `libmbx_marlin_csf.so`. It is bundled unchanged; its CUDA kernel source is not included. The Windows host code is included.
 - b12x sources and policies retain their original Apache-2.0 notices. CuTe-generated kernels and NVIDIA DSL sources retain their separate notices; the compiler is a build dependency and is not bundled.
 - The added kernel sources are ordinary files under `third_party/vllm-kernels/`, recovered from the pinned recipe image. Their original source notices are preserved.
