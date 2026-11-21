@@ -1,0 +1,924 @@
+{
+  "candidate_version": {
+    "commit": "9aa920602276537b27e017a762a71e3437fc7f0d",
+    "release": "0.7.5",
+    "source_sha256": "fffca3596dbcf7baebe4629a7209242b6b3d5e34f05e3a59a7730f0b135c92be"
+  },
+  "capability": [
+    12,
+    1
+  ],
+  "check": "csf",
+  "checkpoint_index_sha256": "5fa166bbb1cf25adda455117563efa72a2072272001f459eedece131ffc913e1",
+  "checkpoint_revision": "b9ce18a6887e18c089fdea8509a33e63429a3300",
+  "completed_passes": 2,
+  "cuda": "13.0",
+  "cutlass": "4.8.1",
+  "failure_reason": null,
+  "gpu": "NVIDIA RTX Spark N1X (6144-core Blackwell RTX GPU)",
+  "mapped_library_basenames": [
+    "_C.cpython-312-aarch64-linux-gnu.so",
+    "_asyncio.cpython-312-aarch64-linux-gnu.so",
+    "_bisect.cpython-312-aarch64-linux-gnu.so",
+    "_blake2.cpython-312-aarch64-linux-gnu.so",
+    "_bounded_integers.cpython-312-aarch64-linux-gnu.so",
+    "_bz2.cpython-312-aarch64-linux-gnu.so",
+    "_common.cpython-312-aarch64-linux-gnu.so",
+    "_contextvars.cpython-312-aarch64-linux-gnu.so",
+    "_csv.cpython-312-aarch64-linux-gnu.so",
+    "_ctypes.cpython-312-aarch64-linux-gnu.so",
+    "_cutlass_ir.cu13.cpython-312-aarch64-linux-gnu.so",
+    "_datetime.cpython-312-aarch64-linux-gnu.so",
+    "_decimal.cpython-312-aarch64-linux-gnu.so",
+    "_generator.cpython-312-aarch64-linux-gnu.so",
+    "_hashlib.cpython-312-aarch64-linux-gnu.so",
+    "_heapq.cpython-312-aarch64-linux-gnu.so",
+    "_json.cpython-312-aarch64-linux-gnu.so",
+    "_lsprof.cpython-312-aarch64-linux-gnu.so",
+    "_lzma.cpython-312-aarch64-linux-gnu.so",
+    "_mt19937.cpython-312-aarch64-linux-gnu.so",
+    "_multiarray_umath.cpython-312-aarch64-linux-gnu.so",
+    "_multiprocessing.cpython-312-aarch64-linux-gnu.so",
+    "_opcode.cpython-312-aarch64-linux-gnu.so",
+    "_pcg64.cpython-312-aarch64-linux-gnu.so",
+    "_philox.cpython-312-aarch64-linux-gnu.so",
+    "_pickle.cpython-312-aarch64-linux-gnu.so",
+    "_pocketfft_umath.cpython-312-aarch64-linux-gnu.so",
+    "_posixshmem.cpython-312-aarch64-linux-gnu.so",
+    "_posixsubprocess.cpython-312-aarch64-linux-gnu.so",
+    "_queue.cpython-312-aarch64-linux-gnu.so",
+    "_random.cpython-312-aarch64-linux-gnu.so",
+    "_sfc64.cpython-312-aarch64-linux-gnu.so",
+    "_sha2.cpython-312-aarch64-linux-gnu.so",
+    "_socket.cpython-312-aarch64-linux-gnu.so",
+    "_ssl.cpython-312-aarch64-linux-gnu.so",
+    "_statistics.cpython-312-aarch64-linux-gnu.so",
+    "_struct.cpython-312-aarch64-linux-gnu.so",
+    "_umath_linalg.cpython-312-aarch64-linux-gnu.so",
+    "_uuid.cpython-312-aarch64-linux-gnu.so",
+    "array.cpython-312-aarch64-linux-gnu.so",
+    "binascii.cpython-312-aarch64-linux-gnu.so",
+    "bit_generator.cpython-312-aarch64-linux-gnu.so",
+    "cmath.cpython-312-aarch64-linux-gnu.so",
+    "cydriver.cpython-312-aarch64-linux-gnu.so",
+    "cynvrtc.cpython-312-aarch64-linux-gnu.so",
+    "cyruntime.cpython-312-aarch64-linux-gnu.so",
+    "driver.cpython-312-aarch64-linux-gnu.so",
+    "fcntl.cpython-312-aarch64-linux-gnu.so",
+    "grp.cpython-312-aarch64-linux-gnu.so",
+    "ld-linux-aarch64.so.1",
+    "libarm_compute.so",
+    "libarm_compute_graph.so",
+    "libbz2.so.1.0.4",
+    "libc.so.6",
+    "libc10.so",
+    "libc10_cuda.so",
+    "libcrypto.so.3",
+    "libcublas.so.13",
+    "libcublasLt.so.13",
+    "libcuda.so.1",
+    "libcuda.so.1.1",
+    "libcudart.so.13",
+    "libcudnn.so.9",
+    "libcufft.so.12",
+    "libcufile.so.0",
+    "libcupti.so.13",
+    "libcurand.so.10",
+    "libcusolver.so.12",
+    "libcusparse.so.12",
+    "libcusparseLt.so.0",
+    "libcute_dsl_runtime.so",
+    "libdl.so.2",
+    "libdxcore.so",
+    "libffi.so.8.1.4",
+    "libgcc_s.so.1",
+    "libgomp.so.1",
+    "liblzma.so.5.8.1",
+    "libm.so.6",
+    "libnccl.so.2",
+    "libnvJitLink.so.13",
+    "libnvdiagclt.so.1",
+    "libnvdxgdmal.so.1",
+    "libnvpl_blas_core.so.0",
+    "libnvpl_blas_lp64_gomp.so.0",
+    "libnvpl_lapack_core.so.0",
+    "libnvpl_lapack_lp64_gomp.so.0",
+    "libnvrtc-builtins.so.13.0",
+    "libnvrtc.so.13",
+    "libnvshmem_host.so.3",
+    "libpthread.so.0",
+    "libpython3.12.so.1.0",
+    "librt.so.1",
+    "libscipy_openblas64_-1b7162d6.so",
+    "libshm.so",
+    "libssl.so.3",
+    "libstdc++.so.6.0.33",
+    "libtorch.so",
+    "libtorch_cpu.so",
+    "libtorch_cuda.so",
+    "libtorch_global_deps.so",
+    "libtorch_nvshmem.so",
+    "libtorch_python.so",
+    "libtriton.so",
+    "libuuid.so.1.3.0",
+    "libz.so.1.3.1",
+    "libzstd.so.1.5.7",
+    "math.cpython-312-aarch64-linux-gnu.so",
+    "mmap.cpython-312-aarch64-linux-gnu.so",
+    "mtrand.cpython-312-aarch64-linux-gnu.so",
+    "nvrtc.cpython-312-aarch64-linux-gnu.so",
+    "runtime.cpython-312-aarch64-linux-gnu.so",
+    "runtime_ptds.cpython-312-aarch64-linux-gnu.so",
+    "select.cpython-312-aarch64-linux-gnu.so",
+    "termios.cpython-312-aarch64-linux-gnu.so",
+    "unicodedata.cpython-312-aarch64-linux-gnu.so",
+    "utils.cpython-312-aarch64-linux-gnu.so",
+    "zlib.cpython-312-aarch64-linux-gnu.so"
+  ],
+  "oracle_sha256": "926ae2b070a377e8b85254f8dba22eed5dd6ff0374665f07383e8ed01a2bf31e",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-aarch64-with-glibc2.41",
+  "projections": [
+    {
+      "byte_identical": true,
+      "candidate_sha256": "e7a16aa0efb0bebaf528eb5053d011875e12ed7b06e183ecebd07ff14ea99220",
+      "codec": 0,
+      "columns": 40,
+      "exception_bytes": 904,
+      "exceptions_sha256": "bf5947d709c0eef7af6e19820da27a409819b3df3f7ec47fd58b32fa96816162",
+      "fixed_bytes": 53760,
+      "fixed_sha256": "e149ad5e018f9c2302779ba12f49f6a30d17ac2d3fd64bca8bb02023df9ee4f3",
+      "geometry": {
+        "exception_count": 226,
+        "row_alignment": 128,
+        "row_blocks": 20,
+        "slab_bytes": 336,
+        "slab_rows": 16
+      },
+      "layer": 0,
+      "layout": 0,
+      "name": "model.language_model.layers.0.mlp.experts.0.down_proj",
+      "oracle_sha256": "e7a16aa0efb0bebaf528eb5053d011875e12ed7b06e183ecebd07ff14ea99220",
+      "provenance": {
+        "exceptions": {
+          "byte_length": 904,
+          "byte_offset": 1150860,
+          "data_offsets": [
+            9796,
+            10700
+          ],
+          "dtype": "U32",
+          "name": "model.language_model.layers.0.mlp.experts.0.down_proj.weight_scale.nvfp4_csf_exceptions",
+          "shape": [
+            226
+          ],
+          "shard": "tensors/model-00001-of-00021.safetensors"
+        },
+        "expert": 0,
+        "fixed": {
+          "byte_length": 53760,
+          "byte_offset": 2864687024,
+          "data_offsets": [
+            2863545960,
+            2863599720
+          ],
+          "dtype": "U8",
+          "name": "model.language_model.layers.0.mlp.experts.0.down_proj.weight_scale.nvfp4_csf_fixed",
+          "shape": [
+            160,
+            336
+          ],
+          "shard": "tensors/model-00001-of-00021.safetensors"
+        },
+        "projection": "down",
+        "quantization": {
+          "group_size": 16,
+          "quant_algo": "NVFP4",
+          "weight_scale_encoding": "csf"
+        },
+        "quantization_layer": "model.language_model.layers.0.mlp.experts",
+        "weight": {
+          "byte_length": 819200,
+          "byte_offset": 2863867824,
+          "data_offsets": [
+            2862726760,
+            2863545960
+          ],
+          "dtype": "U8",
+          "name": "model.language_model.layers.0.mlp.experts.0.down_proj.weight",
+          "shape": [
+            2560,
+            320
+          ],
+          "shard": "tensors/model-00001-of-00021.safetensors"
+        }
+      },
+      "rows": 2560,
+      "scale_bytes": 102400,
+      "scale_prefix_hex": "6a6a6e6967676b666968696569656967"
+    },
+    {
+      "byte_identical": true,
+      "candidate_sha256": "425623551a68b087cc6a8827d42e43006ceaca909b874220491ec4f55db74c96",
+      "codec": 0,
+      "columns": 160,
+      "exception_bytes": 4180,
+      "exceptions_sha256": "2b5d3b935e8c312f15a4479dfbedeb7672995431e3ce12082dc42f98b20edf30",
+      "fixed_bytes": 51840,
+      "fixed_sha256": "0da69a2677dfb3252e72ffc4f1f5ae62000c615e219c3065d664fa41010a9ecd",
+      "geometry": {
+        "exception_count": 1045,
+        "row_alignment": 128,
+        "row_blocks": 5,
+        "slab_bytes": 1296,
+        "slab_rows": 16
+      },
+      "layer": 0,
+      "layout": 0,
+      "name": "model.language_model.layers.0.mlp.experts.0.gate_proj",
+      "oracle_sha256": "425623551a68b087cc6a8827d42e43006ceaca909b874220491ec4f55db74c96",
+      "provenance": {
+        "exceptions": {
+          "byte_length": 4180,
+          "byte_offset": 1151764,
+          "data_offsets": [
+            10700,
+            14880
+          ],
+          "dtype": "U32",
+          "name": "model.language_model.layers.0.mlp.experts.0.gate_proj.weight_scale.nvfp4_csf_exceptions",
+          "shape": [
+            1045
+          ],
+          "shard": "tensors/model-00001-of-00021.safetensors"
+        },
+        "expert": 0,
+        "fixed": {
+          "byte_length": 51840,
+          "byte_offset": 2865559984,
+          "data_offsets": [
+            2864418920,
+            2864470760
+          ],
+          "dtype": "U8",
+          "name": "model.language_model.layers.0.mlp.experts.0.gate_proj.weight_scale.nvfp4_csf_fixed",
+          "shape": [
+            40,
+            1296
+          ],
+          "shard": "tensors/model-00001-of-00021.safetensors"
+        },
+        "projection": "gate",
+        "quantization": {
+          "group_size": 16,
+          "quant_algo": "NVFP4",
+          "weight_scale_encoding": "csf"
+        },
+        "quantization_layer": "model.language_model.layers.0.mlp.experts",
+        "weight": {
+          "byte_length": 819200,
+          "byte_offset": 2864740784,
+          "data_offsets": [
+            2863599720,
+            2864418920
+          ],
+          "dtype": "U8",
+          "name": "model.language_model.layers.0.mlp.experts.0.gate_proj.weight",
+          "shape": [
+            640,
+            1280
+          ],
+          "shard": "tensors/model-00001-of-00021.safetensors"
+        }
+      },
+      "rows": 640,
+      "scale_bytes": 102400,
+      "scale_prefix_hex": "6d6a66676d67686b6e676f6c696a6868"
+    },
+    {
+      "byte_identical": true,
+      "candidate_sha256": "5804c9766845b2f0462e676d339771126cd09884df323b5ad0eeb41e5d0efbe4",
+      "codec": 0,
+      "columns": 160,
+      "exception_bytes": 3136,
+      "exceptions_sha256": "54e1a6f84d57ee7f51f995368634ebe5c9b17fce5b06bf10b13d97c65cf35ffa",
+      "fixed_bytes": 51840,
+      "fixed_sha256": "8cba28ea6f2e9ae5b76a65567f87852966c7c3030402afae9fa592c2caf980d4",
+      "geometry": {
+        "exception_count": 784,
+        "row_alignment": 128,
+        "row_blocks": 5,
+        "slab_bytes": 1296,
+        "slab_rows": 16
+      },
+      "layer": 0,
+      "layout": 0,
+      "name": "model.language_model.layers.0.mlp.experts.0.up_proj",
+      "oracle_sha256": "5804c9766845b2f0462e676d339771126cd09884df323b5ad0eeb41e5d0efbe4",
+      "provenance": {
+        "exceptions": {
+          "byte_length": 3136,
+          "byte_offset": 1155944,
+          "data_offsets": [
+            14880,
+            18016
+          ],
+          "dtype": "U32",
+          "name": "model.language_model.layers.0.mlp.experts.0.up_proj.weight_scale.nvfp4_csf_exceptions",
+          "shape": [
+            784
+          ],
+          "shard": "tensors/model-00001-of-00021.safetensors"
+        },
+        "expert": 0,
+        "fixed": {
+          "byte_length": 51840,
+          "byte_offset": 2866431024,
+          "data_offsets": [
+            2865289960,
+            2865341800
+          ],
+          "dtype": "U8",
+          "name": "model.language_model.layers.0.mlp.experts.0.up_proj.weight_scale.nvfp4_csf_fixed",
+          "shape": [
+            40,
+            1296
+          ],
+          "shard": "tensors/model-00001-of-00021.safetensors"
+        },
+        "projection": "up",
+        "quantization": {
+          "group_size": 16,
+          "quant_algo": "NVFP4",
+          "weight_scale_encoding": "csf"
+        },
+        "quantization_layer": "model.language_model.layers.0.mlp.experts",
+        "weight": {
+          "byte_length": 819200,
+          "byte_offset": 2865611824,
+          "data_offsets": [
+            2864470760,
+            2865289960
+          ],
+          "dtype": "U8",
+          "name": "model.language_model.layers.0.mlp.experts.0.up_proj.weight",
+          "shape": [
+            640,
+            1280
+          ],
+          "shard": "tensors/model-00001-of-00021.safetensors"
+        }
+      },
+      "rows": 640,
+      "scale_bytes": 102400,
+      "scale_prefix_hex": "6c646f696e6b6b68686c696c6b69676c"
+    },
+    {
+      "byte_identical": true,
+      "candidate_sha256": "bbf861658e5d2517877fac009768816c4ad35949e6f206d8543aba857dbf1f4f",
+      "codec": 0,
+      "columns": 40,
+      "exception_bytes": 572,
+      "exceptions_sha256": "d0a46bd014b05ce4a56a676ba03066e864a189a88dcf7c28078443ac0f88e994",
+      "fixed_bytes": 53760,
+      "fixed_sha256": "6823127369c97bd8ce56b5175987293e84e44e113a4480b0ee2a84a4f7a38604",
+      "geometry": {
+        "exception_count": 143,
+        "row_alignment": 128,
+        "row_blocks": 20,
+        "slab_bytes": 336,
+        "slab_rows": 16
+      },
+      "layer": 1,
+      "layout": 0,
+      "name": "model.language_model.layers.1.mlp.experts.0.down_proj",
+      "oracle_sha256": "bbf861658e5d2517877fac009768816c4ad35949e6f206d8543aba857dbf1f4f",
+      "provenance": {
+        "exceptions": {
+          "byte_length": 572,
+          "byte_offset": 1443608,
+          "data_offsets": [
+            302544,
+            303116
+          ],
+          "dtype": "U32",
+          "name": "model.language_model.layers.1.mlp.experts.0.down_proj.weight_scale.nvfp4_csf_exceptions",
+          "shape": [
+            143
+          ],
+          "shard": "tensors/model-00001-of-00021.safetensors"
+        },
+        "expert": 0,
+        "fixed": {
+          "byte_length": 53760,
+          "byte_offset": 2950178224,
+          "data_offsets": [
+            2949037160,
+            2949090920
+          ],
+          "dtype": "U8",
+          "name": "model.language_model.layers.1.mlp.experts.0.down_proj.weight_scale.nvfp4_csf_fixed",
+          "shape": [
+            160,
+            336
+          ],
+          "shard": "tensors/model-00001-of-00021.safetensors"
+        },
+        "projection": "down",
+        "quantization": {
+          "group_size": 16,
+          "quant_algo": "NVFP4",
+          "weight_scale_encoding": "csf"
+        },
+        "quantization_layer": "model.language_model.layers.1.mlp.experts",
+        "weight": {
+          "byte_length": 819200,
+          "byte_offset": 2949359024,
+          "data_offsets": [
+            2948217960,
+            2949037160
+          ],
+          "dtype": "U8",
+          "name": "model.language_model.layers.1.mlp.experts.0.down_proj.weight",
+          "shape": [
+            2560,
+            320
+          ],
+          "shard": "tensors/model-00001-of-00021.safetensors"
+        }
+      },
+      "rows": 2560,
+      "scale_bytes": 102400,
+      "scale_prefix_hex": "6969686a6a6668686868646966696b63"
+    },
+    {
+      "byte_identical": true,
+      "candidate_sha256": "bf759ee8c00816b2d1b6c990063d369309f4a3f583aae18f85b392f73a5f1d38",
+      "codec": 0,
+      "columns": 160,
+      "exception_bytes": 3520,
+      "exceptions_sha256": "c8a4985cb6733226206ce2023912d00a36e979591548d3d6d624dd4ed667720f",
+      "fixed_bytes": 51840,
+      "fixed_sha256": "fc2994a59b2837e58d3c5259a1899aa0cbf587982d57585c127c6fa35edc8e2a",
+      "geometry": {
+        "exception_count": 880,
+        "row_alignment": 128,
+        "row_blocks": 5,
+        "slab_bytes": 1296,
+        "slab_rows": 16
+      },
+      "layer": 1,
+      "layout": 0,
+      "name": "model.language_model.layers.1.mlp.experts.0.gate_proj",
+      "oracle_sha256": "bf759ee8c00816b2d1b6c990063d369309f4a3f583aae18f85b392f73a5f1d38",
+      "provenance": {
+        "exceptions": {
+          "byte_length": 3520,
+          "byte_offset": 1444180,
+          "data_offsets": [
+            303116,
+            306636
+          ],
+          "dtype": "U32",
+          "name": "model.language_model.layers.1.mlp.experts.0.gate_proj.weight_scale.nvfp4_csf_exceptions",
+          "shape": [
+            880
+          ],
+          "shard": "tensors/model-00001-of-00021.safetensors"
+        },
+        "expert": 0,
+        "fixed": {
+          "byte_length": 51840,
+          "byte_offset": 2951051184,
+          "data_offsets": [
+            2949910120,
+            2949961960
+          ],
+          "dtype": "U8",
+          "name": "model.language_model.layers.1.mlp.experts.0.gate_proj.weight_scale.nvfp4_csf_fixed",
+          "shape": [
+            40,
+            1296
+          ],
+          "shard": "tensors/model-00001-of-00021.safetensors"
+        },
+        "projection": "gate",
+        "quantization": {
+          "group_size": 16,
+          "quant_algo": "NVFP4",
+          "weight_scale_encoding": "csf"
+        },
+        "quantization_layer": "model.language_model.layers.1.mlp.experts",
+        "weight": {
+          "byte_length": 819200,
+          "byte_offset": 2950231984,
+          "data_offsets": [
+            2949090920,
+            2949910120
+          ],
+          "dtype": "U8",
+          "name": "model.language_model.layers.1.mlp.experts.0.gate_proj.weight",
+          "shape": [
+            640,
+            1280
+          ],
+          "shard": "tensors/model-00001-of-00021.safetensors"
+        }
+      },
+      "rows": 640,
+      "scale_bytes": 102400,
+      "scale_prefix_hex": "67686768686b7168696c70676a71676e"
+    },
+    {
+      "byte_identical": true,
+      "candidate_sha256": "8d1800366e1cdc431cb77b38601a10f57678b5b2a911d18b3180894fb66cd37a",
+      "codec": 0,
+      "columns": 160,
+      "exception_bytes": 2820,
+      "exceptions_sha256": "0859d73151d1f944d151114e62cbb7aab63aab8f98c8d8a3fe301e18c8d8bb03",
+      "fixed_bytes": 51840,
+      "fixed_sha256": "3020c25fb8061f06d2702fbda1b4977047fd4f9c20108bd74dbfb7d486bf0ca4",
+      "geometry": {
+        "exception_count": 705,
+        "row_alignment": 128,
+        "row_blocks": 5,
+        "slab_bytes": 1296,
+        "slab_rows": 16
+      },
+      "layer": 1,
+      "layout": 0,
+      "name": "model.language_model.layers.1.mlp.experts.0.up_proj",
+      "oracle_sha256": "8d1800366e1cdc431cb77b38601a10f57678b5b2a911d18b3180894fb66cd37a",
+      "provenance": {
+        "exceptions": {
+          "byte_length": 2820,
+          "byte_offset": 1447700,
+          "data_offsets": [
+            306636,
+            309456
+          ],
+          "dtype": "U32",
+          "name": "model.language_model.layers.1.mlp.experts.0.up_proj.weight_scale.nvfp4_csf_exceptions",
+          "shape": [
+            705
+          ],
+          "shard": "tensors/model-00001-of-00021.safetensors"
+        },
+        "expert": 0,
+        "fixed": {
+          "byte_length": 51840,
+          "byte_offset": 2951922224,
+          "data_offsets": [
+            2950781160,
+            2950833000
+          ],
+          "dtype": "U8",
+          "name": "model.language_model.layers.1.mlp.experts.0.up_proj.weight_scale.nvfp4_csf_fixed",
+          "shape": [
+            40,
+            1296
+          ],
+          "shard": "tensors/model-00001-of-00021.safetensors"
+        },
+        "projection": "up",
+        "quantization": {
+          "group_size": 16,
+          "quant_algo": "NVFP4",
+          "weight_scale_encoding": "csf"
+        },
+        "quantization_layer": "model.language_model.layers.1.mlp.experts",
+        "weight": {
+          "byte_length": 819200,
+          "byte_offset": 2951103024,
+          "data_offsets": [
+            2949961960,
+            2950781160
+          ],
+          "dtype": "U8",
+          "name": "model.language_model.layers.1.mlp.experts.0.up_proj.weight",
+          "shape": [
+            640,
+            1280
+          ],
+          "shard": "tensors/model-00001-of-00021.safetensors"
+        }
+      },
+      "rows": 640,
+      "scale_bytes": 102400,
+      "scale_prefix_hex": "6c686767636a706c6d6b6a6b6b72656e"
+    },
+    {
+      "byte_identical": true,
+      "candidate_sha256": "323c85a96bd59edd56631ed66b65f9be62856530efa9273ed255d947969165f3",
+      "codec": 0,
+      "columns": 40,
+      "exception_bytes": 608,
+      "exceptions_sha256": "b0ccd48c4b27b6a24c558e0fefee7d58d5b43b644067482e4abc02e58945bbe8",
+      "fixed_bytes": 53760,
+      "fixed_sha256": "7c79192352b3a59e5a1b07ba9504306931525bbcec877f21cc75d40ee096db2f",
+      "geometry": {
+        "exception_count": 152,
+        "row_alignment": 128,
+        "row_blocks": 20,
+        "slab_bytes": 336,
+        "slab_rows": 16
+      },
+      "layer": 2,
+      "layout": 0,
+      "name": "model.language_model.layers.2.mlp.experts.0.down_proj",
+      "oracle_sha256": "323c85a96bd59edd56631ed66b65f9be62856530efa9273ed255d947969165f3",
+      "provenance": {
+        "exceptions": {
+          "byte_length": 608,
+          "byte_offset": 5150628,
+          "data_offsets": [
+            1859548,
+            1860156
+          ],
+          "dtype": "U32",
+          "name": "model.language_model.layers.2.mlp.experts.0.down_proj.weight_scale.nvfp4_csf_exceptions",
+          "shape": [
+            152
+          ],
+          "shard": "tensors/model-00002-of-00021.safetensors"
+        },
+        "expert": 0,
+        "fixed": {
+          "byte_length": 53760,
+          "byte_offset": 1224005536,
+          "data_offsets": [
+            1220714456,
+            1220768216
+          ],
+          "dtype": "U8",
+          "name": "model.language_model.layers.2.mlp.experts.0.down_proj.weight_scale.nvfp4_csf_fixed",
+          "shape": [
+            160,
+            336
+          ],
+          "shard": "tensors/model-00002-of-00021.safetensors"
+        },
+        "projection": "down",
+        "quantization": {
+          "group_size": 16,
+          "quant_algo": "NVFP4",
+          "weight_scale_encoding": "csf"
+        },
+        "quantization_layer": "model.language_model.layers.2.mlp.experts",
+        "weight": {
+          "byte_length": 819200,
+          "byte_offset": 1223186336,
+          "data_offsets": [
+            1219895256,
+            1220714456
+          ],
+          "dtype": "U8",
+          "name": "model.language_model.layers.2.mlp.experts.0.down_proj.weight",
+          "shape": [
+            2560,
+            320
+          ],
+          "shard": "tensors/model-00002-of-00021.safetensors"
+        }
+      },
+      "rows": 2560,
+      "scale_bytes": 102400,
+      "scale_prefix_hex": "6e75716c6d6f7072716f6d7071717172"
+    },
+    {
+      "byte_identical": true,
+      "candidate_sha256": "1ad3201da6ea08b870cb241419a2397f07da53a78e67fc14c542a59809f34536",
+      "codec": 0,
+      "columns": 160,
+      "exception_bytes": 1892,
+      "exceptions_sha256": "789c000090183b7f3c6611bc68fd5057c7eb259dda4c799312cb9ad822df4282",
+      "fixed_bytes": 51840,
+      "fixed_sha256": "58c01b2c3d66a052f70902a44e80e8f0d66d92ed6d820765b68644fa755ad02e",
+      "geometry": {
+        "exception_count": 473,
+        "row_alignment": 128,
+        "row_blocks": 5,
+        "slab_bytes": 1296,
+        "slab_rows": 16
+      },
+      "layer": 2,
+      "layout": 0,
+      "name": "model.language_model.layers.2.mlp.experts.0.gate_proj",
+      "oracle_sha256": "1ad3201da6ea08b870cb241419a2397f07da53a78e67fc14c542a59809f34536",
+      "provenance": {
+        "exceptions": {
+          "byte_length": 1892,
+          "byte_offset": 5151236,
+          "data_offsets": [
+            1860156,
+            1862048
+          ],
+          "dtype": "U32",
+          "name": "model.language_model.layers.2.mlp.experts.0.gate_proj.weight_scale.nvfp4_csf_exceptions",
+          "shape": [
+            473
+          ],
+          "shard": "tensors/model-00002-of-00021.safetensors"
+        },
+        "expert": 0,
+        "fixed": {
+          "byte_length": 51840,
+          "byte_offset": 1224878496,
+          "data_offsets": [
+            1221587416,
+            1221639256
+          ],
+          "dtype": "U8",
+          "name": "model.language_model.layers.2.mlp.experts.0.gate_proj.weight_scale.nvfp4_csf_fixed",
+          "shape": [
+            40,
+            1296
+          ],
+          "shard": "tensors/model-00002-of-00021.safetensors"
+        },
+        "projection": "gate",
+        "quantization": {
+          "group_size": 16,
+          "quant_algo": "NVFP4",
+          "weight_scale_encoding": "csf"
+        },
+        "quantization_layer": "model.language_model.layers.2.mlp.experts",
+        "weight": {
+          "byte_length": 819200,
+          "byte_offset": 1224059296,
+          "data_offsets": [
+            1220768216,
+            1221587416
+          ],
+          "dtype": "U8",
+          "name": "model.language_model.layers.2.mlp.experts.0.gate_proj.weight",
+          "shape": [
+            640,
+            1280
+          ],
+          "shard": "tensors/model-00002-of-00021.safetensors"
+        }
+      },
+      "rows": 640,
+      "scale_bytes": 102400,
+      "scale_prefix_hex": "60616164666763616168666968646361"
+    },
+    {
+      "byte_identical": true,
+      "candidate_sha256": "c6ff1c3374e33df90f22ea142bc88f5168521b710c9dec02fc0fbb4f4430d559",
+      "codec": 0,
+      "columns": 40,
+      "exception_bytes": 1324,
+      "exceptions_sha256": "ef1d70000cb7d6739dfa12c045186159b8140c7f8117b26f1bcd9d48f4c85bdf",
+      "fixed_bytes": 53760,
+      "fixed_sha256": "26bd504dcf60d84b096c864cb553d044c4e8ddbd9cda2c201f9dcc3f7f3622a5",
+      "geometry": {
+        "exception_count": 331,
+        "row_alignment": 128,
+        "row_blocks": 20,
+        "slab_bytes": 336,
+        "slab_rows": 16
+      },
+      "layer": 47,
+      "layout": 0,
+      "name": "model.language_model.layers.47.mlp.experts.0.down_proj",
+      "oracle_sha256": "c6ff1c3374e33df90f22ea142bc88f5168521b710c9dec02fc0fbb4f4430d559",
+      "provenance": {
+        "exceptions": {
+          "byte_length": 1324,
+          "byte_offset": 9885244,
+          "data_offsets": [
+            6594164,
+            6595488
+          ],
+          "dtype": "U32",
+          "name": "model.language_model.layers.47.mlp.experts.0.down_proj.weight_scale.nvfp4_csf_exceptions",
+          "shape": [
+            331
+          ],
+          "shard": "tensors/model-00002-of-00021.safetensors"
+        },
+        "expert": 0,
+        "fixed": {
+          "byte_length": 53760,
+          "byte_offset": 4501523616,
+          "data_offsets": [
+            4498232536,
+            4498286296
+          ],
+          "dtype": "U8",
+          "name": "model.language_model.layers.47.mlp.experts.0.down_proj.weight_scale.nvfp4_csf_fixed",
+          "shape": [
+            160,
+            336
+          ],
+          "shard": "tensors/model-00002-of-00021.safetensors"
+        },
+        "projection": "down",
+        "quantization": {
+          "group_size": 16,
+          "quant_algo": "NVFP4",
+          "weight_scale_encoding": "csf"
+        },
+        "quantization_layer": "model.language_model.layers.47.mlp.experts",
+        "weight": {
+          "byte_length": 819200,
+          "byte_offset": 4500704416,
+          "data_offsets": [
+            4497413336,
+            4498232536
+          ],
+          "dtype": "U8",
+          "name": "model.language_model.layers.47.mlp.experts.0.down_proj.weight",
+          "shape": [
+            2560,
+            320
+          ],
+          "shard": "tensors/model-00002-of-00021.safetensors"
+        }
+      },
+      "rows": 2560,
+      "scale_bytes": 102400,
+      "scale_prefix_hex": "65616465666666666866636964666463"
+    },
+    {
+      "byte_identical": true,
+      "candidate_sha256": "df5f93c6e3ce18de3391200c9a800f9da44cad604a7ddf8712ebe1ab66d6634a",
+      "codec": 0,
+      "columns": 160,
+      "exception_bytes": 6932,
+      "exceptions_sha256": "29edfe2e2c969fa359f08fe19275d56521ccd39aecb427e4dd7c087b62cb7c8e",
+      "fixed_bytes": 51840,
+      "fixed_sha256": "ce49be0c12a731dffc1adac9c07d29374bfb37a44d8adbbea9cf509ae4b5803e",
+      "geometry": {
+        "exception_count": 1733,
+        "row_alignment": 128,
+        "row_blocks": 5,
+        "slab_bytes": 1296,
+        "slab_rows": 16
+      },
+      "layer": 47,
+      "layout": 0,
+      "name": "model.language_model.layers.47.mlp.experts.0.gate_proj",
+      "oracle_sha256": "df5f93c6e3ce18de3391200c9a800f9da44cad604a7ddf8712ebe1ab66d6634a",
+      "provenance": {
+        "exceptions": {
+          "byte_length": 6932,
+          "byte_offset": 9886568,
+          "data_offsets": [
+            6595488,
+            6602420
+          ],
+          "dtype": "U32",
+          "name": "model.language_model.layers.47.mlp.experts.0.gate_proj.weight_scale.nvfp4_csf_exceptions",
+          "shape": [
+            1733
+          ],
+          "shard": "tensors/model-00002-of-00021.safetensors"
+        },
+        "expert": 0,
+        "fixed": {
+          "byte_length": 51840,
+          "byte_offset": 4502396576,
+          "data_offsets": [
+            4499105496,
+            4499157336
+          ],
+          "dtype": "U8",
+          "name": "model.language_model.layers.47.mlp.experts.0.gate_proj.weight_scale.nvfp4_csf_fixed",
+          "shape": [
+            40,
+            1296
+          ],
+          "shard": "tensors/model-00002-of-00021.safetensors"
+        },
+        "projection": "gate",
+        "quantization": {
+          "group_size": 16,
+          "quant_algo": "NVFP4",
+          "weight_scale_encoding": "csf"
+        },
+        "quantization_layer": "model.language_model.layers.47.mlp.experts",
+        "weight": {
+          "byte_length": 819200,
+          "byte_offset": 4501577376,
+          "data_offsets": [
+            4498286296,
+            4499105496
+          ],
+          "dtype": "U8",
+          "name": "model.language_model.layers.47.mlp.experts.0.gate_proj.weight",
+          "shape": [
+            640,
+            1280
+          ],
+          "shard": "tensors/model-00002-of-00021.safetensors"
+        }
+      },
+      "rows": 640,
+      "scale_bytes": 102400,
+      "scale_prefix_hex": "5c615f5f5c625b605d5f5c615c60615a"
+    }
+  ],
+  "status": "pass",
+  "torch": "2.12.0+cu130"
+}

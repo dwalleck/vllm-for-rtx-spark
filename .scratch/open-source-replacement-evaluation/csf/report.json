@@ -1,0 +1,22 @@
+{
+  "checks": [
+    {
+      "candidate_version": {
+        "commit": "9aa920602276537b27e017a762a71e3437fc7f0d",
+        "release": "0.7.5",
+        "source_sha256": "fffca3596dbcf7baebe4629a7209242b6b3d5e34f05e3a59a7730f0b135c92be"
+      },
+      "check": "csf",
+      "evidence": [
+        {
+          "name": "details.json",
+          "sha256": "5bcbb27ad29f669dc365f1c4525a94319da3068852f3504255e622de50670719"
+        }
+      ],
+      "failure_reason": null,
+      "status": "pass"
+    }
+  ],
+  "schema_version": 1,
+  "status": "pass"
+}

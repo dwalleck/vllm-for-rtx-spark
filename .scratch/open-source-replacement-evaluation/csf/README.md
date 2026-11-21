@@ -1,5 +1,9 @@
 # Ticket 04: NVFP4-CSF format comparison
 
+**Pass — 2026-11-21, RTX Spark N1X (SM 12.1).** All ten selected projections matched byte-for-byte: 1,024,000 logical scale bytes per pass. Two separate CUDA processes each completed two passes. The entire [detail receipt](details.json) and [harness report](report.json) were byte-identical across processes. [File-open audit](trace-result.json): 3,591 successful opens in each process tree, none for the closed Marlin CSF library or cubin. The measured adapter source is `b99a6625ee22e3fad5ca77a703a7615a0d000111`. Raw traces are external (`evidence/04/run-1` and `run-2`); the second trace SHA-256 is `549537dd84a783278bab6ff28c03cb0a927e7c2ee5b0b500acf9aff5bc93c2b1`.
+
+Each projection contains 102,400 scale bytes: down is 2,560 × 40 (20 aligned blocks), gate/up is 640 × 160 (5 blocks). `details.json` identifies each tensor, shard, byte range, fixed/exception geometry, exception count and both decoded scale hashes. This proves the sampled format, not all experts, codecs, layouts or model quality.
+
 This measures the [FlashInfer 0.7.5 b12x CUDA decoder](https://github.com/flashinfer-ai/flashinfer/blob/9aa920602276537b27e017a762a71e3437fc7f0d/flashinfer/experimental/b12x/_lib/quant/nvfp4_csf.py) against the port's `src/recipes/qwen3_8/helpers/csf_codec.py:decode_csf_byte_window`. The oracle's own header credits earlier public b12x work; this is a compatibility check against the shipped port, not evidence of independent invention. No decoder is copied into the serving path. Windows hosts the RTX Spark; the candidate runs on Linux ARM64 via WSLC. This is not the native Windows build/import gate (ticket 07), the stripped-install gate (08), or a Marlin performance test.
 
 ## Inputs and method
@@ -14,8 +18,8 @@ Use a fresh Linux ARM64 GPU container on the RTX Spark. The base used here was `
 
 ```sh
 apt-get update && apt-get install -y --no-install-recommends g++ strace binutils
-pip install --no-deps 'https://files.pythonhosted.org/packages/5a/0b/3b15144dd4685431a68540cb506d48085da991124c6aa60661187938dda7/flashinfer_python-0.7.5-py3-none-any.whl#sha256=f7f3ba5c7e6b437734e9687d59ce6f5258642d5ac17c3ffbda78e290fe650ec3'
-pip install 'torch==2.12.0' 'numpy<3' 'nvidia-cutlass-dsl[cu13]==4.8.1' rich safetensors
+# Copy requirements-linux-arm64.txt from this directory to /evidence first.
+pip install --no-deps -r /evidence/requirements-linux-arm64.txt
 python /evidence/measure.py /port/benchmarks/evaluation/run.py \
   /checkpoint/snapshots/b9ce18a6887e18c089fdea8509a33e63429a3300 /evidence/run-1
 ```
