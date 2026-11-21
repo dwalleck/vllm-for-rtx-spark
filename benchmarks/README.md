@@ -63,7 +63,7 @@ a UTF-8 BOM. Each entry is a nonempty object of nonblank string keys and values,
 such as `{"csf": {"release": "0.7.5"}}`.
 Use separate fields for revisions and artifact digests (for example, Basalt's `commit`
 and `model_pack_sha256`). Without execution the harness only records the supplied
-pins. An executed CSF check verifies the pinned candidate and reports its identity.
+pins. Executed CSF and PLE checks verify the candidate pin and report its identity.
 Unexecuted checks with omitted pins report `null`. Malformed
 pin entries fail their selected checks; an unreadable or invalid file fails all
 selected checks. These input failures do not indicate candidate incompatibility.
@@ -84,7 +84,7 @@ overall `status`, and a `checks` array. Each entry has a `check` name, `status`
 Invalid CLI arguments exit 2 with a usage error and no report. To execute the
 CSF format check, supply `--check csf --csf-model <local-checkpoint> --csf-evidence <new-json-file>`
 in the isolated b12x GPU environment. See the [ticket 04 replay and evidence](../.scratch/open-source-replacement-evaluation/csf/README.md).
-Without these inputs CSF stays `not_run`; the other adapters are not executed.
+For the native Windows ARM64 PLE check, supply `--check ple --ple-model <local-checkpoint> --ple-map <existing-file> --ple-wheel <flashinfer-wheel> --ple-evidence <new-json-file>`. It streams the full 31 GB map read-only. A match against source tensor rows is not a public-reader pass. See [ticket 05 replay and evidence](../.scratch/open-source-replacement-evaluation/ple/README.md). Without the required inputs each adapter stays `not_run`.
 
 ## NVIDIA reference
 

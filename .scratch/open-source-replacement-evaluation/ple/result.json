@@ -1,0 +1,657 @@
+{
+  "adapter_commit": "511d31d0a125339d327e71cc22b40a2fde4945e1",
+  "decision": "Not a drop-in replacement for the existing 128-shard map on native Windows ARM64",
+  "raw_report_sha256": "9904710b6926eb7ab25fe2127afdf1e8a7b048106d970c17c678bb3b90a3af82",
+  "raw_details_sha256": "7bc64052e5d9bc830276ceea952183a0a7fc4de5baa24b5fdc049d63fd079d30",
+  "candidate_version": {
+    "commit": "9aa920602276537b27e017a762a71e3437fc7f0d",
+    "release": "0.7.5",
+    "wheel_sha256": "f7f3ba5c7e6b437734e9687d59ce6f5258642d5ac17c3ffbda78e290fe650ec3"
+  },
+  "checkpoint_revision": "b9ce18a6887e18c089fdea8509a33e63429a3300",
+  "platform": "Windows-11-10.0.28000-SP0",
+  "python": "3.13.18 (main, Oct 26 2026, 07:26:37) [MSC v.1944 64 bit (ARM64)]",
+  "torch": "2.14.0+cu134",
+  "full_map": {
+    "bytes_read": 31207772160,
+    "file": "map-9745478ddb83",
+    "open_ns": 45900,
+    "sha256": "cdd2cd9923278a0b013b223145c9e6d4ccee210f959c9e1728f8eca57138268a",
+    "stream_ns": 256840541900
+  },
+  "metadata": {
+    "boundary_shards": [
+      {
+        "end_row_exclusive": 2500012,
+        "first_row": 0,
+        "id": 0,
+        "weight": {
+          "byte_length": 200000960,
+          "byte_offset": 3498637896,
+          "data_offsets": [
+            3488889896,
+            3688890856
+          ],
+          "dtype": "U8",
+          "file": "tensors/model-00015-of-00021.safetensors",
+          "name": "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_0.weight",
+          "shape": [
+            2500012,
+            80
+          ]
+        },
+        "weight_scale": {
+          "byte_length": 25000120,
+          "byte_offset": 2960105208,
+          "data_offsets": [
+            2950357208,
+            2975357328
+          ],
+          "dtype": "F8_E4M3",
+          "file": "tensors/model-00015-of-00021.safetensors",
+          "name": "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_0.weight_scale",
+          "shape": [
+            2500012,
+            10
+          ]
+        }
+      },
+      {
+        "end_row_exclusive": 320001536,
+        "first_row": 317501524,
+        "id": 127,
+        "weight": {
+          "byte_length": 200000960,
+          "byte_offset": 500006304,
+          "data_offsets": [
+            500002400,
+            700003360
+          ],
+          "dtype": "U8",
+          "file": "tensors/model-00021-of-00021.safetensors",
+          "name": "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_127.weight",
+          "shape": [
+            2500012,
+            80
+          ]
+        },
+        "weight_scale": {
+          "byte_length": 25000120,
+          "byte_offset": 25004024,
+          "data_offsets": [
+            25000120,
+            50000240
+          ],
+          "dtype": "F8_E4M3",
+          "file": "tensors/model-00021-of-00021.safetensors",
+          "name": "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_127.weight_scale",
+          "shape": [
+            2500012,
+            10
+          ]
+        }
+      }
+    ],
+    "checkpoint_config_sha256": "b50dbc52a0c83b0cd2a44a372c1fb6b5e0e6827d22f2611c97d4d030f92f6b28",
+    "checkpoint_files": [
+      {
+        "data_offset": 9748000,
+        "file_bytes": 4860574920,
+        "header_bytes": 9747992,
+        "header_sha256": "7c46029309b5d68f3d1fdba3d02adfb493ee2615e6b340b796ab78abf1ac6ace",
+        "path": "tensors/model-00015-of-00021.safetensors"
+      },
+      {
+        "data_offset": 7264,
+        "file_bytes": 4950031028,
+        "header_bytes": 7256,
+        "header_sha256": "73e4b3e2f46a80e0a4a374d7c01ed57eb2d14a75ce4a979337d60c3191d8792f",
+        "path": "tensors/model-00016-of-00021.safetensors"
+      },
+      {
+        "data_offset": 7136,
+        "file_bytes": 4950030896,
+        "header_bytes": 7128,
+        "header_sha256": "d423fd65b7026e94097c3028926bba0f6a9021f3ed9e0c8c98e5a2bf557d0e92",
+        "path": "tensors/model-00017-of-00021.safetensors"
+      },
+      {
+        "data_offset": 7136,
+        "file_bytes": 4950030896,
+        "header_bytes": 7128,
+        "header_sha256": "6f8a381c4172f3ac48851a4a7b44b15e641b97c5e709b4516ce17a963afa616d",
+        "path": "tensors/model-00018-of-00021.safetensors"
+      },
+      {
+        "data_offset": 7144,
+        "file_bytes": 4950030904,
+        "header_bytes": 7136,
+        "header_sha256": "0d76661180b3657ac3395179a673ba6b7235376b1aadbd375fbf4c0ce473f853",
+        "path": "tensors/model-00019-of-00021.safetensors"
+      },
+      {
+        "data_offset": 7144,
+        "file_bytes": 4950030904,
+        "header_bytes": 7136,
+        "header_sha256": "bf145d72173076918ab1fe56782da1f3513ef4cd00dcbb4cb45cb7a33370a6e3",
+        "path": "tensors/model-00020-of-00021.safetensors"
+      },
+      {
+        "data_offset": 3904,
+        "file_bytes": 2700016864,
+        "header_bytes": 3896,
+        "header_sha256": "611b6e70e11715a0e13a2b9842e533b861624049b25be75d439715b44cede62c",
+        "path": "tensors/model-00021-of-00021.safetensors"
+      }
+    ],
+    "checkpoint_index_sha256": "5fa166bbb1cf25adda455117563efa72a2072272001f459eedece131ffc913e1",
+    "data_offset": 0,
+    "extents_sha256": "ef9ab7d62c06700ef03185ecb9ed7b1f65d0738ce413b15110d2a26b49b3c91f",
+    "file_bytes": 31207772160,
+    "header_bytes": 0,
+    "historical_sample": {
+      "ids": [
+        0,
+        1,
+        41,
+        42,
+        43,
+        2500011,
+        2500012,
+        2500013,
+        320001535,
+        12345678,
+        98765432,
+        200000000,
+        319999999
+      ],
+      "manifest": ".build/ple-map/manifest.json",
+      "manifest_sha256": "4cb0d7f720e5c5f830a1de014e34f098da2b4669889de072445a10d7d3a57f7d",
+      "script": ".build/mbx-loader/ple_validate_existing.py",
+      "script_sha256": "c1bd2ccc18934e148898ae3bb6acf655d58ac476200a8f341c0624f0dc662a5e"
+    },
+    "last_page_padding_bytes": 3328,
+    "last_page_rows": 8,
+    "padding_pages_sampled": 8,
+    "page_bytes": 4096,
+    "page_count": 7619085,
+    "page_padding_bytes": 64,
+    "public_geometry": {
+      "base_table_size": 20000000,
+      "embedding_dim": 2560,
+      "eos_token_id": 248044,
+      "heads_per_order": 8,
+      "max_order": 3,
+      "table_alignment": 128,
+      "vocab_size": 248320
+    },
+    "quantization": {
+      "algorithm": "NVFP4",
+      "group_size": 16,
+      "head_dim": 160
+    },
+    "row_stride": 96,
+    "rows_per_page": 42,
+    "rows_per_shard": 2500012,
+    "scale_offset": 80,
+    "scale_width": 10,
+    "shard_count": 128,
+    "slot_padding_bytes": 6,
+    "total_rows": 320001536,
+    "verified_shards": 128,
+    "weight_offset": 0,
+    "weight_width": 80
+  },
+  "oracle_rows": [
+    {
+      "both_planes_identical": true,
+      "id": 0,
+      "map_read_ns": 6900,
+      "map_scale_sha256": "ed19808146a7da6b6a60b253e018b38bb56430f3c55ae262843e092ec2018032",
+      "map_weight_sha256": "3f574edbc18b32140d0bbfe90919dc5858eb7c191b6aa93aaba4a6e37818169a",
+      "shard": 0,
+      "source_read_ns": 21100,
+      "source_scale_sha256": "ed19808146a7da6b6a60b253e018b38bb56430f3c55ae262843e092ec2018032",
+      "source_weight_sha256": "3f574edbc18b32140d0bbfe90919dc5858eb7c191b6aa93aaba4a6e37818169a"
+    },
+    {
+      "both_planes_identical": true,
+      "id": 1,
+      "map_read_ns": 2400,
+      "map_scale_sha256": "15cff3f1ae27b4eb1f29a499f6ff9df4cd573f97e770ba42d1e770a069475879",
+      "map_weight_sha256": "dd1d60986f3c9e193b3b0850d1beacdbe2d24fd0d8475e054a864662b20eebdc",
+      "shard": 0,
+      "source_read_ns": 4400,
+      "source_scale_sha256": "15cff3f1ae27b4eb1f29a499f6ff9df4cd573f97e770ba42d1e770a069475879",
+      "source_weight_sha256": "dd1d60986f3c9e193b3b0850d1beacdbe2d24fd0d8475e054a864662b20eebdc"
+    },
+    {
+      "both_planes_identical": true,
+      "id": 41,
+      "map_read_ns": 2200,
+      "map_scale_sha256": "db7554e8b0a8ae6c6e9d288b4557b26fab9ddf116dc7acb77d58757f1984e2ca",
+      "map_weight_sha256": "875798c0d32711d5a992421145287a3a6396ac2fd30ed20542e34a0813dd30c8",
+      "shard": 0,
+      "source_read_ns": 5800,
+      "source_scale_sha256": "db7554e8b0a8ae6c6e9d288b4557b26fab9ddf116dc7acb77d58757f1984e2ca",
+      "source_weight_sha256": "875798c0d32711d5a992421145287a3a6396ac2fd30ed20542e34a0813dd30c8"
+    },
+    {
+      "both_planes_identical": true,
+      "id": 42,
+      "map_read_ns": 2900,
+      "map_scale_sha256": "52edf1569cb293a413217b45ba6a60445b24b4ac5ece51e16117958abe9cf370",
+      "map_weight_sha256": "a06f5bbc000bb5b4a34c3b04d774455c954dfa9c6079593ab5e43a9eeb9d3d38",
+      "shard": 0,
+      "source_read_ns": 4200,
+      "source_scale_sha256": "52edf1569cb293a413217b45ba6a60445b24b4ac5ece51e16117958abe9cf370",
+      "source_weight_sha256": "a06f5bbc000bb5b4a34c3b04d774455c954dfa9c6079593ab5e43a9eeb9d3d38"
+    },
+    {
+      "both_planes_identical": true,
+      "id": 43,
+      "map_read_ns": 2000,
+      "map_scale_sha256": "cb25ac7585f4c93f683ab5b0b06b9c4472fdba83991da6a52d1dc50db3454895",
+      "map_weight_sha256": "cba3cf893ca167620ef3d503227c8f368cb35b6532379ba3eb6d149503821c52",
+      "shard": 0,
+      "source_read_ns": 3800,
+      "source_scale_sha256": "cb25ac7585f4c93f683ab5b0b06b9c4472fdba83991da6a52d1dc50db3454895",
+      "source_weight_sha256": "cba3cf893ca167620ef3d503227c8f368cb35b6532379ba3eb6d149503821c52"
+    },
+    {
+      "both_planes_identical": true,
+      "id": 2500011,
+      "map_read_ns": 3900,
+      "map_scale_sha256": "3981fb167e1656aeb7d0d27542f5ed9954713dbb1cbbe84ff6d74b3d4e10c55c",
+      "map_weight_sha256": "3fecb58588d0c06e7e7d0b8fdf70692a3364daff747685f9be280eda2351dff4",
+      "shard": 0,
+      "source_read_ns": 9200,
+      "source_scale_sha256": "3981fb167e1656aeb7d0d27542f5ed9954713dbb1cbbe84ff6d74b3d4e10c55c",
+      "source_weight_sha256": "3fecb58588d0c06e7e7d0b8fdf70692a3364daff747685f9be280eda2351dff4"
+    },
+    {
+      "both_planes_identical": true,
+      "id": 2500012,
+      "map_read_ns": 2000,
+      "map_scale_sha256": "88ff9d623b6cba1549e35f07652040714d658ebc5a62dace7c8fe905dd5c7d3f",
+      "map_weight_sha256": "9cd0595c5d33652cb35d865a54fa766de2aa2b4fe7e5ab86b035077c736019aa",
+      "shard": 1,
+      "source_read_ns": 7500,
+      "source_scale_sha256": "88ff9d623b6cba1549e35f07652040714d658ebc5a62dace7c8fe905dd5c7d3f",
+      "source_weight_sha256": "9cd0595c5d33652cb35d865a54fa766de2aa2b4fe7e5ab86b035077c736019aa"
+    },
+    {
+      "both_planes_identical": true,
+      "id": 2500013,
+      "map_read_ns": 2000,
+      "map_scale_sha256": "6120419e828d9002b3ce835f584c6c392dcb32f14879e14dfe963412a4fbd3c2",
+      "map_weight_sha256": "131a36ed0c08952914d681b4719dbd5504ec61639fc3b315f1de0a1f5e03b18b",
+      "shard": 1,
+      "source_read_ns": 3900,
+      "source_scale_sha256": "6120419e828d9002b3ce835f584c6c392dcb32f14879e14dfe963412a4fbd3c2",
+      "source_weight_sha256": "131a36ed0c08952914d681b4719dbd5504ec61639fc3b315f1de0a1f5e03b18b"
+    },
+    {
+      "both_planes_identical": true,
+      "id": 320001535,
+      "map_read_ns": 2200,
+      "map_scale_sha256": "ffadf8d89d37b3b55fe1847b513cf92e3be87e4c168708c7851845df96fb36be",
+      "map_weight_sha256": "9f1920337f88a2a0997e7c0f3a78812d076d73814e3f98b809ffe3ce569bfbab",
+      "shard": 127,
+      "source_read_ns": 11500,
+      "source_scale_sha256": "ffadf8d89d37b3b55fe1847b513cf92e3be87e4c168708c7851845df96fb36be",
+      "source_weight_sha256": "9f1920337f88a2a0997e7c0f3a78812d076d73814e3f98b809ffe3ce569bfbab"
+    },
+    {
+      "both_planes_identical": true,
+      "id": 12345678,
+      "map_read_ns": 4800,
+      "map_scale_sha256": "593531e28e966fc7ae95924fb9c057f091e3df1489e224580071d0d467a5c74a",
+      "map_weight_sha256": "2b851baedb15ea669ae35ecc17b5498f91aba688296d515e100f09178799d0ae",
+      "shard": 4,
+      "source_read_ns": 9200,
+      "source_scale_sha256": "593531e28e966fc7ae95924fb9c057f091e3df1489e224580071d0d467a5c74a",
+      "source_weight_sha256": "2b851baedb15ea669ae35ecc17b5498f91aba688296d515e100f09178799d0ae"
+    },
+    {
+      "both_planes_identical": true,
+      "id": 98765432,
+      "map_read_ns": 7700,
+      "map_scale_sha256": "23c50a468f13375776106689e5c72e6a894aaa75cd7a1e000ab67af174145832",
+      "map_weight_sha256": "48e416ebfa4b6c5c032da4337b62776b2d420bf7739424f0551346d5e349a301",
+      "shard": 39,
+      "source_read_ns": 10000,
+      "source_scale_sha256": "23c50a468f13375776106689e5c72e6a894aaa75cd7a1e000ab67af174145832",
+      "source_weight_sha256": "48e416ebfa4b6c5c032da4337b62776b2d420bf7739424f0551346d5e349a301"
+    },
+    {
+      "both_planes_identical": true,
+      "id": 200000000,
+      "map_read_ns": 8400,
+      "map_scale_sha256": "0c0195b4bee12bf61fd627b3e5bc41e2739382162981a310b2b8d0aba4b659ab",
+      "map_weight_sha256": "246097106b8d52347d266a11476ae222b2ac95ef925cff4d5e5b7fae2138e83f",
+      "shard": 79,
+      "source_read_ns": 8400,
+      "source_scale_sha256": "0c0195b4bee12bf61fd627b3e5bc41e2739382162981a310b2b8d0aba4b659ab",
+      "source_weight_sha256": "246097106b8d52347d266a11476ae222b2ac95ef925cff4d5e5b7fae2138e83f"
+    },
+    {
+      "both_planes_identical": true,
+      "id": 319999999,
+      "map_read_ns": 3500,
+      "map_scale_sha256": "b8d472ba284648b941bb0f2ed55ed52f601dfb63f13318bafddc2db4cbe2c1c6",
+      "map_weight_sha256": "c787736214306a4ed932facf2b27b4a3a39b93ffbff296330a6419cb84bd2853",
+      "shard": 127,
+      "source_read_ns": 6500,
+      "source_scale_sha256": "b8d472ba284648b941bb0f2ed55ed52f601dfb63f13318bafddc2db4cbe2c1c6",
+      "source_weight_sha256": "c787736214306a4ed932facf2b27b4a3a39b93ffbff296330a6419cb84bd2853"
+    }
+  ],
+  "status": "fail",
+  "failure_reason": {
+    "code": "ple_format_incompatible",
+    "message": "The public per-shard planar reader cannot address the existing packed map."
+  },
+  "public_reader": {
+    "public_disk_source": "flashinfer/experimental/b12x/sequence/ple_embedding/_disk.py",
+    "public_storage_layout": {
+      "rows": 320001536,
+      "scale": [
+        320001536,
+        10
+      ],
+      "weight": [
+        320001536,
+        80
+      ]
+    },
+    "public_map_opened": false,
+    "imports": [
+      {
+        "call": "resolve b12x.sequence.ple_embedding.DiskTable",
+        "source": "flashinfer/experimental/b12x/sequence/ple_embedding/_disk.py"
+      },
+      {
+        "call": "resolve b12x.sequence.engram.DiskTable",
+        "source": "flashinfer/experimental/b12x/sequence/engram/_disk.py"
+      }
+    ],
+    "native_stage": "load",
+    "raw_reader_opened_map": false,
+    "rows_returned": 0,
+    "format_counterexample": {
+      "checkpoint_shard_count": 128,
+      "checkpoint_shard_rows": 2500012,
+      "criterion": "Register the existing map directly with its checkpoint shard geometry",
+      "map_offset_rule": "data_offset + (id // rows_per_page) * page_bytes + (id % rows_per_page) * row_stride + plane_offset",
+      "map_row_0_plane_bases": [
+        0,
+        80
+      ],
+      "offset_mismatches": [
+        {
+          "id": 1,
+          "independent_reads_at_public_offsets": {
+            "scale": {
+              "matches_checkpoint": false,
+              "sha256": "4e9f90e0c91cea04e813712168c6494e2d0e235a5e6522397578fe53ca4cb17c"
+            },
+            "weight": {
+              "matches_checkpoint": false,
+              "sha256": "bd825170278a8bf0ae154af1a9a44dc74c2706b00a281255e6ffb0fd05dc4dfe"
+            }
+          },
+          "map_offsets": {
+            "scale": 176,
+            "weight": 96
+          },
+          "public_offsets_from_row_0": {
+            "scale": 90,
+            "weight": 80
+          },
+          "shard": 0
+        },
+        {
+          "id": 42,
+          "independent_reads_at_public_offsets": {
+            "scale": {
+              "matches_checkpoint": false,
+              "sha256": "ce89b894f6d73c6bc25091a1b3d0dc2afa5bfa6f3dd4f3ff9fb696627ffb0f1e"
+            },
+            "weight": {
+              "matches_checkpoint": false,
+              "sha256": "08dbdbbcf9f2dd90c52d1478458de8edd9ba0a236c53096eb871d77a79790c90"
+            }
+          },
+          "map_offsets": {
+            "scale": 4176,
+            "weight": 4096
+          },
+          "public_offsets_from_row_0": {
+            "scale": 500,
+            "weight": 3360
+          },
+          "shard": 0
+        }
+      ],
+      "one_row_shard_workaround": {
+        "note": "Offsets could be expressed with one-row pseudo-shards, not the checkpoint's shard geometry. Each plane registration grows and sorts the native source array; this was not attempted.",
+        "source_registrations": 640003072
+      },
+      "public_offset_rule": "source_offset[shard, plane] + (id % shard_rows) * plane_row_bytes",
+      "public_rule_source": "flashinfer/experimental/b12x/loader/_row_plan.h:ple_plan"
+    },
+    "compiler_errors": [
+      "'__cdecl' macro redefined [-Werror,-Wmacro-redefined]",
+      "call to undeclared function 'posix_memalign'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]",
+      "call to undeclared function 'fcntl'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]",
+      "use of undeclared identifier 'F_GETFL'",
+      "use of undeclared identifier 'O_DIRECT'",
+      "call to undeclared function 'pread'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]",
+      "use of undeclared identifier 'O_CLOEXEC'",
+      "use of undeclared identifier 'O_NONBLOCK'"
+    ],
+    "public_error_type": "RuntimeError",
+    "backend": "io_uring"
+  },
+  "module_audit": {
+    "scope": "Before/after native module snapshots in parent and candidate worker, not a system-wide or transient-load trace",
+    "parent": {
+      "closed_table_modules": [],
+      "mapped_basenames": [
+        "_bz2.pyd",
+        "_hashlib.pyd",
+        "_lzma.pyd",
+        "_psutil_windows.pyd",
+        "_socket.pyd",
+        "_wmi.pyd",
+        "advapi32.dll",
+        "amsi.dll",
+        "bcrypt.dll",
+        "bcryptprimitives.dll",
+        "clbcatq.dll",
+        "combase.dll",
+        "crypt32.dll",
+        "gdi32.dll",
+        "gdi32full.dll",
+        "imm32.dll",
+        "iphlpapi.dll",
+        "kernel.appcore.dll",
+        "kernel32.dll",
+        "kernelbase.dll",
+        "libcrypto-3-arm64.dll",
+        "mpoav.dll",
+        "msvcp_win.dll",
+        "msvcrt.dll",
+        "ntdll.dll",
+        "ole32.dll",
+        "oleaut32.dll",
+        "pdh.dll",
+        "powrprof.dll",
+        "profapi.dll",
+        "propsys.dll",
+        "psapi.dll",
+        "python3.dll",
+        "python313.dll",
+        "rpcrt4.dll",
+        "sechost.dll",
+        "select.pyd",
+        "shell32.dll",
+        "sspicli.dll",
+        "ucrtbase.dll",
+        "umpdc.dll",
+        "user32.dll",
+        "userenv.dll",
+        "uxtheme.dll",
+        "vcruntime140.dll",
+        "version.dll",
+        "win32u.dll",
+        "ws2_32.dll",
+        "wtsapi32.dll"
+      ],
+      "scope": "current native process, before and after probe"
+    },
+    "worker_images": [
+      "DXCore.dll",
+      "IPHLPAPI.DLL",
+      "KernelBase.dll",
+      "MpOAV.dll",
+      "_C.cp313-win_arm64.pyd",
+      "_asyncio.pyd",
+      "_bz2.pyd",
+      "_ctypes.pyd",
+      "_decimal.pyd",
+      "_hashlib.pyd",
+      "_lzma.pyd",
+      "_multiarray_umath.cp313-win_arm64.pyd",
+      "_multiprocessing.pyd",
+      "_overlapped.pyd",
+      "_psutil_windows.pyd",
+      "_queue.pyd",
+      "_socket.pyd",
+      "_ssl.pyd",
+      "_umath_linalg.cp313-win_arm64.pyd",
+      "_uuid.pyd",
+      "_win32sysloader.pyd",
+      "_wmi.pyd",
+      "advapi32.dll",
+      "amsi.dll",
+      "aoti_custom_ops.dll",
+      "armpl_lp64.dll",
+      "backend_with_compiler.dll",
+      "bcrypt.dll",
+      "bcryptprimitives.dll",
+      "c10.dll",
+      "c10_cuda.dll",
+      "caffe2_nvrtc.dll",
+      "checkpoint.dll",
+      "clbcatq.dll",
+      "combase.dll",
+      "crypt32.dll",
+      "cryptbase.dll",
+      "cublas64_13.dll",
+      "cublasLt64_13.dll",
+      "cudart64_13.dll",
+      "cudla.dll",
+      "cudnn64_9.dll",
+      "cudnn_adv64_9.dll",
+      "cudnn_cnn64_9.dll",
+      "cudnn_engines_precompiled64_9.dll",
+      "cudnn_engines_runtime_compiled64_9.dll",
+      "cudnn_engines_tensor_ir64_9.dll",
+      "cudnn_ext64_9.dll",
+      "cudnn_graph64_9.dll",
+      "cudnn_heuristic64_9.dll",
+      "cudnn_ops64_9.dll",
+      "cufft64_12.dll",
+      "cufftw64_12.dll",
+      "cupti64_2026.3.0.dll",
+      "curand64_10.dll",
+      "cusolver64_12.dll",
+      "cusolverMg64_12.dll",
+      "cusparse64_12.dll",
+      "dbgcore.dll",
+      "dbghelp.dll",
+      "gdi32.dll",
+      "gdi32full.dll",
+      "imm32.dll",
+      "jitbackend_test.dll",
+      "kernel.appcore.dll",
+      "kernel32.dll",
+      "libcrypto-3-arm64.dll",
+      "libffi-8.dll",
+      "libssl-3-arm64.dll",
+      "msvcp140-9cb625fcbc2fbbd6fca1aee8b24b0ebe.dll",
+      "msvcp140.dll",
+      "msvcp140_atomic_wait.dll",
+      "msvcp_win.dll",
+      "msvcrt.dll",
+      "mswsock.dll",
+      "nppc64_13.dll",
+      "nppial64_13.dll",
+      "nppicc64_13.dll",
+      "nppidei64_13.dll",
+      "nppif64_13.dll",
+      "nppig64_13.dll",
+      "nppim64_13.dll",
+      "nppist64_13.dll",
+      "nppisu64_13.dll",
+      "nppitc64_13.dll",
+      "npps64_13.dll",
+      "ntdll.dll",
+      "nvJitLink_130_0.dll",
+      "nvblas64_13.dll",
+      "nvcuda.dll",
+      "nvfatbin_130_0.dll",
+      "nvjpeg64_13.dll",
+      "nvperf_host.dll",
+      "nvperf_target.dll",
+      "nvrtc-builtins64_134.dll",
+      "nvrtc64_130_0.dll",
+      "ole32.dll",
+      "oleaut32.dll",
+      "pcsamplingutil.dll",
+      "pdh.dll",
+      "powrprof.dll",
+      "profapi.dll",
+      "propsys.dll",
+      "psapi.dll",
+      "python.exe",
+      "python3.dll",
+      "python313.dll",
+      "pywintypes313.dll",
+      "rpcrt4.dll",
+      "scipy_openblas-2f2f02de380415e7f45196be713cff6e.dll",
+      "sechost.dll",
+      "select.pyd",
+      "setupapi.dll",
+      "shell32.dll",
+      "shm.dll",
+      "sspicli.dll",
+      "torch.dll",
+      "torch_cpu.dll",
+      "torch_cuda.dll",
+      "torch_global_deps.dll",
+      "torch_python.dll",
+      "torchbind_test.dll",
+      "ucrtbase.dll",
+      "umpdc.dll",
+      "user32.dll",
+      "userenv.dll",
+      "uv.dll",
+      "uxtheme.dll",
+      "vcomp140.dll",
+      "vcruntime140.dll",
+      "version.dll",
+      "win32u.dll",
+      "ws2_32.dll",
+      "wtsapi32.dll"
+    ],
+    "worker_closed_table_modules": [],
+    "worker_pass": true
+  },
+  "peak_working_set_bytes": {
+    "parent": 247291904,
+    "worker": 632250368
+  }
+}
