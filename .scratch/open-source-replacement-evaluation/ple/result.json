@@ -1,8 +1,8 @@
 {
-  "adapter_commit": "511d31d0a125339d327e71cc22b40a2fde4945e1",
+  "adapter_commit": "30d0c8d2efd277fbcf06d7aaf6ff83214175a801",
   "decision": "Not a drop-in replacement for the existing 128-shard map on native Windows ARM64",
-  "raw_report_sha256": "9904710b6926eb7ab25fe2127afdf1e8a7b048106d970c17c678bb3b90a3af82",
-  "raw_details_sha256": "7bc64052e5d9bc830276ceea952183a0a7fc4de5baa24b5fdc049d63fd079d30",
+  "raw_report_sha256": "993f2dd416db69c08698e9f1319098355ed19aa81dcc2c26b7ab55ee7eff7858",
+  "raw_details_sha256": "70ee3392fc1b862a050ed4de59d85efde5417fa5d2f152c535543a7bf4f05de1",
   "candidate_version": {
     "commit": "9aa920602276537b27e017a762a71e3437fc7f0d",
     "release": "0.7.5",
@@ -15,9 +15,9 @@
   "full_map": {
     "bytes_read": 31207772160,
     "file": "map-9745478ddb83",
-    "open_ns": 45900,
+    "open_ns": 77600,
     "sha256": "cdd2cd9923278a0b013b223145c9e6d4ccee210f959c9e1728f8eca57138268a",
-    "stream_ns": 256840541900
+    "stream_ns": 253032090400
   },
   "metadata": {
     "boundary_shards": [
@@ -206,40 +206,40 @@
     {
       "both_planes_identical": true,
       "id": 0,
-      "map_read_ns": 6900,
+      "map_read_ns": 8000,
       "map_scale_sha256": "ed19808146a7da6b6a60b253e018b38bb56430f3c55ae262843e092ec2018032",
       "map_weight_sha256": "3f574edbc18b32140d0bbfe90919dc5858eb7c191b6aa93aaba4a6e37818169a",
       "shard": 0,
-      "source_read_ns": 21100,
+      "source_read_ns": 297600,
       "source_scale_sha256": "ed19808146a7da6b6a60b253e018b38bb56430f3c55ae262843e092ec2018032",
       "source_weight_sha256": "3f574edbc18b32140d0bbfe90919dc5858eb7c191b6aa93aaba4a6e37818169a"
     },
     {
       "both_planes_identical": true,
       "id": 1,
-      "map_read_ns": 2400,
+      "map_read_ns": 3700,
       "map_scale_sha256": "15cff3f1ae27b4eb1f29a499f6ff9df4cd573f97e770ba42d1e770a069475879",
       "map_weight_sha256": "dd1d60986f3c9e193b3b0850d1beacdbe2d24fd0d8475e054a864662b20eebdc",
       "shard": 0,
-      "source_read_ns": 4400,
+      "source_read_ns": 5700,
       "source_scale_sha256": "15cff3f1ae27b4eb1f29a499f6ff9df4cd573f97e770ba42d1e770a069475879",
       "source_weight_sha256": "dd1d60986f3c9e193b3b0850d1beacdbe2d24fd0d8475e054a864662b20eebdc"
     },
     {
       "both_planes_identical": true,
       "id": 41,
-      "map_read_ns": 2200,
+      "map_read_ns": 2400,
       "map_scale_sha256": "db7554e8b0a8ae6c6e9d288b4557b26fab9ddf116dc7acb77d58757f1984e2ca",
       "map_weight_sha256": "875798c0d32711d5a992421145287a3a6396ac2fd30ed20542e34a0813dd30c8",
       "shard": 0,
-      "source_read_ns": 5800,
+      "source_read_ns": 207700,
       "source_scale_sha256": "db7554e8b0a8ae6c6e9d288b4557b26fab9ddf116dc7acb77d58757f1984e2ca",
       "source_weight_sha256": "875798c0d32711d5a992421145287a3a6396ac2fd30ed20542e34a0813dd30c8"
     },
     {
       "both_planes_identical": true,
       "id": 42,
-      "map_read_ns": 2900,
+      "map_read_ns": 3000,
       "map_scale_sha256": "52edf1569cb293a413217b45ba6a60445b24b4ac5ece51e16117958abe9cf370",
       "map_weight_sha256": "a06f5bbc000bb5b4a34c3b04d774455c954dfa9c6079593ab5e43a9eeb9d3d38",
       "shard": 0,
@@ -250,107 +250,107 @@
     {
       "both_planes_identical": true,
       "id": 43,
-      "map_read_ns": 2000,
+      "map_read_ns": 2100,
       "map_scale_sha256": "cb25ac7585f4c93f683ab5b0b06b9c4472fdba83991da6a52d1dc50db3454895",
       "map_weight_sha256": "cba3cf893ca167620ef3d503227c8f368cb35b6532379ba3eb6d149503821c52",
       "shard": 0,
-      "source_read_ns": 3800,
+      "source_read_ns": 4000,
       "source_scale_sha256": "cb25ac7585f4c93f683ab5b0b06b9c4472fdba83991da6a52d1dc50db3454895",
       "source_weight_sha256": "cba3cf893ca167620ef3d503227c8f368cb35b6532379ba3eb6d149503821c52"
     },
     {
       "both_planes_identical": true,
       "id": 2500011,
-      "map_read_ns": 3900,
+      "map_read_ns": 174100,
       "map_scale_sha256": "3981fb167e1656aeb7d0d27542f5ed9954713dbb1cbbe84ff6d74b3d4e10c55c",
       "map_weight_sha256": "3fecb58588d0c06e7e7d0b8fdf70692a3364daff747685f9be280eda2351dff4",
       "shard": 0,
-      "source_read_ns": 9200,
+      "source_read_ns": 291400,
       "source_scale_sha256": "3981fb167e1656aeb7d0d27542f5ed9954713dbb1cbbe84ff6d74b3d4e10c55c",
       "source_weight_sha256": "3fecb58588d0c06e7e7d0b8fdf70692a3364daff747685f9be280eda2351dff4"
     },
     {
       "both_planes_identical": true,
       "id": 2500012,
-      "map_read_ns": 2000,
+      "map_read_ns": 2300,
       "map_scale_sha256": "88ff9d623b6cba1549e35f07652040714d658ebc5a62dace7c8fe905dd5c7d3f",
       "map_weight_sha256": "9cd0595c5d33652cb35d865a54fa766de2aa2b4fe7e5ab86b035077c736019aa",
       "shard": 1,
-      "source_read_ns": 7500,
+      "source_read_ns": 117700,
       "source_scale_sha256": "88ff9d623b6cba1549e35f07652040714d658ebc5a62dace7c8fe905dd5c7d3f",
       "source_weight_sha256": "9cd0595c5d33652cb35d865a54fa766de2aa2b4fe7e5ab86b035077c736019aa"
     },
     {
       "both_planes_identical": true,
       "id": 2500013,
-      "map_read_ns": 2000,
+      "map_read_ns": 2100,
       "map_scale_sha256": "6120419e828d9002b3ce835f584c6c392dcb32f14879e14dfe963412a4fbd3c2",
       "map_weight_sha256": "131a36ed0c08952914d681b4719dbd5504ec61639fc3b315f1de0a1f5e03b18b",
       "shard": 1,
-      "source_read_ns": 3900,
+      "source_read_ns": 4200,
       "source_scale_sha256": "6120419e828d9002b3ce835f584c6c392dcb32f14879e14dfe963412a4fbd3c2",
       "source_weight_sha256": "131a36ed0c08952914d681b4719dbd5504ec61639fc3b315f1de0a1f5e03b18b"
     },
     {
       "both_planes_identical": true,
       "id": 320001535,
-      "map_read_ns": 2200,
+      "map_read_ns": 3000,
       "map_scale_sha256": "ffadf8d89d37b3b55fe1847b513cf92e3be87e4c168708c7851845df96fb36be",
       "map_weight_sha256": "9f1920337f88a2a0997e7c0f3a78812d076d73814e3f98b809ffe3ce569bfbab",
       "shard": 127,
-      "source_read_ns": 11500,
+      "source_read_ns": 218000,
       "source_scale_sha256": "ffadf8d89d37b3b55fe1847b513cf92e3be87e4c168708c7851845df96fb36be",
       "source_weight_sha256": "9f1920337f88a2a0997e7c0f3a78812d076d73814e3f98b809ffe3ce569bfbab"
     },
     {
       "both_planes_identical": true,
       "id": 12345678,
-      "map_read_ns": 4800,
+      "map_read_ns": 157900,
       "map_scale_sha256": "593531e28e966fc7ae95924fb9c057f091e3df1489e224580071d0d467a5c74a",
       "map_weight_sha256": "2b851baedb15ea669ae35ecc17b5498f91aba688296d515e100f09178799d0ae",
       "shard": 4,
-      "source_read_ns": 9200,
+      "source_read_ns": 277700,
       "source_scale_sha256": "593531e28e966fc7ae95924fb9c057f091e3df1489e224580071d0d467a5c74a",
       "source_weight_sha256": "2b851baedb15ea669ae35ecc17b5498f91aba688296d515e100f09178799d0ae"
     },
     {
       "both_planes_identical": true,
       "id": 98765432,
-      "map_read_ns": 7700,
+      "map_read_ns": 171400,
       "map_scale_sha256": "23c50a468f13375776106689e5c72e6a894aaa75cd7a1e000ab67af174145832",
       "map_weight_sha256": "48e416ebfa4b6c5c032da4337b62776b2d420bf7739424f0551346d5e349a301",
       "shard": 39,
-      "source_read_ns": 10000,
+      "source_read_ns": 199200,
       "source_scale_sha256": "23c50a468f13375776106689e5c72e6a894aaa75cd7a1e000ab67af174145832",
       "source_weight_sha256": "48e416ebfa4b6c5c032da4337b62776b2d420bf7739424f0551346d5e349a301"
     },
     {
       "both_planes_identical": true,
       "id": 200000000,
-      "map_read_ns": 8400,
+      "map_read_ns": 5400,
       "map_scale_sha256": "0c0195b4bee12bf61fd627b3e5bc41e2739382162981a310b2b8d0aba4b659ab",
       "map_weight_sha256": "246097106b8d52347d266a11476ae222b2ac95ef925cff4d5e5b7fae2138e83f",
       "shard": 79,
-      "source_read_ns": 8400,
+      "source_read_ns": 211500,
       "source_scale_sha256": "0c0195b4bee12bf61fd627b3e5bc41e2739382162981a310b2b8d0aba4b659ab",
       "source_weight_sha256": "246097106b8d52347d266a11476ae222b2ac95ef925cff4d5e5b7fae2138e83f"
     },
     {
       "both_planes_identical": true,
       "id": 319999999,
-      "map_read_ns": 3500,
+      "map_read_ns": 4000,
       "map_scale_sha256": "b8d472ba284648b941bb0f2ed55ed52f601dfb63f13318bafddc2db4cbe2c1c6",
       "map_weight_sha256": "c787736214306a4ed932facf2b27b4a3a39b93ffbff296330a6419cb84bd2853",
       "shard": 127,
-      "source_read_ns": 6500,
+      "source_read_ns": 208300,
       "source_scale_sha256": "b8d472ba284648b941bb0f2ed55ed52f601dfb63f13318bafddc2db4cbe2c1c6",
       "source_weight_sha256": "c787736214306a4ed932facf2b27b4a3a39b93ffbff296330a6419cb84bd2853"
     }
   ],
   "status": "fail",
   "failure_reason": {
-    "code": "ple_format_incompatible",
-    "message": "The public per-shard planar reader cannot address the existing packed map."
+    "code": "ple_backend_unavailable_and_format_incompatible",
+    "message": "Native backend did not load; no candidate rows. Independently verified: public planar addresses differ from the packed map at checkpoint shard geometry."
   },
   "public_reader": {
     "public_disk_source": "flashinfer/experimental/b12x/sequence/ple_embedding/_disk.py",
@@ -537,6 +537,7 @@
       "advapi32.dll",
       "amsi.dll",
       "aoti_custom_ops.dll",
+      "apphelp.dll",
       "armpl_lp64.dll",
       "backend_with_compiler.dll",
       "bcrypt.dll",
@@ -648,10 +649,11 @@
       "wtsapi32.dll"
     ],
     "worker_closed_table_modules": [],
+    "worker_external_site_images": [],
     "worker_pass": true
   },
   "peak_working_set_bytes": {
-    "parent": 247291904,
-    "worker": 632250368
+    "parent": 247537664,
+    "worker": 631349248
   }
 }

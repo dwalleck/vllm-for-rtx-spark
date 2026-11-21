@@ -4,9 +4,9 @@ This is a native Windows ARM64 **reader compatibility** check, not a serving ben
 
 **Result: no-go as a drop-in (2026-11-21).** Both public `DiskTable` symbols imported on Windows ARM64, and public PLE computed the correct storage shapes. Its disk reader did not build: the native Clang invocation reached `fcntl`, `pread`, `O_DIRECT` and other unavailable POSIX interfaces. Neither `DiskTable` nor its underlying reader opened the map; **zero candidate rows** were returned. Independently, reads at the public planner's offsets for rows 1 and 42 gave the wrong bytes on both planes. Porting only the operating-system backend would not fix the format mismatch.
 
-The [measured receipt](result.json) identifies the adapter, checkpoint, wheel, module inventories and per-plane sample hashes. Two independent streaming implementations read all 31,207,772,160 bytes and produced SHA-256 `cdd2cd9923278a0b013b223145c9e6d4ccee210f959c9e1728f8eca57138268a`. The complete-wheel run used an exported harness-only tree from `511d31d0a125339d327e71cc22b40a2fde4945e1`, a fresh native environment with no port installed, and an unmodified wheel. No closed table DLL appeared in either process's before/after module snapshots. This is not a trace of transient loads or the project-wide stripped-install check.
+The [measured receipt](result.json) identifies the adapter, checkpoint, wheel, module inventories and per-plane sample hashes. Two independent streaming implementations read all 31,207,772,160 bytes and produced SHA-256 `cdd2cd9923278a0b013b223145c9e6d4ccee210f959c9e1728f8eca57138268a`. The reviewed run used an exported harness-only tree from `30d0c8d2efd277fbcf06d7aaf6ff83214175a801`, a private copy of the native dependencies with no port installed, and an unmodified wheel. Neither process's before/after module snapshots contained a closed table DLL; the worker had no foreign `site-packages` images. This is not a trace of transient loads or the project-wide stripped-install check.
 
-Diagnostic only: existing-file open 45.9 µs, median packed-oracle seek/read 2.9 µs across 13 samples with the OS cache **not flushed**, final checksum 256.84 s. Peak Windows working set: parent 247,291,904 bytes, candidate worker 632,250,368 bytes (separate processes; not additive peak RAM). There is **no public-reader latency or performance result**.
+Diagnostic only: existing-file open 77.6 µs, median packed-oracle seek/read 3.7 µs across 13 samples with the OS cache **not flushed**, final checksum 253.03 s. Peak Windows working set: parent 247,537,664 bytes, candidate worker 631,349,248 bytes (separate processes; not additive peak RAM). There is **no public-reader latency or performance result**.
 
 ## Storage contract
 
@@ -38,7 +38,7 @@ Push-Location $Work
 try {
     uv venv --python 3.13.18 measure
     $Py = (Resolve-Path measure/Scripts/python.exe).Path
-    uv pip install --python $Py --index-strategy unsafe-best-match -r $Requirements
+    uv pip install --python $Py --link-mode copy --index-strategy unsafe-best-match -r $Requirements
     if ($LASTEXITCODE) { throw 'Native measurement environment unavailable' }
     $Release = Invoke-RestMethod 'https://pypi.org/pypi/flashinfer-python/0.7.5/json'
     $Wheel = $Release.urls | Where-Object filename -eq 'flashinfer_python-0.7.5-py3-none-any.whl'
@@ -51,3 +51,5 @@ try {
 ```
 
 Preserve both JSON files. The harness checks the wheel digest before executing it and refuses to overwrite the detail receipt. Use a new directory for a repeat. Full-map SHA-256 identifies every byte **including padding**; it is not a checksum of a flat concatenation of checkpoint tensors, nor a publisher-supplied integrity signature. Exact sample IDs and per-plane SHA-256s are recorded independently of the public candidate.
+
+Use physical copies as shown: Windows may report an alternate hardlink's pathname for a mapped DLL. The worker intentionally treats an image attributed to a different `site-packages` as inconclusive rather than claiming clean provenance. Pre-construction/import errors are not, by themselves, evidence that a reader rejected particular map bytes. The raw receipt preserves the native stage and exception separately from the per-shard layout verdict.
