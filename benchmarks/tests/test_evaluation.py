@@ -27,17 +27,16 @@ class EvaluationCliTests(unittest.TestCase):
 
     def test_default_reports_all_seven_checks_as_not_run(self):
         result = self.run_cli()
-        self.assertEqual(self.report(result, 3), {
-            "schema_version": 1,
-            "status": "inconclusive",
-            "checks": [{
-                "check": name,
-                "status": "not_run",
-                "evidence": [],
-                "candidate_version": None,
-                "failure_reason": NOT_RUN,
-            } for name in CHECK_NAMES],
-        })
+        report = self.report(result, 3)
+        self.assertEqual(report["schema_version"], 1)
+        self.assertEqual(report["status"], "inconclusive")
+        self.assertEqual([item["check"] for item in report["checks"]], CHECK_NAMES)
+        for item in report["checks"]:
+            self.assertEqual(item["status"], "not_run")
+            self.assertEqual(item["evidence"], [])
+            self.assertIsNone(item["candidate_version"])
+            self.assertEqual(item["failure_reason"]["code"],
+                             "csf_inputs_required" if item["check"] == "csf" else "adapter_not_available")
         self.assertEqual(result.stdout, self.run_cli().stdout)
 
     def test_selected_checks_preserve_pins_in_canonical_order_without_passing(self):
@@ -53,14 +52,23 @@ class EvaluationCliTests(unittest.TestCase):
 
         report = self.report(result, 3)
         self.assertEqual(report["status"], "inconclusive")
-        self.assertEqual(report["checks"], [{
-            "check": name,
-            "status": "not_run",
-            "evidence": [],
-            "candidate_version": pin,
-            "failure_reason": NOT_RUN,
-        } for name, pin in [("csf", {"release": "0.7.5"}), ("basalt", basalt)]])
+        self.assertEqual([(r["check"], r["candidate_version"], r["status"]) for r in report["checks"]],
+                         [("csf", {"release": "0.7.5"}, "not_run"), ("basalt", basalt, "not_run")])
         self.assertEqual(result.stdout, reordered.stdout)
+
+    def test_wrong_checkpoint_is_not_a_decoder_mismatch_or_a_pass(self):
+        with tempfile.TemporaryDirectory() as directory:
+            model = Path(directory)
+            (model / "model.safetensors.index.json").write_text("{}", encoding="utf-8")
+            receipt = model / "details.json"
+            args = ("--check", "csf", "--csf-model", model, "--csf-evidence", receipt)
+            check = self.report(self.run_cli(*args), 3)["checks"][0]
+            self.assertEqual(check["status"], "inconclusive")
+            contents = receipt.read_bytes()
+            self.assertEqual(json.loads(contents)["completed_passes"], 0)
+            self.assertEqual(self.report(self.run_cli(*args), 1)["checks"][0]["failure_reason"]["code"],
+                             "csf_evidence_unwritable")
+            self.assertEqual(receipt.read_bytes(), contents)
 
     def test_baseline_receipt_identifies_the_wheel_in_the_report(self):
         receipt_path = (

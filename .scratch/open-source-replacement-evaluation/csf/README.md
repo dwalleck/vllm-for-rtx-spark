@@ -1,0 +1,23 @@
+# Ticket 04: NVFP4-CSF format comparison
+
+This measures the [FlashInfer 0.7.5 b12x CUDA decoder](https://github.com/flashinfer-ai/flashinfer/blob/9aa920602276537b27e017a762a71e3437fc7f0d/flashinfer/experimental/b12x/_lib/quant/nvfp4_csf.py) against the port's `src/recipes/qwen3_8/helpers/csf_codec.py:decode_csf_byte_window`. The oracle's own header credits earlier public b12x work; this is a compatibility check against the shipped port, not evidence of independent invention. No decoder is copied into the serving path. Windows hosts the RTX Spark; the candidate runs on Linux ARM64 via WSLC. This is not the native Windows build/import gate (ticket 07), the stripped-install gate (08), or a Marlin performance test.
+
+## Inputs and method
+
+- [NVIDIA Flash-Next checkpoint](https://huggingface.co/nvidia/Qwen3.8-Flash-Next-FP4-Local/tree/b9ce18a6887e18c089fdea8509a33e63429a3300), snapshot `b9ce18a6887e18c089fdea8509a33e63429a3300`. Read bounded fixed/exception ranges, not weights or the entire model. Expert 0, down/gate/up at layers 0 and 1, down/gate at 2 and 47. The checkpoint has a CSF declaration and tensor geometry, not literal numeric codec/layout tags. The reader admits only the original U8 fixed slabs and sorted little-endian U32 exceptions supported by codec 0/layout 0.
+- The candidate receives the original compressed bytes via `make_nvfp4_csf_batch`. Its `decode_nvfp4_csf_pair(..., mode=3)` expands all selected expert rows. The adapter reverses **only** the native F8_128x4 storage permutation to compare logical scale bytes; it does not re-quantize, decode nibbles or use tolerances. The oracle independently expands the same bytes in its normal row-major order. Any unexplained mismatch fails, including a single byte. Both passes must agree on inputs, geometry and outputs.
+- Mount only the evaluation harness, the single oracle source, the checkpoint and a new external evidence directory. No port DLL, cubin, wheel, kernel cache or model server is needed. `measure.py` traces successful file opens in the entire worker/JIT process tree (including non-ELF cubins); the harness also inspects process mappings. The allowlisted mounts and clean CUDA compiler cache matter: module enumeration alone cannot see a device module.
+
+## Replay
+
+Use a fresh Linux ARM64 GPU container on the RTX Spark. The base used here was `python:3.12-slim` (`python@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b`). Give it exclusive GPU access (`wslc run --gpus all`), not access to another running evaluation. Bind `benchmarks/evaluation` read-only at `/port/benchmarks/evaluation`; mount a directory containing **only** the oracle `csf_codec.py` read-only at `/port/src/recipes/qwen3_8/helpers`. Mount the checkpoint's HF cache repository read-only at `/checkpoint` (including its `blobs` and `snapshots`), and a fresh output directory at `/evidence`. Copy this directory's `measure.py` to `/evidence` before executing. In the container:
+
+```sh
+apt-get update && apt-get install -y --no-install-recommends g++ strace binutils
+pip install --no-deps 'https://files.pythonhosted.org/packages/5a/0b/3b15144dd4685431a68540cb506d48085da991124c6aa60661187938dda7/flashinfer_python-0.7.5-py3-none-any.whl#sha256=f7f3ba5c7e6b437734e9687d59ce6f5258642d5ac17c3ffbda78e290fe650ec3'
+pip install 'torch==2.12.0' 'numpy<3' 'nvidia-cutlass-dsl[cu13]==4.8.1' rich safetensors
+python /evidence/measure.py /port/benchmarks/evaluation/run.py \
+  /checkpoint/snapshots/b9ce18a6887e18c089fdea8509a33e63429a3300 /evidence/run-1
+```
+
+Use a new output directory for each execution. Preserve `report.json`, `details.json`, `opens.trace`, `trace-result.json` and `runtime.log`. The measurement is accepted only if the harness passes, all ten comparisons match byte-for-byte twice, and the successful-open trace has no forbidden CSF artifacts. This source-only use of the wheel exercises the production b12x kernel and its dependencies; it does not validate every FlashInfer distribution dependency.

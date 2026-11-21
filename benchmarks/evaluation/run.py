@@ -96,11 +96,24 @@ def main() -> int:
     parser.add_argument("--check", action="append", choices=CHECK_NAMES,
                         help="Select a check (repeatable; default: all checks).")
     parser.add_argument("--pins", type=Path, help="Optional JSON file of candidate pins keyed by check name.")
+    parser.add_argument("--csf-model", type=Path, help="Run the public CSF decoder on this pinned local checkpoint.")
+    parser.add_argument("--csf-evidence", type=Path, help="New JSON file for the CSF comparison evidence.")
     args = parser.parse_args()
 
     selected = set(args.check or CHECK_NAMES)
+    if bool(args.csf_model) != bool(args.csf_evidence) or (args.csf_model and "csf" not in selected):
+        parser.error("--csf-model and --csf-evidence must be supplied together for a selected csf check")
     pins, pin_error = load_pins(args.pins) if args.pins is not None else ({}, None)
     checks = [evaluate(name, pins, pin_error) for name in CHECK_NAMES if name in selected]
+    if "csf" in selected:
+        csf = next(check for check in checks if check["check"] == "csf")
+        if csf["status"] == "not_run":
+            if args.csf_model:
+                from csf_check import run_csf
+                run_csf(csf, args.csf_model, args.csf_evidence)
+            else:
+                csf["failure_reason"] = {"code": "csf_inputs_required",
+                                         "message": "Supply --csf-model and --csf-evidence to execute this check."}
     status, exit_code = summarize(checks)
     report = {"schema_version": 1, "status": status, "checks": checks}
     sys.stdout.buffer.write((json.dumps(report, indent=2, sort_keys=True) + "\n").encode("utf-8"))

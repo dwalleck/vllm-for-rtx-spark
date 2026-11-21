@@ -37,8 +37,8 @@ JSON uses schema-constrained generation. Only EOS-complete JSON responses are ch
 
 ## Open-source replacement evaluation
 
-Run from the repository root. The harness uses only the Python standard library and
-does not start a server or send requests.
+Without adapter inputs, the harness uses only the Python standard library.
+It never starts a server or sends requests.
 
 ```powershell
 $Py = (uv python find --no-python-downloads 3.13).Trim()
@@ -62,8 +62,9 @@ The optional `--pins` file is a UTF-8 JSON object keyed by check name, with or w
 a UTF-8 BOM. Each entry is a nonempty object of nonblank string keys and values,
 such as `{"csf": {"release": "0.7.5"}}`.
 Use separate fields for revisions and artifact digests (for example, Basalt's `commit`
-and `model_pack_sha256`). The harness records supplied pins for selected checks; it
-does not resolve or verify candidates. Omitted pins are reported as `null`. Malformed
+and `model_pack_sha256`). Without execution the harness only records the supplied
+pins. An executed CSF check verifies the pinned candidate and reports its identity.
+Unexecuted checks with omitted pins report `null`. Malformed
 pin entries fail their selected checks; an unreadable or invalid file fails all
 selected checks. These input failures do not indicate candidate incompatibility.
 
@@ -80,8 +81,10 @@ overall `status`, and a `checks` array. Each entry has a `check` name, `status`
 | 1 | `fail` | At least one selected check failed, even if others did not run. |
 | 3 | `inconclusive` | No check failed, but at least one was inconclusive or did not run. |
 
-Invalid CLI arguments exit 2 with a usage error and no report. There are no evaluation
-adapters yet, so valid inputs produce `not_run` entries with empty evidence, never a pass.
+Invalid CLI arguments exit 2 with a usage error and no report. To execute the
+CSF format check, supply `--check csf --csf-model <local-checkpoint> --csf-evidence <new-json-file>`
+in the isolated b12x GPU environment. See the [ticket 04 replay and evidence](../.scratch/open-source-replacement-evaluation/csf/README.md).
+Without these inputs CSF stays `not_run`; the other adapters are not executed.
 
 ## NVIDIA reference
 
