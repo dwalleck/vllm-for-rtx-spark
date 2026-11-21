@@ -225,7 +225,8 @@ def _loaded_images(process):
 
 
 def _closed_table_modules(images):
-    return sorted({path for path in images if "mbx_ple" in Path(path).name.casefold()})
+    return sorted({path for path in images if Path(path).name.casefold().startswith(
+        ("mbx_ple", "libmbx_ple", "libmbx_table", "mbx_table"))})
 
 
 def _worker(root, table, request):
@@ -336,13 +337,9 @@ def probe_candidate(wheel: Path, table: Path, metadata: dict, rows: list[dict]) 
             work = Path(scratch)
             root = work / "source"
             with ZipFile(handle) as archive:
-                # The wheel's official b12x bootstrap finds the embedded tree
-                # via flashinfer's spec without importing flashinfer itself.
-                archive.extractall(root, [
-                    name for name in archive.namelist()
-                    if name in ("b12x/__init__.py", "flashinfer/__init__.py")
-                    or name.startswith(_B12X)
-                ])
+                # Top-level helpers (e.g. _flashinfer_filelock on Windows) are
+                # also upstream inputs. Don't manufacture import failures by pruning the wheel.
+                archive.extractall(root)
             request, reply = work / "request.json", work / "reply.json"
             request.write_text(
                 json.dumps({"metadata": metadata, "ids": [row["id"] for row in rows]}),
