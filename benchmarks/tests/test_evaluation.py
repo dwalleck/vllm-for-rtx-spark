@@ -62,6 +62,16 @@ class EvaluationCliTests(unittest.TestCase):
         } for name, pin in [("csf", {"release": "0.7.5"}), ("basalt", basalt)]])
         self.assertEqual(result.stdout, reordered.stdout)
 
+    def test_utf8_bom_pin_file_preserves_candidate_version(self):
+        with tempfile.TemporaryDirectory() as directory:
+            pins = Path(directory) / "pins.json"
+            candidate = {"build": "révision"}
+            pins.write_text(json.dumps({"baseline": candidate}, ensure_ascii=False), encoding="utf-8-sig")
+            result = self.run_cli("--check", "baseline", "--pins", pins)
+
+        report = self.report(result, 3)
+        self.assertEqual(report["checks"][0]["candidate_version"], candidate)
+
     def test_malformed_pin_for_a_selected_check_fails_without_masking_unrun_checks(self):
         with tempfile.TemporaryDirectory() as directory:
             pins = Path(directory) / "pins.json"

@@ -43,15 +43,24 @@ does not start a server or send requests.
 ```powershell
 $Py = (uv python find --no-python-downloads 3.13).Trim()
 & $Py benchmarks/evaluation/run.py
-& $Py benchmarks/evaluation/run.py --check csf --check ple --pins candidate-pins.json > report.json
+```
+
+To save a report, put your pins in `benchmarks/results/candidate-pins.json` and use
+[PowerShell 7.4 or later](https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_redirection#redirecting-output-from-native-commands),
+which preserves the native stdout bytes when redirecting to a file.
+
+```powershell
+New-Item -ItemType Directory -Force benchmarks/results | Out-Null
+& $Py benchmarks/evaluation/run.py --check csf --check ple --pins benchmarks/results/candidate-pins.json > benchmarks/results/report.json
 ```
 
 Omit `--check` to select all checks: `csf`, `ple`, `loader`, `windows-build`,
 `stripped-artifacts`, `baseline`, and `basalt`. Repeat `--check` to select a subset.
 Reports list each selected check once, in the order above.
 
-The optional `--pins` file is a UTF-8 JSON object keyed by check name. Each entry is a
-nonempty object of nonblank string keys and values, such as `{"csf": {"release": "0.7.5"}}`.
+The optional `--pins` file is a UTF-8 JSON object keyed by check name, with or without
+a UTF-8 BOM. Each entry is a nonempty object of nonblank string keys and values,
+such as `{"csf": {"release": "0.7.5"}}`.
 Use separate fields for revisions and artifact digests (for example, Basalt's `commit`
 and `model_pack_sha256`). The harness records supplied pins for selected checks; it
 does not resolve or verify candidates. Omitted pins are reported as `null`. Malformed

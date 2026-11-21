@@ -37,7 +37,7 @@ def unique_keys(pairs: list[tuple[str, object]]) -> dict[str, object]:
 
 def load_pins(path: Path) -> tuple[dict[str, object], FailureReason | None]:
     try:
-        pins = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_keys)
+        pins = json.loads(path.read_text(encoding="utf-8-sig"), object_pairs_hook=unique_keys)
     except OSError:
         return {}, {"code": "pin_file_unreadable", "message": "Could not read the candidate pin file."}
     except (ValueError, RecursionError):
