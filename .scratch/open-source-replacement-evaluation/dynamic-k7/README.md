@@ -1,6 +1,27 @@
 # Ticket 03: dynamic-K7 baseline conditions
 
-## Observed result: blocked during warmup (2026-11-21)
+## Retry: eight throughput cells measured; full-output gate not met
+
+On 2026-11-21 the same verified wheel, profile, checkpoint and pagefile policy passed `/health`, model identification and a real completion. Existing cache directories were reused. The worker confirmed dynamic K=3–7. The runner exited 0 with `completed_benchmark_with_output_ceiling_truncation`. All 16 windows had valid token counts and their individual result files matched the recorded SHA-256s. Each window had at least one output hit the 512-token ceiling, so none was full-output eligible. The receipt extractor rejected the report. These rates describe the capped workload; they are not a full-output comparison or a quality pass.
+
+| Workload | Concurrency 1, tok/s | Concurrency 16, aggregate tok/s |
+|---|---:|---:|
+| Mixed | 68.025 | 224.475 |
+| Code | 62.375 | 308.125 |
+| Structured | 49.200 | 248.975 |
+| Prose | 43.650 | 230.075 |
+
+Rates are the arithmetic mean of two 20-second windows per cell. The 203 startup samples used the same counters as attempt 1. Windows commit limit at all three points below was 135,821,451,264 bytes. The post-KV sample was taken after server readiness.
+
+| Sample (UTC) | Committed bytes | Headroom bytes | GPU 0 framebuffer used (MiB of 98,304) |
+|---|---:|---:|---:|
+| Pre-launch 15:19:18.503 | 15,398,359,040 | 120,423,092,224 | 1,392 |
+| Lowest observed startup headroom 15:26:13.040 | 130,962,604,032 | 4,858,847,232 | 94,779 |
+| Post-KV 15:26:19.275 | 130,635,673,600 | 5,185,777,664 | 94,779 |
+
+External evidence: `evidence/03-run-20261121T151916Z/`. SHA-256: `benchmark/result.json` = `185e60bbe774196b36da4216e0ded54300ea7fb5309b7f017a3645a17a826582`; `memory.csv` = `7898101f0a115598bd6179918c8ef7e5df4e321af3b3c7ccb41a8ffa4415a4cd`; `server.log` = `603da8cb97ee867fc3b25dce752e6edfc92c1b85e23d00e7fecd89d6536a9b2a`; `attempt.json` = `5e4706fd408144bda9df34076b6884997be3967f06658f084f324dd86d3bf1f3`.
+
+## First attempt: blocked during warmup (2026-11-21)
 
 **No eligible throughput baseline.** The isolated `58e51e75bbe45792a6590eb0c3eba80d087fa14345e43409f9a0683378ada7de` wheel loaded the pinned model. The worker logged dynamic depth 3–7, 71.35 GiB for model loading, a 16.76 GiB KV reservation, and capacity of 959,473 tokens with a 409,600-token request limit. The last logged phase was Qwen GDN Triton kernel warmup. Before `/health` succeeded the driver stopped its server tree because sampled Windows system commit headroom fell below its 2 GiB safety floor. This was a **driver safety stop**, not an observed CUDA OOM or proof the model cannot serve. No completion, post-readiness sample or benchmark result exists (0/8 cells). The ticket stays open.
 
