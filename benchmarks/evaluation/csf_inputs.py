@@ -47,9 +47,16 @@ def _tensor_ranges(model: Path, names: Iterator[str]) -> dict[str, dict]:
 
     tensors = {}
     for shard, selected in by_shard.items():
-        path = (model / shard).resolve()
-        if not path.is_relative_to(model):
-            raise ValueError(f"{shard}: tensor path escapes the model directory")
+        relative = Path(shard)
+        if relative.is_absolute() or ".." in relative.parts:
+            raise ValueError(f"{shard}: expected a relative shard path")
+        path = (model / relative).resolve()
+        # Standard HF snapshots link each file to a direct child of the
+        # sibling blobs/ directory. Flat checkpoint exports need no exception.
+        hf_blob = (model.parent.name == "snapshots"
+                   and path.parent == model.parent.parent / "blobs")
+        if not (path.is_relative_to(model) or hf_blob):
+            raise ValueError(f"{shard}: tensor path escapes the checkpoint")
         with path.open("rb", buffering=0) as source:
             file_size = os.fstat(source.fileno()).st_size
             header_size, = struct.unpack("<Q", _read_exact(source, 8))
