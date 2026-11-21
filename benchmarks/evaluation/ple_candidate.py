@@ -143,6 +143,7 @@ def _public_open(root, table, meta, report):
         for scale, offset in enumerate(_map_offsets(meta, shard * meta["rows_per_shard"])):
             disk.add_shard(shard, str(table), offset, scale=bool(scale))
             report["public_map_opened"] = True
+    report["public_registration_complete"] = True
 
 
 def _canonical_loader(root):
@@ -304,7 +305,10 @@ def _worker(root, table, request):
             )
             if sys.platform == "win32":
                 audit["peak_working_set_bytes"] = process.memory_info().peak_wset
-            audit["passed"] = not audit["closed_table_modules"]
+            environment = Path(sys.prefix).resolve()
+            audit["external_site_images"] = sorted({path for path in audit["loaded_images_before"] + audit["loaded_images_after"]
+                if "site-packages" in Path(path).parts and not Path(path).resolve().is_relative_to(environment)})
+            audit["passed"] = not (audit["closed_table_modules"] or audit["external_site_images"])
         except Exception as exc:
             audit["error"] = _error(exc)
     return report
@@ -345,6 +349,14 @@ def probe_candidate(wheel: Path, table: Path, metadata: dict, rows: list[dict]) 
                 json.dumps({"metadata": metadata, "ids": [row["id"] for row in rows]}),
                 encoding="utf-8",
             )
+            # Do not forward another Python installation's DLL search directories.
+            windows = Path(os.environ["SystemRoot"])
+            path = [Path(sys.executable).parent, windows / "System32", windows]
+            if os.environ.get("CUDA_PATH"):
+                path.append(Path(os.environ["CUDA_PATH"]) / "bin")
+            cc = os.environ.get("CC")
+            if cc and Path(cc).is_absolute():
+                path.append(Path(cc).parent)
             completed = subprocess.run(
                 [
                     sys.executable, "-I", "-B", str(Path(__file__).resolve()),
@@ -353,6 +365,7 @@ def probe_candidate(wheel: Path, table: Path, metadata: dict, rows: list[dict]) 
                 cwd=work,
                 env={
                     **os.environ,
+                    "PATH": os.pathsep.join(map(str, path)),
                     "XDG_CACHE_HOME": str(work / "cache"),
                     "B12X_DISK_BACKEND": "io_uring",
                 },

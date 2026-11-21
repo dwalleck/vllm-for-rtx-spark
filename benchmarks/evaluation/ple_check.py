@@ -88,9 +88,16 @@ def measure(details, model, table, wheel):
         if candidate['audit']['closed_table_modules']:
             raise GateFailed('ple_closed_table_loaded', 'The public-reader worker loaded a closed table module.')
         if not candidate['audit']['passed']:
-            raise ValueError('The public-reader worker did not complete module inventory')
+            raise ValueError('The worker module inventory was incomplete or included another Python environment')
         if candidate['format_incompatible']:
+            if not candidate['opened_existing_map'] and candidate['native_stage'] == 'load':
+                raise GateFailed('ple_backend_unavailable_and_format_incompatible',
+                                 'Native backend did not load; no candidate rows. Independently verified: '
+                                 'public planar addresses differ from the packed map at checkpoint shard geometry.')
             raise GateFailed('ple_format_incompatible', 'The public per-shard planar reader cannot address the existing packed map.')
+        if not candidate.get('public_registration_complete'):
+            error = candidate['public_imports'][-1].get('error', {}).get('message', 'registration incomplete')
+            raise ValueError(f'Public PLE DiskTable did not register the full map: {error}')
         if not candidate['opened_existing_map'] or candidate['rows_returned'] != 13:
             raise ValueError('The public reader did not open the map and return all 13 rows')
         if not candidate['all_planes_identical']:
