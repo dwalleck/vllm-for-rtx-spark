@@ -10,7 +10,7 @@ import unittest
 
 HARNESS = Path(__file__).resolve().parents[1] / "evaluation" / "run.py"
 CHECK_NAMES = ["csf", "ple", "loader", "windows-build", "stripped-artifacts", "baseline", "basalt"]
-NOT_RUN = {"code": "adapter_not_available", "message": "No adapter is available for this check."}
+PLE_INPUTS = {"code": "ple_inputs_required", "message": "Supply --ple-model, --ple-map, --ple-wheel and --ple-evidence."}
 
 
 class EvaluationCliTests(unittest.TestCase):
@@ -36,7 +36,8 @@ class EvaluationCliTests(unittest.TestCase):
             self.assertEqual(item["evidence"], [])
             self.assertIsNone(item["candidate_version"])
             self.assertEqual(item["failure_reason"]["code"],
-                             "csf_inputs_required" if item["check"] == "csf" else "adapter_not_available")
+                             {"csf": "csf_inputs_required", "ple": "ple_inputs_required"}.get(
+                                 item["check"], "adapter_not_available"))
         self.assertEqual(result.stdout, self.run_cli().stdout)
 
     def test_selected_checks_preserve_pins_in_canonical_order_without_passing(self):
@@ -118,8 +119,21 @@ class EvaluationCliTests(unittest.TestCase):
             "status": "not_run",
             "evidence": [],
             "candidate_version": {"release": "0.7.5"},
-            "failure_reason": NOT_RUN,
+            "failure_reason": PLE_INPUTS,
         }])
+
+    def test_ple_does_not_touch_map_or_receipt_for_wrong_candidate(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            pins = root / "pins.json"
+            pins.write_text('{"ple":{"release":"wrong"}}', encoding="utf-8")
+            output = root / "details.json"
+            result = self.run_cli("--check", "ple", "--ple-map", root / "absent",
+                                  "--ple-model", root, "--ple-evidence", output,
+                                  "--ple-wheel", root / "absent.whl", "--pins", pins)
+            check = self.report(result, 1)["checks"][0]
+            self.assertEqual(check["failure_reason"]["code"], "candidate_pin_mismatch")
+            self.assertFalse(output.exists())
 
     def test_unreadable_or_invalid_pin_file_produces_structured_failure(self):
         with tempfile.TemporaryDirectory() as directory:

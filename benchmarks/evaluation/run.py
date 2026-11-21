@@ -98,11 +98,18 @@ def main() -> int:
     parser.add_argument("--pins", type=Path, help="Optional JSON file of candidate pins keyed by check name.")
     parser.add_argument("--csf-model", type=Path, help="Run the public CSF decoder on this pinned local checkpoint.")
     parser.add_argument("--csf-evidence", type=Path, help="New JSON file for the CSF comparison evidence.")
+    parser.add_argument("--ple-model", type=Path, help="Pinned local Flash-Next checkpoint.")
+    parser.add_argument("--ple-map", type=Path, help="Existing NVMe table map (read-only).")
+    parser.add_argument("--ple-wheel", type=Path, help="Pinned FlashInfer 0.7.5 wheel.")
+    parser.add_argument("--ple-evidence", type=Path, help="New JSON file for the native PLE evidence.")
     args = parser.parse_args()
 
     selected = set(args.check or CHECK_NAMES)
     if bool(args.csf_model) != bool(args.csf_evidence) or (args.csf_model and "csf" not in selected):
         parser.error("--csf-model and --csf-evidence must be supplied together for a selected csf check")
+    ple_inputs = (args.ple_model, args.ple_map, args.ple_wheel, args.ple_evidence)
+    if any(ple_inputs) and (not all(ple_inputs) or "ple" not in selected):
+        parser.error("--ple-model, --ple-map, --ple-wheel and --ple-evidence require each other and a selected ple check")
     pins, pin_error = load_pins(args.pins) if args.pins is not None else ({}, None)
     checks = [evaluate(name, pins, pin_error) for name in CHECK_NAMES if name in selected]
     if "csf" in selected:
@@ -114,6 +121,15 @@ def main() -> int:
             else:
                 csf["failure_reason"] = {"code": "csf_inputs_required",
                                          "message": "Supply --csf-model and --csf-evidence to execute this check."}
+    if "ple" in selected:
+        ple = next(check for check in checks if check["check"] == "ple")
+        if ple["status"] == "not_run":
+            if args.ple_model:
+                from ple_check import run_ple
+                run_ple(ple, *ple_inputs)
+            else:
+                ple["failure_reason"] = {"code": "ple_inputs_required",
+                                         "message": "Supply --ple-model, --ple-map, --ple-wheel and --ple-evidence."}
     status, exit_code = summarize(checks)
     report = {"schema_version": 1, "status": status, "checks": checks}
     sys.stdout.buffer.write((json.dumps(report, indent=2, sort_keys=True) + "\n").encode("utf-8"))
