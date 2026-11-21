@@ -83,7 +83,61 @@ register_provider_module("vllm._rtx_spark.kernels.example_provider")
 
 The example requires an implemented module. The common startup path runs each declared module once per process and passes programmatic declarations to Windows spawn workers through the environment. Provider lookups and kernel builds use the same initialization. Direct registration of a callback in the parent alone does not make it available to workers.
 
-Run `python -m unittest discover -s tests -p '*_test.py'` for CPU contracts. Check a fresh composed source tree after changing patches or copy rules. Compilation and GPU validation are separate steps.
+### Portable checks
+
+From the repository root, run this on any supported PowerShell platform with uv:
+
+```powershell
+pwsh -NoProfile -File scripts/check.ps1 -Mode Portable
+```
+
+Portable checks do not require a native vLLM/Torch installation, CUDA Toolkit, or GPU.
+
+### Native CPU contracts
+
+On Windows ARM64, use an existing runtime environment with native CPython 3.13,
+the vLLM wheel and its runtime dependencies (including the manifest's NVIDIA
+Torch build). The checker resolves Python with `uv python find`, checks its
+architecture and prerequisites before discovery, and does not install Python
+or heavy runtime dependencies. Use the active or repository virtual environment,
+or pass its interpreter explicitly:
+
+```powershell
+pwsh -NoProfile -File scripts/check.ps1
+pwsh -NoProfile -File scripts/check.ps1 -Mode Native -RuntimePython .venv/Scripts/python.exe
+```
+
+Native runs the portable checks as well as all `tests/*_test.py` contracts. It
+excludes exactly `yarn_rope_contract_test.py` from checkout discovery and runs
+that file in its own isolated process against the installed vLLM wheel. Leave
+normal GPU visibility available for that process: vLLM discovers its platform,
+but RoPE uses CPU tensors and asserts CUDA has not been initialized. The other
+tests run with `CUDA_VISIBLE_DEVICES=-1`; no model loads or GPU benchmarks run.
+Source-extracted cases still report their existing skips when `--site`,
+`--baseline`, or `VLLM_RTX_SPARK_SOURCE_DIR` inputs are not supplied. Run the
+relevant test files directly with their documented inputs to cover those cases.
+Check a fresh composed source tree after changing patches or copy rules.
+
+### Native build preflight
+
+Before compiling the vLLM extensions, check the selected toolkit without a
+build environment, source preparation, or compilation:
+
+```powershell
+pwsh -NoProfile -File scripts/check.ps1 -Mode BuildPreflight
+pwsh -NoProfile -File scripts/check.ps1 -Mode BuildPreflight -CudaRoot '<CUDA Toolkit root>'
+```
+
+This uses the same check as `scripts/build_vllm.py build`: run `nvcc --version`
+from the explicit toolkit root (`-CudaRoot` here, `--cuda-root` in the Python
+builder), otherwise use `CUDA_PATH`, then `nvcc.exe` on `PATH`. The compiler
+must match `platform.cuda_toolkit` in `patches/vllm/manifest.json`: the release
+pins nvcc **13.4.92**, supplied by CUDA Toolkit **13.4.3**. A `13.4` release
+label or the older `13.4.59` compiler is insufficient. To select the same
+toolkit for `scripts/build-vllm.ps1`, set `CUDA_PATH` to its root before invoking
+the build. CMake receives the verified toolkit and compiler; use a fresh build
+directory if its cache names a different compiler. The historical baseline
+replay pins are unchanged. Compilation and GPU validation are separate steps.
 
 ## Windows ARM64 tool compatibility
 

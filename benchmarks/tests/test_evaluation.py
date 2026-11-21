@@ -62,6 +62,22 @@ class EvaluationCliTests(unittest.TestCase):
         } for name, pin in [("csf", {"release": "0.7.5"}), ("basalt", basalt)]])
         self.assertEqual(result.stdout, reordered.stdout)
 
+    def test_baseline_receipt_identifies_the_wheel_in_the_report(self):
+        receipt_path = (
+            HARNESS.parents[2] / ".scratch/open-source-replacement-evaluation"
+            / "baseline-replay/historical-build.json"
+        )
+        receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
+        baseline = {key: receipt[key] for key in ("port_commit", "wheel_sha256")}
+        with tempfile.TemporaryDirectory() as directory:
+            pins = Path(directory) / "pins.json"
+            pins.write_text(json.dumps({"baseline": baseline}), encoding="utf-8")
+            report = self.report(self.run_cli("--check", "baseline", "--pins", str(pins)), 3)
+        [check] = report["checks"]
+        self.assertEqual(check["check"], "baseline")
+        self.assertEqual(check["candidate_version"], baseline)
+        self.assertEqual(check["status"], "not_run")
+
     def test_utf8_bom_pin_file_preserves_candidate_version(self):
         with tempfile.TemporaryDirectory() as directory:
             pins = Path(directory) / "pins.json"

@@ -9,12 +9,13 @@ import io
 import json
 import os
 from pathlib import Path
-import platform
+import re
 import runpy
 import shutil
 import struct
 import subprocess
 import sys
+import sysconfig
 import tarfile
 import zipfile
 
@@ -182,22 +183,71 @@ def dependencies() -> list[str]:
     return result
 
 
-def build_native(source: Path, build: Path, jobs: int):
+def require_build_python():
+    version = MANIFEST["platform"]["python"]
+    if (sysconfig.get_platform(), sys.implementation.name) != ("win-arm64", "cpython"):
+        raise RuntimeError("Native core builds require Windows ARM64 CPython")
+    if ".".join(map(str, sys.version_info[:2])) != version:
+        raise RuntimeError("Use this release's native Python " + version)
+
+
+def check_cuda_compiler(cuda_root: Path | None) -> Path:
+    """Select and verify the very same nvcc that native CMake will use."""
+    if cuda_root is None and (configured := os.environ.get("CUDA_PATH")):
+        cuda_root = Path(configured)
+    if cuda_root is not None:
+        nvcc = cuda_root.resolve() / "bin/nvcc.exe"
+    elif found := shutil.which("nvcc.exe"):
+        nvcc = Path(found).resolve()
+    else:
+        raise RuntimeError("nvcc.exe not found; set CUDA_PATH or pass a CUDA toolkit root")
+    if not nvcc.is_file():
+        raise RuntimeError(f"nvcc.exe not found at {nvcc}; select a CUDA toolkit root containing bin/nvcc.exe")
+
+    report = subprocess.run([str(nvcc), "--version"], stdout=subprocess.PIPE,
+                            stderr=subprocess.STDOUT, encoding="utf-8", errors="replace")
+    if report.returncode:
+        raise RuntimeError(f"{nvcc} --version failed (exit {report.returncode}): {report.stdout.strip()}")
+    match = re.search(r"\bV(\d+\.\d+\.\d+)(?=\s|,|$)", report.stdout)
+    actual = match.group(1) if match else "unknown"
+    expected = MANIFEST["platform"]["cuda_toolkit"]
+    if actual != expected:
+        raise RuntimeError(f"Expected nvcc {expected}, found {actual} at {nvcc}. Select the pinned CUDA toolkit root.")
+    print(f"nvcc {actual}: {nvcc}", flush=True)
+    return nvcc
+
+
+def require_matching_cuda_cache(build: Path, nvcc: Path):
+    cache = build / "CMakeCache.txt"
+    if not cache.is_file():
+        return
+    for line in cache.read_text(encoding="utf-8", errors="replace").splitlines():
+        if line.startswith("CMAKE_CUDA_COMPILER:"):
+            previous = line.partition("=")[2].strip()
+            if previous and Path(previous).resolve() != nvcc:
+                raise RuntimeError(f"{build} already uses {previous}; use a fresh --build-dir for {nvcc}")
+            break
+
+
+def build_native(source: Path, build: Path, jobs: int, nvcc: Path):
     manifest = MANIFEST
-    if sys.platform != "win32" or platform.machine().upper() not in ("ARM64", "AARCH64"):
-        raise RuntimeError("Native core builds require Windows ARM64 Python")
-    if ".".join(map(str, sys.version_info[:2])) != manifest["platform"]["python"]:
-        raise RuntimeError("Use this release's native Python " + manifest["platform"]["python"])
     import torch
     if torch.__version__ != manifest["platform"]["torch"]:
         raise RuntimeError("Use the tested NVIDIA ARM64 torch==" + manifest["platform"]["torch"])
-    if shutil.which("cl") is None or shutil.which("nvcc") is None:
-        raise RuntimeError("Enter the native ARM64 MSVC environment and install CUDA " + manifest["platform"]["cuda_toolkit"])
+    if shutil.which("cl") is None:
+        raise RuntimeError("Enter the native ARM64 MSVC environment")
+    cuda_root = nvcc.parent.parent.as_posix()
+    compiler = nvcc.as_posix()
     environment = dict(os.environ, VLLM_TARGET_DEVICE="cuda",
                        TORCH_CUDA_ARCH_LIST=manifest["build"]["torch_cuda_arch_list"],
-                       VLLM_BUILD_EXTERNAL_KERNELS="0")
+                       VLLM_BUILD_EXTERNAL_KERNELS="0",
+                       CUDA_PATH=cuda_root, CUDA_HOME=cuda_root, CUDATOOLKIT_ROOT=cuda_root, CUDACXX=compiler,
+                       PATH=str(nvcc.parent) + os.pathsep + os.environ.get("PATH", ""))
     run(["cmake", "-S", source, "-B", build, "-G", "Ninja", "-DCMAKE_BUILD_TYPE=Release",
          "-DCMAKE_CXX_COMPILER=cl", "-DCMAKE_CUDA_FLAGS=-target-dir=arm64",
+         "-DCMAKE_CUDA_COMPILER:FILEPATH=" + compiler,
+         "-DCUDA_NVCC_EXECUTABLE:FILEPATH=" + compiler,
+         "-DNVCC_EXECUTABLE:FILEPATH=" + compiler,
          "-DCMAKE_CUDA_ARCHITECTURES=" + manifest["build"]["cuda_architectures"],
          "-DVLLM_PYTHON_EXECUTABLE=" + sys.executable,
          "-DVLLM_BUILD_EXTERNAL_KERNELS=OFF", "-DVLLM_BUILD_SM120_CUTLASS=OFF",
@@ -294,20 +344,30 @@ def wheel(source: Path, native: Path, output: Path) -> dict:
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("prepare", "build", "wheel"))
+    parser.add_argument("command", choices=("prepare", "build", "wheel", "preflight"))
     parser.add_argument("--source-dir", type=Path)
     parser.add_argument("--upstream-dir", type=Path, help="Optional local checkout of the pinned upstream commit")
     parser.add_argument("--native-dir", type=Path, help="Directory containing both completed ARM64 extensions for wheel mode")
     parser.add_argument("--build-dir", type=Path)
+    parser.add_argument("--cuda-root", type=Path, help="Toolkit root for build or preflight (defaults to CUDA_PATH, then PATH)")
     parser.add_argument("--output", type=Path, default=ROOT / "dist")
     parser.add_argument("--jobs", type=int, default=2, choices=range(1, 9))
     args = parser.parse_args()
+    if args.command in ("build", "preflight"):
+        try:
+            require_build_python()
+            nvcc = check_cuda_compiler(args.cuda_root)
+            if args.command == "preflight":
+                return
+            build = (args.build_dir or ROOT / ".build" / ("vllm-native-" + UPSTREAM_VERSION)).resolve()
+            require_matching_cuda_cache(build, nvcc)
+        except (OSError, RuntimeError) as error:
+            parser.exit(1, f"{error}\n")
     source = (args.source_dir or ROOT / ".build" / ("vllm-" + UPSTREAM_VERSION)).resolve()
     if args.command in ("prepare", "build"):
         result = prepare(source, args.upstream_dir)
     if args.command == "build":
-        build = (args.build_dir or ROOT / ".build" / ("vllm-native-" + UPSTREAM_VERSION)).resolve()
-        native = build_native(source, build, args.jobs)
+        native = build_native(source, build, args.jobs, nvcc)
         result = wheel(source, native, args.output.resolve())
         result["native_extensions_recompiled_by_this_command"] = True
     elif args.command == "wheel":
