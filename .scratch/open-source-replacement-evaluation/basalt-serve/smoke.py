@@ -424,8 +424,14 @@ def effective_config(report, out):
     }
     require(status["status"] == 200 and status["body"]["context"]["native"] == context,
             "The pinned server did not report the loaded context")
-    require(facts.get("kv") == "int8" and any(a["kind"] == "solo" and a["allocated_bytes"] > 0 for a in allocations),
-            "The native engine did not report INT8 KV and a nonempty solo KV/state allocation")
+    flags = report["launch"]["server_argv"]
+    slots = int(flags[flags.index("--parallel") + 1])
+    kind = "solo" if slots == 1 else "slot"
+    active = [a for a in allocations if a["kind"] == kind and a["target"] == "cuda0"
+              and a["tokens"] == context and a["allocated_bytes"] > 0]
+    require(facts.get("kv") == "int8" and len(active) == slots
+            and (slots == 1 or facts.get("batch_slots") == slots),
+            f"Expected {slots} nonempty {kind} INT8 KV/state allocations at the advertised context")
 
 
 def stop(wrapper, job, started, force=False):
