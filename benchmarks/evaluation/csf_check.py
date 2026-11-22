@@ -64,6 +64,7 @@ def compare(model, details):
             details['last_candidate_call'] = {'symbol': 'decode_nvfp4_csf_pair adapter', 'projection': item['name'],
                                               'attempt': attempt + 1}
             actual = decode(fixed, exceptions, rows, columns)
+            details['decode_returns'] += 1
             match = len(reference) == rows * columns and reference == actual
             item.update(fixed_bytes=len(fixed), exception_bytes=len(exceptions), scale_bytes=len(actual),
                         fixed_sha256=sha256(fixed).hexdigest(), exceptions_sha256=sha256(exceptions).hexdigest(),
@@ -94,7 +95,7 @@ def run_csf(result, model, output):
         return
     result['candidate_version'] = PIN
     details = dict(check='csf', candidate_version=PIN, checkpoint_revision=MODEL_REVISION,
-                   checkpoint_index_sha256=INDEX_SHA256, oracle_sha256=ORACLE_SHA256, completed_passes=0)
+                   checkpoint_index_sha256=INDEX_SHA256, oracle_sha256=ORACLE_SHA256, completed_passes=0, decode_returns=0)
     try:
         # Never overwrite a previous receipt (including on a failed run).
         with output.open('xb') as stream:

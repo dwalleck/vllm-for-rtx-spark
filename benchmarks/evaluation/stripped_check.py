@@ -124,7 +124,7 @@ def _audit_summary(before: dict, after: dict) -> dict:
     phases = {"setup": before.get("setup", {}), "before": before.get("snapshot", {}),
               "after": after.get("snapshot", {}), "python_audit": after.get("python_audit", {})}
     closed = [phase for phase, data in phases.items()
-              if data.get("error", {}).get("code") == _CLOSED or data.get("denied_attempts")]
+              if data.get("error", {}).get("code") == _CLOSED or data.get("closed_attempt_count")]
     same_process = isinstance(before.get("pid"), int) and before.get("pid") == after.get("pid")
     invoked = after.get("operation_invoked") is True
     complete = same_process and invoked and all(value.get("status") == "pass" for value in phases.values())
@@ -141,8 +141,8 @@ def _public_path(name: str, detail: dict, status: str) -> dict:
         call = detail.get("last_candidate_call", {})
         attempted = call.get("symbol") == "decode_nvfp4_csf_pair adapter" and bool(call.get("projection"))
         projections = detail.get("projections", [])
-        returned = len(projections) + int(bool(detail.get("mismatch", {}).get("candidate_sha256")))
-        complete = (detail.get("completed_passes", 0) >= 1 and len(projections) == 10
+        returned = detail.get("decode_returns", 0)
+        complete = (detail.get("completed_passes") == 2 and returned == 20 and len(projections) == 10
                     and all(row.get("candidate_sha256") for row in projections))
         progress = {"last_candidate_call": call, "completed_passes": detail.get("completed_passes", 0)}
     elif name == "ple":
@@ -168,7 +168,7 @@ def _public_path(name: str, detail: dict, status: str) -> dict:
                     and returned == len(detail.get("port_rows", [])))
         progress = {"stage": stage, "matched_tensors": detail.get("matched_tensors", 0)}
     return {"candidate_operation_attempted": attempted, "returned_outputs": returned, **progress,
-            "status": "pass" if attempted and complete else "fail" if attempted and status == "fail" else "inconclusive"}
+            "status": "pass" if attempted and complete and status == "pass" else "fail" if attempted and status == "fail" else "inconclusive"}
 
 
 def _launch(name: str, directory: Path, tree: Path, model: Path, table: Path, wheel: Path,

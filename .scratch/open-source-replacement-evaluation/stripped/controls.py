@@ -1,6 +1,7 @@
 """Exercise the actual stripped-artifact rejection paths with harmless, disposable identities."""
 import importlib.util
 import json
+import os
 from pathlib import Path
 import sys
 
@@ -20,7 +21,7 @@ def rejected(probe):
 def main(tree, wheel):
     source = tree / 'benchmarks/evaluation'
     sys.path.insert(0, str(source))
-    from stripped_inventory import preflight, prepare_worker, snapshot
+    from stripped_inventory import install_audit_hook, preflight, prepare_worker, snapshot
 
     cubin = source / 'marlin_csf.sm_121a.cubin'
     with cubin.open('xb') as marker:
@@ -46,7 +47,24 @@ def main(tree, wheel):
     finally:
         sys.modules.pop(name, None)
         wrapper.unlink()
-    print(json.dumps({'absent_tree_rejection': disk, 'loaded_module_rejection': memory}, indent=2))
+    audit = install_audit_hook()
+    try:
+        with os.add_dll_directory(str(tree.parent)):
+            raise RuntimeError('Foreign search root accepted')
+    except PermissionError:
+        policy = audit()
+    if policy['status'] != 'inconclusive' or policy['closed_attempt_count'] != 0:
+        raise RuntimeError('A foreign search root was misreported as a closed artifact')
+    try:
+        cubin.read_bytes()
+    except PermissionError:
+        closed = audit()
+    else:
+        raise RuntimeError('Open for a closed identity was not denied')
+    if closed['status'] != 'fail' or closed['closed_attempt_count'] != 1:
+        raise RuntimeError('Closed-identity denial was not recorded')
+    print(json.dumps({'absent_tree_rejection': disk, 'loaded_module_rejection': memory,
+                      'foreign_resolver_denial': policy, 'closed_open_denial': closed}, indent=2))
 
 
 if __name__ == '__main__':

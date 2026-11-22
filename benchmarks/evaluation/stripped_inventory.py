@@ -520,13 +520,15 @@ def install_audit_hook():
     """Deny Python audit events for closed identities; native opens are not traced."""
     roots = _prepared()
     attempts = []
-    count = 0
+    count = closed = 0
 
-    def deny(event, target):
-        nonlocal count
+    def deny(event, target, *, closed_identity=True):
+        nonlocal count, closed
         count += 1
+        closed += int(closed_identity)
         if len(attempts) < 100:
-            attempts.append({"event": event, "target": str(target)})
+            attempts.append({"event": event, "target": str(target),
+                             "kind": "closed_identity" if closed_identity else "foreign_search_root"})
         raise PermissionError(f"Stripped proof denied {event}: {target}")
 
     def hook(event, args):
@@ -546,13 +548,14 @@ def install_audit_hook():
                 try:
                     canonical = path.resolve(strict=True)
                 except OSError:
-                    deny(event, value)
+                    deny(event, value, closed_identity=False)
                 if (not path.is_absolute() or not _native_allowed(canonical, roots)
                         or _external_site(path, roots) or _external_site(canonical, roots)):
-                    deny(event, value)
+                    deny(event, value, closed_identity=False)
 
     def receipt():
-        return {"status": "fail" if count else "pass", "denied_attempt_count": count,
+        return {"status": "fail" if closed else "inconclusive" if count else "pass",
+                "denied_attempt_count": count, "closed_attempt_count": closed,
                 "denied_attempts": list(attempts), "method": "CPython audit events only; no native/OS-open tracing"}
 
     sys.addaudithook(hook)

@@ -72,6 +72,18 @@ class EvaluationCliTests(unittest.TestCase):
                              "csf_evidence_unwritable")
             self.assertEqual(receipt.read_bytes(), contents)
 
+    def test_stripped_check_rejects_wrong_release_before_writing_evidence(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            pins, receipt = root / "pins.json", root / "receipt.json"
+            pins.write_text(json.dumps({"stripped-artifacts": {"release": "wrong"}}), encoding="utf-8")
+            report = self.report(self.run_cli(
+                "--check", "stripped-artifacts", "--pins", pins, "--stripped-model", root,
+                "--stripped-map", root / "map", "--stripped-wheel", root / "wheel", "--stripped-evidence", receipt,
+            ), 1)
+            self.assertEqual(report["checks"][0]["failure_reason"]["code"], "candidate_pin_mismatch")
+            self.assertFalse(receipt.exists())
+
     def test_baseline_receipt_identifies_the_wheel_in_the_report(self):
         receipt_path = (
             HARNESS.parents[2] / ".scratch/open-source-replacement-evaluation"
