@@ -315,6 +315,7 @@ def main() -> int:
     parser.add_argument("upstream", type=Path, help="clean FlashInfer checkout at v0.7.5")
     parser.add_argument("output", type=Path, help="new external receipt directory")
     parser.add_argument("--group-timeout", type=int, default=600, metavar="SECONDS")
+    parser.add_argument("--group", action="append", help="Run a named receipt group only (repeatable).")
     parser.add_argument("--standalone-if-conftest-blocked", action="store_true",
                         help="run focused diagnostics without tests/conftest.py; never count as stock")
     args = parser.parse_args()
@@ -328,6 +329,12 @@ def main() -> int:
     origins = verify_wheel()
     expected_origins = {**origins, "tests": str(root / "tests/__init__.py")}
     groups = make_groups(tracked)
+    if args.group:
+        selected = set(args.group)
+        unknown = selected - {name for name, _, _ in groups}
+        if unknown:
+            parser.error(f"Unknown group(s): {', '.join(sorted(unknown))}")
+        groups = [group for group in groups if group[0] in selected]
     out.mkdir(parents=True, exist_ok=False)
 
     env = dict(os.environ)
@@ -384,7 +391,7 @@ def main() -> int:
         if stock["status"] != "global_conftest_load_error":
             continue
         blocked.add(name)
-        if i != 0:
+        if i != 0 or len(groups) == 1:
             continue
         # The same global conftest gates every selected file. Still attempt
         # all remaining stock targets, but in one response-file invocation.
