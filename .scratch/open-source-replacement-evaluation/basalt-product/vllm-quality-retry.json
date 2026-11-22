@@ -1,0 +1,96 @@
+{
+  "utc": {
+    "start": "2026-11-22T07:54:21.370904+00:00",
+    "server_launch": "2026-11-22T07:55:02.710593+00:00",
+    "healthy": "2026-11-22T08:01:04.580052+00:00",
+    "smoke_passed": "2026-11-22T08:01:06.757398+00:00",
+    "product_completed": "2026-11-22T08:01:20.895185+00:00",
+    "end": "2026-11-22T08:01:20.899185+00:00"
+  },
+  "attempt": "vllm-retry-20261122T075420Z",
+  "launcher_pin": "430804dff456168e5fe2f0d0b22becf1eedf303c",
+  "raw_sha256": {
+    "report.json": "da6ef74b93f7449d1d527acd4befbef5ca001ae66c4cd3411c388eeb6412e8c3",
+    "product.json": "dbdc6669b81b32b24135d246015e313dd0ae4f9f446dd6ebfecce6b462c81ebf",
+    "memory.jsonl": "bcaa4e3e7c5827335b4caafe3414d4772bbc3d81bc1e63ea07533448672c4bc1",
+    "server.log": "3d37c160f7c797925bf053a327d6931930b297b70db8046b635a7cc301d2f270"
+  },
+  "basalt_product_sha256": "3616cd60feac1b16f7980a9b42a976a129fac07562b3cfe6d18ef127deb19d04",
+  "fixture_sha256": "e3f85e3251fd8464bda74f795c45ba82c2522172c08498b91b9d38310d68a43d",
+  "model": "Qwen/Qwen3.8-Flash-Next",
+  "wheel_sha256": "58e51e75bbe45792a6590eb0c3eba80d087fa14345e43409f9a0683378ada7de",
+  "commit_headroom_bytes": {
+    "preload": 120949100544,
+    "ready": 10773966848,
+    "minimum": 9609109504
+  },
+  "gpu0_mib_at_minimum": 95051,
+  "observations": 360,
+  "probe_outcomes": {
+    "pass": 11,
+    "collected": 8
+  },
+  "owned_jobs_after_stop": {
+    "server_job_active": 0,
+    "client_job_active": 0,
+    "ended_utc": "2026-11-22T08:01:20.897936+00:00"
+  },
+  "paired_answers": [
+    {
+      "id": "fact-capitals",
+      "vllm_content": "The capital city of Australia is Canberra, and the capital city of Canada is Ottawa.",
+      "identical_content": true,
+      "basalt_grade": "pass",
+      "vllm_grade": "pass"
+    },
+    {
+      "id": "fact-boiling",
+      "vllm_content": "Boiling occurs when a liquid's vapor pressure equals the surrounding atmospheric pressure, which is significantly lower at high altitudes due to the thinner air. Consequently, water requires less thermal energy to reach this equilibrium point, resulting in a lower boiling temperature.",
+      "identical_content": true,
+      "basalt_grade": "pass",
+      "vllm_grade": "pass"
+    },
+    {
+      "id": "code-stable-unique",
+      "vllm_content": "```python\ndef stable_unique(items):\n    seen = set()\n    result = []\n    for item in items:\n        if item not in seen:\n            seen.add(item)\n            result.append(item)\n    return result\n```",
+      "identical_content": true,
+      "basalt_grade": "pass",
+      "vllm_grade": "pass"
+    },
+    {
+      "id": "code-sql-count",
+      "vllm_content": "```sql\nSELECT c.id AS customer_id, COUNT(o.id) AS order_count\nFROM customers c\nLEFT JOIN orders o ON c.id = o.customer_id\nGROUP BY c.id\nORDER BY c.id ASC;\n```",
+      "identical_content": true,
+      "basalt_grade": "pass",
+      "vllm_grade": "pass"
+    },
+    {
+      "id": "structured-inventory",
+      "vllm_content": "{\n  \"bin\": \"C\",\n  \"quantity\": 7,\n  \"inspected\": false\n}",
+      "identical_content": true,
+      "basalt_grade": "pass",
+      "vllm_grade": "pass"
+    },
+    {
+      "id": "structured-schedule",
+      "vllm_content": "{\n  \"person\": \"Mina\",\n  \"days\": [\n    \"Tuesday\",\n    \"Thursday\"\n  ]\n}",
+      "identical_content": true,
+      "basalt_grade": "pass",
+      "vllm_grade": "pass"
+    },
+    {
+      "id": "prose-order-delay",
+      "vllm_content": "We sincerely apologize for the delay with your order and appreciate your patience. We will send you a status update by Friday to keep you informed of its progress.",
+      "identical_content": false,
+      "basalt_grade": "pass",
+      "vllm_grade": "pass"
+    },
+    {
+      "id": "prose-bike-gears",
+      "vllm_content": "Using a low gear makes the pedals feel much lighter, so you don't have to push as hard with your legs. You just have to spin the pedals faster to keep moving up the hill.",
+      "identical_content": false,
+      "basalt_grade": "fail",
+      "vllm_grade": "fail"
+    }
+  ]
+}
