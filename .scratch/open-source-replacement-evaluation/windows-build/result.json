@@ -1,0 +1,455 @@
+{
+  "candidate": {
+    "commit": "9aa920602276537b27e017a762a71e3437fc7f0d",
+    "release": "0.7.5",
+    "wheel_sha256": "f7f3ba5c7e6b437734e9687d59ce6f5258642d5ac17c3ffbda78e290fe650ec3"
+  },
+  "platform": {
+    "os": "Windows-11-10.0.28000-SP0",
+    "arch": "ARM64",
+    "python": "3.13.18",
+    "msvc": "19.44.35230 ARM64 host and target",
+    "cuda_toolkit": "13.4.3 (nvcc 13.4.92)",
+    "torch": "2.14.0+cu134",
+    "devices": [
+      {
+        "capability": [
+          12,
+          1
+        ],
+        "name": "NVIDIA RTX Spark N1X (6144-core Blackwell RTX GPU)",
+        "ordinal": 0
+      }
+    ]
+  },
+  "resolution": {
+    "normal_install": "blocked: nccl-extensions has no win_arm64 wheel",
+    "missing_base": [
+      "nccl-extensions",
+      "nccl4py"
+    ],
+    "diagnostic_cuda_dsl": "4.9.0.dev1 cp313-cp313-win_arm64"
+  },
+  "imports": {
+    "source": "cc419a01c909bca25f95a9d58f6af24c735a1464",
+    "status": "pass",
+    "details_sha256": "080b5637e43bed39f2743a4dc8dd9a7bfade3b28dbac2b511957512d440b30a5",
+    "verified_python_members": 3732,
+    "probes": [
+      {
+        "target": "b12x",
+        "passed": true,
+        "mapped_images_after": 42
+      },
+      {
+        "target": "b12x._lib.quant.nvfp4_csf:decode_nvfp4_csf_pair",
+        "passed": true,
+        "mapped_images_after": 159
+      },
+      {
+        "target": "b12x.loader:DirectWeightSession",
+        "passed": true,
+        "mapped_images_after": 42
+      },
+      {
+        "target": "b12x.sequence.engram:DiskTable",
+        "passed": true,
+        "mapped_images_after": 144
+      },
+      {
+        "target": "flashinfer",
+        "passed": true,
+        "mapped_images_after": 174
+      },
+      {
+        "target": "flashinfer.experimental.b12x",
+        "passed": true,
+        "mapped_images_after": 175
+      },
+      {
+        "target": "b12x.sequence.ple_embedding:DiskTable",
+        "passed": true,
+        "mapped_images_after": 144
+      }
+    ],
+    "known_closed_observations": 0,
+    "external_site_images": 0
+  },
+  "norm_header": {
+    "method": "compile only, -std=c++17 -arch=sm_121",
+    "object": "AArch64 COFF",
+    "sha256": "ddaa962579862fc7d3cd50ac523685a17394c53d8e3e6af44212d855acee6d5a"
+  },
+  "public_tests": {
+    "source": "2d0fa4a6d3a1320a0c0557cff81aa8bef3cfe644",
+    "extended_source": "f337614cc0145f33d9097012526909af51e10347",
+    "summary_sha256": "37de2698918ddd98895c9d5ddca64b9dcc69de00c03fc87d5de0aaa7655584dc",
+    "extended_summary_sha256": "c855b88bb22a2ecd54f040b04b9693dc919abfbfaf4e58e6cd9ba0396f07f5bf",
+    "extended_groups": [
+      "b12x-attention",
+      "b12x-gemm",
+      "b12x-moe",
+      "b12x-quantization"
+    ],
+    "totals": {
+      "passed": 4801,
+      "failed": 1213,
+      "errors": 1481,
+      "skipped": 102,
+      "xfailed": 1
+    },
+    "group_count": 34,
+    "standalone_runs": 0,
+    "excluded_multi_device_files": [
+      "tests/experimental/b12x/comm/test_pcie_collective_validation_gpu.py",
+      "tests/experimental/b12x/comm/test_pcie_dcp_a2a_gpu.py",
+      "tests/experimental/b12x/comm/test_pcie_dcp_topk_gpu.py",
+      "tests/experimental/b12x/comm/test_pcie_dma_rank_consistency_gpu.py",
+      "tests/experimental/b12x/comm/test_pcie_hierarchical_gpu.py",
+      "tests/experimental/b12x/comm/test_pcie_island_rs_gpu.py",
+      "tests/experimental/b12x/comm/test_pcie_oneshot_fused_rmsnorm_gpu.py",
+      "tests/experimental/b12x/comm/test_pcie_oneshot_opposite_order_gpu.py",
+      "tests/experimental/b12x/comm/test_pcie_oneshot_torture.py",
+      "tests/experimental/b12x/comm/test_pcie_teardown_gpu.py",
+      "tests/experimental/b12x/comm/test_roce_oneshot_gpu.py"
+    ],
+    "excluded_multi_device_nodes": {
+      "tests/experimental/b12x/attention/test_qsa_contract.py": [
+        "test_qsa_score_uses_tensor_device_and_stream",
+        "test_qsa_run_stream_resources_use_plan_device"
+      ],
+      "tests/experimental/b12x/comm/test_pcie_dma_gpu.py": [
+        "test_pcie_dma_all_reduce_eager_and_graph",
+        "test_pcie_dma_all_reduce_compressed_wire",
+        "test_pcie_dma_preparation_tolerates_rank_skew_and_replays"
+      ],
+      "tests/experimental/b12x/loader/test_shared_checkpoint.py": [
+        "test_shared_gds_completion_and_group_error"
+      ],
+      "tests/experimental/b12x/norm/test_hyperconnection.py": [
+        "test_cute_backend_uses_tensor_device_for_resolution_and_launch"
+      ],
+      "tests/experimental/b12x/quantization/test_mxfp4_csf.py": [
+        "test_preparation_rejects_projections_on_different_devices"
+      ],
+      "tests/experimental/b12x/quantization/test_nvfp4_csf.py": [
+        "test_pair_rejects_projections_on_different_devices"
+      ],
+      "tests/experimental/b12x/sequence/test_mtp_feedback.py": [
+        "test_standalone_cute_norm_uses_source_device_when_non_current"
+      ],
+      "tests/moe/test_b12x_fused_moe.py": [
+        "test_wrapper_shared_output_rejects_other_gpu"
+      ]
+    },
+    "counts_note": "JUnit test/collection reports; startup/crash with no JUnit is not a test count. xfailed is a subset of skipped. Non-strict XPASS is a JUnit pass; see stdout.",
+    "groups": [
+      {
+        "group": "pr8300-norm",
+        "status": "failed",
+        "passed": 1,
+        "failed": 159,
+        "errors": 0,
+        "skipped": 0,
+        "xfailed": 0
+      },
+      {
+        "group": "pr8300-compile-pool",
+        "status": "completed",
+        "passed": 2,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "xfailed": 0
+      },
+      {
+        "group": "pr8300-calibration",
+        "status": "completed",
+        "passed": 2,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "xfailed": 0
+      },
+      {
+        "group": "pr8714-sharding-lock",
+        "status": "completed",
+        "passed": 11,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "xfailed": 0
+      },
+      {
+        "group": "pr8714-sparse-lock",
+        "status": "completed",
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "xfailed": 0
+      },
+      {
+        "group": "pr8714-sweep-lock",
+        "status": "pytest_usage_error",
+        "passed": 0,
+        "failed": 0,
+        "errors": 1,
+        "skipped": 0,
+        "xfailed": 0
+      },
+      {
+        "group": "pr8714-b12x-cache",
+        "status": "failed",
+        "passed": 29,
+        "failed": 1,
+        "errors": 0,
+        "skipped": 0,
+        "xfailed": 0
+      },
+      {
+        "group": "b12x-csf",
+        "status": "failed",
+        "passed": 137,
+        "failed": 143,
+        "errors": 0,
+        "skipped": 0,
+        "xfailed": 0
+      },
+      {
+        "group": "b12x-ple",
+        "status": "failed",
+        "passed": 68,
+        "failed": 24,
+        "errors": 0,
+        "skipped": 1,
+        "xfailed": 0
+      },
+      {
+        "group": "b12x-loader",
+        "status": "failed",
+        "passed": 31,
+        "failed": 35,
+        "errors": 15,
+        "skipped": 0,
+        "xfailed": 0
+      },
+      {
+        "group": "b12x-_lib",
+        "status": "completed",
+        "passed": 35,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "xfailed": 0
+      },
+      {
+        "group": "b12x-attention",
+        "status": "failed",
+        "passed": 1068,
+        "failed": 134,
+        "errors": 252,
+        "skipped": 50,
+        "xfailed": 1
+      },
+      {
+        "group": "b12x-comm",
+        "status": "failed",
+        "passed": 591,
+        "failed": 61,
+        "errors": 0,
+        "skipped": 4,
+        "xfailed": 0
+      },
+      {
+        "group": "b12x-gemm",
+        "status": "failed",
+        "passed": 1032,
+        "failed": 36,
+        "errors": 0,
+        "skipped": 5,
+        "xfailed": 0
+      },
+      {
+        "group": "b12x-lint",
+        "status": "completed",
+        "passed": 1,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "xfailed": 0
+      },
+      {
+        "group": "b12x-moe",
+        "status": "failed",
+        "passed": 360,
+        "failed": 46,
+        "errors": 1196,
+        "skipped": 6,
+        "xfailed": 0
+      },
+      {
+        "group": "b12x-norm",
+        "status": "failed",
+        "passed": 65,
+        "failed": 34,
+        "errors": 0,
+        "skipped": 0,
+        "xfailed": 0
+      },
+      {
+        "group": "b12x-preparation",
+        "status": "failed",
+        "passed": 480,
+        "failed": 5,
+        "errors": 0,
+        "skipped": 11,
+        "xfailed": 0
+      },
+      {
+        "group": "b12x-quantization",
+        "status": "failed",
+        "passed": 162,
+        "failed": 52,
+        "errors": 0,
+        "skipped": 5,
+        "xfailed": 0
+      },
+      {
+        "group": "b12x-sequence",
+        "status": "failed",
+        "passed": 243,
+        "failed": 17,
+        "errors": 0,
+        "skipped": 0,
+        "xfailed": 0
+      },
+      {
+        "group": "b12x-root",
+        "status": "completed",
+        "passed": 10,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "xfailed": 0
+      },
+      {
+        "group": "stable-test_b12x_moe_kernel_cache",
+        "status": "completed",
+        "passed": 70,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "xfailed": 0
+      },
+      {
+        "group": "stable-test_b12x_moe_trace",
+        "status": "completed",
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "xfailed": 0
+      },
+      {
+        "group": "stable-test_b12x_fused_moe",
+        "status": "failed",
+        "passed": 70,
+        "failed": 404,
+        "errors": 17,
+        "skipped": 0,
+        "xfailed": 0
+      },
+      {
+        "group": "stable-test_b12x_w4a16_bf16_tc_decode",
+        "status": "completed",
+        "passed": 11,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 16,
+        "xfailed": 0
+      },
+      {
+        "group": "stable-test_b12x_w4a16_ep",
+        "status": "failed",
+        "passed": 9,
+        "failed": 16,
+        "errors": 0,
+        "skipped": 0,
+        "xfailed": 0
+      },
+      {
+        "group": "stable-test_b12x_w4a16_fp16_direct",
+        "status": "failed",
+        "passed": 12,
+        "failed": 16,
+        "errors": 0,
+        "skipped": 0,
+        "xfailed": 0
+      },
+      {
+        "group": "stable-test_b12x_w4a16_grid_barrier",
+        "status": "completed",
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "xfailed": 0
+      },
+      {
+        "group": "stable-test_b12x_w4a16_large_bank",
+        "status": "completed",
+        "passed": 1,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "xfailed": 0
+      },
+      {
+        "group": "stable-test_b12x_w4a16_prepare",
+        "status": "completed",
+        "passed": 6,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "xfailed": 0
+      },
+      {
+        "group": "stable-test_b12x_w4a16_route_pack",
+        "status": "completed",
+        "passed": 64,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "xfailed": 0
+      },
+      {
+        "group": "stable-test_b12x_w4a16_scratch",
+        "status": "completed",
+        "passed": 20,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "xfailed": 0
+      },
+      {
+        "group": "stable-test_b12x_w4a16_small_experts",
+        "status": "completed",
+        "passed": 160,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 4,
+        "xfailed": 0
+      },
+      {
+        "group": "stable-test_unified_moe_b12x",
+        "status": "failed",
+        "passed": 41,
+        "failed": 30,
+        "errors": 0,
+        "skipped": 0,
+        "xfailed": 0
+      }
+    ]
+  }
+}
