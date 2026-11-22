@@ -23,11 +23,14 @@ class ComparisonFailed(Exception):
 
 
 def mapped_libraries():
-    # The measured environment is an isolated Linux process under WSLC. GPU
-    # modules aren't ELF mappings: the run also traces file opens across children.
-    lines = Path('/proc/self/maps').read_text().splitlines()
-    paths = sorted({line.split(maxsplit=5)[5] for line in lines if len(line.split(maxsplit=5)) == 6
-                    and line.split(maxsplit=5)[5].startswith('/')})
+    if sys.platform == 'win32':
+        import psutil
+        paths = sorted({entry.path for entry in psutil.Process().memory_maps(grouped=False)
+                        if Path(entry.path).suffix.lower() in {'.dll', '.pyd', '.exe', '.cubin'}})
+    else:
+        lines = Path('/proc/self/maps').read_text().splitlines()
+        paths = sorted({line.split(maxsplit=5)[5] for line in lines if len(line.split(maxsplit=5)) == 6
+                        and line.split(maxsplit=5)[5].startswith('/')})
     forbidden = [p for p in paths if 'marlin_csf' in p.lower() or 'mbx_original_csf' in p.lower()]
     if forbidden:
         raise ComparisonFailed(f'Closed CSF mapping: {forbidden}')
@@ -58,6 +61,8 @@ def compare(model, details):
             if rows % 128 or item['codec'] != 0 or item['layout'] != 0:
                 raise ValueError(f"Out-of-domain input: {item['name']}")
             reference = oracle(fixed, exceptions, rows, columns, codec=item['codec'], layout=item['layout'])
+            details['last_candidate_call'] = {'symbol': 'decode_nvfp4_csf_pair adapter', 'projection': item['name'],
+                                              'attempt': attempt + 1}
             actual = decode(fixed, exceptions, rows, columns)
             match = len(reference) == rows * columns and reference == actual
             item.update(fixed_bytes=len(fixed), exception_bytes=len(exceptions), scale_bytes=len(actual),
@@ -77,7 +82,8 @@ def compare(model, details):
         elif records != details['projections']:
             raise ComparisonFailed('Projection inputs or outputs changed between passes')
         details['completed_passes'] += 1
-    details['mapped_library_basenames'] = sorted({Path(p).name for p in mapped if '.so' in Path(p).name})
+    details['mapped_library_basenames'] = sorted({Path(p).name for p in mapped
+                                                  if '.so' in Path(p).name or Path(p).suffix.lower() in {'.pyd', '.dll'}})
 
 
 def run_csf(result, model, output):

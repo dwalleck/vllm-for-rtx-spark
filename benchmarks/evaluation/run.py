@@ -109,6 +109,10 @@ def main() -> int:
                         help="Linux diagnostic only: request explicit host values, not CUDA weight materialization.")
     parser.add_argument("--windows-wheel", type=Path, help="Pinned FlashInfer wheel installed in the probe environment.")
     parser.add_argument("--windows-evidence", type=Path, help="New JSON file for the native Windows import evidence.")
+    parser.add_argument("--stripped-model", type=Path, help="Pinned checkpoint for the three stripped adapters.")
+    parser.add_argument("--stripped-map", type=Path, help="Existing full PLE map (read-only).")
+    parser.add_argument("--stripped-wheel", type=Path, help="Pinned FlashInfer wheel in the stripped environment.")
+    parser.add_argument("--stripped-evidence", type=Path, help="New JSON file for the stripped proof.")
     args = parser.parse_args()
 
     selected = set(args.check or CHECK_NAMES)
@@ -125,6 +129,9 @@ def main() -> int:
     windows_inputs = (args.windows_wheel, args.windows_evidence)
     if any(windows_inputs) and (not all(windows_inputs) or "windows-build" not in selected):
         parser.error("--windows-wheel and --windows-evidence require each other and a selected windows-build check")
+    stripped_inputs = (args.stripped_model, args.stripped_map, args.stripped_wheel, args.stripped_evidence)
+    if any(stripped_inputs) and (not all(stripped_inputs) or "stripped-artifacts" not in selected):
+        parser.error("All four --stripped-* inputs require each other and a selected stripped-artifacts check")
     pins, pin_error = load_pins(args.pins) if args.pins is not None else ({}, None)
     checks = [evaluate(name, pins, pin_error) for name in CHECK_NAMES if name in selected]
     if "csf" in selected:
@@ -163,6 +170,15 @@ def main() -> int:
             else:
                 windows["failure_reason"] = {"code": "windows_inputs_required",
                                              "message": "Supply --windows-wheel and --windows-evidence."}
+    if "stripped-artifacts" in selected:
+        stripped = next(check for check in checks if check["check"] == "stripped-artifacts")
+        if stripped["status"] == "not_run":
+            if args.stripped_model:
+                from stripped_check import run_stripped
+                run_stripped(stripped, *stripped_inputs, pins=args.pins)
+            else:
+                stripped["failure_reason"] = {"code": "stripped_inputs_required",
+                                              "message": "Supply the stripped checkpoint, map, wheel and evidence paths."}
     status, exit_code = summarize(checks)
     report = {"schema_version": 1, "status": status, "checks": checks}
     sys.stdout.buffer.write((json.dumps(report, indent=2, sort_keys=True) + "\n").encode("utf-8"))

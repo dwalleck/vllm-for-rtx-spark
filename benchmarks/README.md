@@ -90,6 +90,8 @@ For loader read-through, supply `--check loader --loader-model <local-checkpoint
 
 For native Windows imports, use `--check windows-build --windows-wheel <flashinfer-wheel> --windows-evidence <new-json-file>` from the isolated probe environment. [Ticket 07](../.scratch/open-source-replacement-evaluation/windows-build/README.md) reports which public symbols imported, stock versus diagnostic pytest results, and the limits of that evidence. An import is not a kernel build or a model load.
 
+For the three-adapter stripped proof, use the [ticket 08 replay](../.scratch/open-source-replacement-evaluation/stripped/README.md). It launches `--check stripped-artifacts` from an allowlisted source export and a private Windows ARM64 venv, not from the serving checkout. Inspect both the artifact inventory and the underlying adapter results; clean inventories alone do not establish compatibility.
+
 ## NVIDIA reference
 
 The main README also includes figures from NVIDIA's Windows llama.cpp recipe. These use separate benchmarks and clients:

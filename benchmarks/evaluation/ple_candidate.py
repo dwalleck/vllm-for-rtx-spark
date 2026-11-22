@@ -357,10 +357,16 @@ def probe_candidate(wheel: Path, table: Path, metadata: dict, rows: list[dict]) 
             cc = os.environ.get("CC")
             if cc and Path(cc).is_absolute():
                 path.append(Path(cc).parent)
+            stripped_audit = os.environ.get("SPARK_EVAL_PLE_AUDIT")
+            python_flags = ["-I", "-B"]
+            audit_args = []
+            if stripped_audit:
+                python_flags += ["-X", "utf8", "-X", f"pycache_prefix={work / 'pycache'}"]
+                audit_args.append(stripped_audit)
             completed = subprocess.run(
                 [
-                    sys.executable, "-I", "-B", str(Path(__file__).resolve()),
-                    str(root), str(table), str(request), str(reply),
+                    sys.executable, *python_flags, str(Path(__file__).resolve()),
+                    str(root), str(table), str(request), str(reply), *audit_args,
                 ],
                 cwd=work,
                 env={
@@ -406,8 +412,24 @@ def probe_candidate(wheel: Path, table: Path, metadata: dict, rows: list[dict]) 
     return receipt
 
 
+def _run_worker_cli(root: Path, table: Path, request: Path, reply: Path) -> int:
+    worker_request = json.loads(request.read_text(encoding="utf-8"))
+    worker_report = _worker(root, table, worker_request)
+    with reply.open("x", encoding="utf-8") as stream:
+        json.dump(worker_report, stream)
+    return 0
+
+
 if __name__ == "__main__":
-    root_path, table_path, input_path, output_path = map(Path, sys.argv[1:])
-    worker_request = json.loads(input_path.read_text(encoding="utf-8"))
-    worker_report = _worker(root_path, table_path, worker_request)
-    output_path.write_text(json.dumps(worker_report), encoding="utf-8")
+    root_path, table_path, input_path, output_path = map(Path, sys.argv[1:5])
+    if len(sys.argv) == 6:
+        adapter_dir = Path(__file__).resolve().parent
+        sys.path.insert(0, str(adapter_dir))
+        from stripped_check import _audited_worker
+
+        raise SystemExit(_audited_worker(
+            adapter_dir.parents[1], Path(sys.argv[5]),
+            lambda: _run_worker_cli(root_path, table_path, input_path, output_path),
+            lambda: (root_path,),
+        ))
+    raise SystemExit(_run_worker_cli(root_path, table_path, input_path, output_path))
