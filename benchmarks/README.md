@@ -86,6 +86,8 @@ CSF format check, supply `--check csf --csf-model <local-checkpoint> --csf-evide
 in the isolated b12x GPU environment. See the [ticket 04 replay and evidence](../.scratch/open-source-replacement-evaluation/csf/README.md).
 For the native Windows ARM64 PLE check, supply `--check ple --ple-model <local-checkpoint> --ple-map <existing-file> --ple-wheel <flashinfer-wheel> --ple-evidence <new-json-file>`. It streams the full 31 GB map read-only. A match against source tensor rows is not a public-reader pass. See [ticket 05 replay and evidence](../.scratch/open-source-replacement-evaluation/ple/README.md). Without the required inputs each adapter stays `not_run`.
 
+For loader read-through, supply `--check loader --loader-model <local-checkpoint> --loader-wheel <flashinfer-wheel> --loader-evidence <new-json-file>`. [Ticket 06](../.scratch/open-source-replacement-evaluation/loader/README.md) distinguishes native CUDA payload reads from Linux diagnostic results; a successful Linux comparison cannot pass the Windows gate.
+
 ## NVIDIA reference
 
 The main README also includes figures from NVIDIA's Windows llama.cpp recipe. These use separate benchmarks and clients:
