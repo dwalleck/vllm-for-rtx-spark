@@ -455,6 +455,40 @@ def stop(wrapper, job, started, force=False):
             "launcher_exit": None if wrapper is None else wrapper.returncode}
 
 
+def run_product_clients(python, port, out, report, smi, server):
+    clients = Path(__file__).resolve().parent.parent / "basalt-product"
+    report["clients"] = {}
+    for name in ("product", "performance"):
+        require(listening(server, port), "Lost the owned loopback listener")
+        report["phase"] = name
+        output = out / ("product.json" if name == "product" else "performance")
+        script = clients / f"{name}.py"
+        argv = [str(python), "-IB", "-X", "utf8", str(script), "--port", str(port),
+                "--model", MODEL, "--output", str(output)]
+        if name == "product":
+            argv += ["--engine", "basalt"]
+        entry = report["clients"][name] = {"argv": argv, "script_sha256": hashlib.sha256(script.read_bytes()).hexdigest()}
+        with (out / f"{name}.log").open("xb") as log, owned_job() as job:
+            client = sp.Popen(argv, stdout=log, stderr=sp.STDOUT)
+            try:
+                assign_job(job, client.pid)
+                deadline = time.monotonic() + 2400
+                while client.poll() is None:
+                    observe_memory(smi, name, report, out)
+                    require(time.monotonic() < deadline, f"{name} deadline exceeded")
+                    try:
+                        client.wait(timeout=1)
+                    except sp.TimeoutExpired:
+                        continue
+            finally:
+                if client.poll() is None:
+                    client.kill()
+                client.wait()
+                if job_active(job):
+                    checked(api("TerminateJobObject", wt.BOOL, wt.HANDLE, wt.UINT)(job, 1))
+            entry["exit_code"] = client.returncode
+
+
 def serve(args, report, smi, out):
     report["phase"] = "start_server"
     import psutil
@@ -472,8 +506,10 @@ def serve(args, report, smi, out):
                CUDA_CACHE_PATH=str(out / "cuda-cache"), USERPROFILE=str(out / "home"),
                TEMP=str(out / "tmp"), TMP=str(out / "tmp"))
     flags = ["--engine-bin", str(engine), "--model", str(pack), "--alias", MODEL,
-             "--host", HOST, "--port", str(args.port), "--gpu", "0", "--parallel", "1",
+             "--host", HOST, "--port", str(args.port), "--gpu", "0", "--parallel", "8" if args.product_python else "1",
              "--vision", "off", "--max-context", str(CONTEXT), "--kv", "int8"]
+    if args.product_python:
+        flags.append("--slot-full-context")
     argv = [sys.executable, "-IBu", "-X", "utf8", str(Path(__file__).resolve()),
             "--_server", str(out), str(source), *flags]
     report["launch"] = {"argv": argv, "upstream_module": "serve.server", "server_argv": flags,
@@ -554,6 +590,8 @@ def serve(args, report, smi, out):
                 )
                 chat_ok = completion_ok(chat, chat=True)
                 report["checks"]["chat_completion"] = "pass" if chat_ok else "fail"
+            if args.product_python:
+                run_product_clients(args.product_python, args.port, out, report, smi, server)
             report["phase"] = "completion_evidence"
             observe_memory(smi, "completion" if text_ok or chat_ok else "after_completion_probe", report, out)
             require(listening(server, args.port), "Owned loopback server stopped during completion")
@@ -561,8 +599,11 @@ def serve(args, report, smi, out):
             require(child == current, "Native engine restarted during the smoke request")
             report["inventory"]["completion"] = take_inventory("completion", wrapper, server, current, source, out)
             report["checks"]["closed_artifacts"] = "no_known_names_observed"
-            report["phase"] = "text_completion"
-            require(text_ok, f"Pinned POST /v1/completions did not return a nonempty completion (HTTP {text['status']})")
+            if not args.product_python:
+                report["phase"] = "text_completion"
+                require(text_ok, f"Pinned POST /v1/completions did not return a nonempty completion (HTTP {text['status']})")
+            else:
+                require(all(p["exit_code"] == 0 for p in report["clients"].values()), "See product/performance client receipts")
         except CommitFloor:
             force_stop = True
             raise
@@ -708,6 +749,8 @@ def main():
     for name in ("source", "engine", "build-receipt", "cuda-root", "pack", "output"):
         parser.add_argument(f"--{name}", type=Path, required=True)
     parser.add_argument("--port", type=int, default=18080)
+    parser.add_argument("--product-python", type=Path,
+                        help="Ticket 10: client interpreter with benchmarks/requirements.txt; exercise eight engine slots")
     parser.add_argument("--startup-timeout", type=float, default=1800)
     args = parser.parse_args()
     if not (1 <= args.port <= 65535 and 1 <= args.startup_timeout <= 7200):
