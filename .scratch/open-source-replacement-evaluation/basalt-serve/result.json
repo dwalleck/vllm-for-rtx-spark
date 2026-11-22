@@ -1,0 +1,721 @@
+{
+  "build": {
+    "status": "passed",
+    "started_utc": "2026-11-22T03:24:29.5249925Z",
+    "source": {
+      "repository": "https://github.com/yanmindi/basalt-arm-sm121.git",
+      "branch_at_pin": "n1x",
+      "pin": "2ec7a844f9d83cda0fa579801f85cd8898a12bec",
+      "expected_tree": "08ee1401029283655b3494f199bf3a1daafd015c",
+      "path": "$BASALT",
+      "seed_checkout": "$BUILDROOT\\seed",
+      "identity": {
+        "commit": "2ec7a844f9d83cda0fa579801f85cd8898a12bec",
+        "tree": "08ee1401029283655b3494f199bf3a1daafd015c"
+      },
+      "clean_before_build": true,
+      "tracked_clean_after_build": true
+    },
+    "model_pack_pin": {
+      "repository": "jesdga/Qwen3.8-Flash-Next-Basalt",
+      "revision": "fc721830e519ab52012d372e89b90d9a7df30ff2",
+      "filename": "Qwen3.8-FN-NVFP4-DQ6_K.basalt",
+      "bytes": 131681979197,
+      "sha256": "177f9b70c63ecd7efd17fc705ad85a8c8253d59e4f04dd10a001b556d15fad33",
+      "lfs_pointer": "https://huggingface.co/jesdga/Qwen3.8-Flash-Next-Basalt/raw/fc721830e519ab52012d372e89b90d9a7df30ff2/Qwen3.8-FN-NVFP4-DQ6_K.basalt",
+      "verified_on_disk": false
+    },
+    "toolchain": {
+      "mode": "unpackaged-msvc-14.52",
+      "host_os": "Microsoft Windows NT 10.0.28000.0",
+      "host_arch": "ARM64",
+      "cuda_root": "$CUDA",
+      "required_msvc_series": "19.52",
+      "required_nvcc_version": "13.5.37",
+      "windows_sdk_version": "10.0.22621.0",
+      "cuda_redist_manifest": "https://developer.download.nvidia.com/compute/cuda/redist/redistrib_13.5.0.json",
+      "msvc": {
+        "path": "$BUILDROOT\\vs18\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostarm64\\arm64\\cl.exe",
+        "version": "19.52.37029.0",
+        "toolset": "$BUILDROOT\\vs18\\VC\\Tools\\MSVC\\14.52.37025",
+        "linker": "$BUILDROOT\\vs18\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostarm64\\arm64\\link.exe",
+        "vcvars": {
+          "vcvarsall.bat": "693b4a30c7379e84d2675101a8d47178cf62f45df2e2f09be5c206107e9c9ca2",
+          "vcvarsarm64.bat": "fc3ce9d63ca0cc9a7c285806ebc9e999a372a2eb19038d6e19ce89d413c1b32b"
+        }
+      },
+      "windows_sdk_root": "C:\\Program Files (x86)\\Windows Kits\\10",
+      "resource_compiler": "C:\\Program Files (x86)\\Windows Kits\\10\\bin\\10.0.22621.0\\arm64\\rc.exe",
+      "manifest_tool": "C:\\Program Files (x86)\\Windows Kits\\10\\bin\\10.0.22621.0\\arm64\\mt.exe",
+      "cmake": {
+        "path": "$HOME\\sb01\\venv\\Lib\\site-packages\\cmake\\data\\bin\\cmake.exe",
+        "version": "4.4.4"
+      },
+      "ninja": {
+        "path": "$HOME\\sb01\\venv\\Scripts\\ninja.exe",
+        "version": "1.13.2.git.kitware.jobserver-pipe-1"
+      },
+      "nvcc": {
+        "path": "$CUDA\\bin\\nvcc.exe",
+        "banner": [
+          "nvcc: NVIDIA (R) Cuda compiler driver",
+          "Copyright (c) 2005-2026 NVIDIA Corporation",
+          "Built on Sun_Oct_12_19:25:50_Pacific_Standard_Time_2026",
+          "Cuda compilation tools, release 13.5, V13.5.37",
+          "Build cuda_13.5.r13.5/compiler.39125733_0"
+        ],
+        "prepend_flags": "--use-local-env"
+      },
+      "configured": {
+        "BASALT_MODELS": "qwen4exp;deepseek41;qwen35",
+        "BUILD_TESTING": "OFF",
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_CUDA_ARCHITECTURES": "121",
+        "CMAKE_CUDA_COMPILER": "$CUDA/bin/nvcc.exe",
+        "CMAKE_CUDA_FLAGS": "-target-dir=arm64 --use-local-env",
+        "CMAKE_CUDA_HOST_COMPILER": "$BUILDROOT/vs18/VC/Tools/MSVC/14.52.37025/bin/Hostarm64/arm64/cl.exe",
+        "CMAKE_CXX_COMPILER": "$BUILDROOT/vs18/VC/Tools/MSVC/14.52.37025/bin/Hostarm64/arm64/cl.exe",
+        "CMAKE_C_COMPILER": "$BUILDROOT/vs18/VC/Tools/MSVC/14.52.37025/bin/Hostarm64/arm64/cl.exe",
+        "CMAKE_LINKER": "$BUILDROOT/vs18/VC/Tools/MSVC/14.52.37025/bin/Hostarm64/arm64/link.exe",
+        "CMAKE_MAKE_PROGRAM": "$HOME/sb01/venv/Scripts/ninja.exe",
+        "CMAKE_MT": "C:/Program Files (x86)/Windows Kits/10/bin/10.0.22621.0/arm64/mt.exe",
+        "CMAKE_RC_COMPILER": "C:/Program Files (x86)/Windows Kits/10/bin/10.0.22621.0/arm64/rc.exe",
+        "CUDAToolkit_ROOT": "$CUDA",
+        "CMAKE_GENERATOR": "Ninja"
+      },
+      "configured_cpu": "ARM64 (NEON)"
+    },
+    "commands": {
+      "configure": {
+        "executable": "$HOME\\sb01\\venv\\Lib\\site-packages\\cmake\\data\\bin\\cmake.exe",
+        "arguments": [
+          "-S",
+          "$BASALT",
+          "-B",
+          "$BUILDROOT\\replay2\\build",
+          "-G",
+          "Ninja",
+          "-DCMAKE_BUILD_TYPE=Release",
+          "-DBUILD_TESTING=OFF",
+          "-DCMAKE_CUDA_ARCHITECTURES=121",
+          "-DCMAKE_CUDA_FLAGS:STRING=-target-dir=arm64 --use-local-env",
+          "-DCMAKE_C_COMPILER:FILEPATH=$BUILDROOT\\vs18\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostarm64\\arm64\\cl.exe",
+          "-DCMAKE_CXX_COMPILER:FILEPATH=$BUILDROOT\\vs18\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostarm64\\arm64\\cl.exe",
+          "-DCMAKE_CUDA_HOST_COMPILER:FILEPATH=$BUILDROOT\\vs18\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostarm64\\arm64\\cl.exe",
+          "-DCMAKE_CUDA_COMPILER:FILEPATH=$CUDA\\bin\\nvcc.exe",
+          "-DCMAKE_MAKE_PROGRAM:FILEPATH=$HOME\\sb01\\venv\\Scripts\\ninja.exe",
+          "-DCUDAToolkit_ROOT:PATH=$CUDA",
+          "-DCMAKE_LINKER:FILEPATH=$BUILDROOT\\vs18\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostarm64\\arm64\\link.exe",
+          "-DCMAKE_RC_COMPILER:FILEPATH=C:\\Program Files (x86)\\Windows Kits\\10\\bin\\10.0.22621.0\\arm64\\rc.exe",
+          "-DCMAKE_MT:FILEPATH=C:\\Program Files (x86)\\Windows Kits\\10\\bin\\10.0.22621.0\\arm64\\mt.exe"
+        ],
+        "log": "$BUILDROOT\\replay2\\configure.log",
+        "exit_code": 0,
+        "log_sha256": "3518f841b5b7789819f4b149260e54ea13fde776d7fe11b22f0f769f2a963e23"
+      },
+      "build": {
+        "executable": "$HOME\\sb01\\venv\\Lib\\site-packages\\cmake\\data\\bin\\cmake.exe",
+        "arguments": [
+          "--build",
+          "$BUILDROOT\\replay2\\build",
+          "--target",
+          "basalt",
+          "--parallel",
+          "4"
+        ],
+        "log": "$BUILDROOT\\replay2\\build.log",
+        "exit_code": 0,
+        "log_sha256": "210e5cf1fa2fd94bd7fc915f1d454ea7a6d2882b1bd742cb85d8e1f4c54b6f57"
+      }
+    },
+    "artifact": {
+      "path": "$BASALT\\bin\\basalt.exe",
+      "bytes": 150975488,
+      "pe_machine": "AA64",
+      "sha256": "27171915d4da389e44f18f77690c869cca23b4c12079845b80db6cd36a93df70"
+    },
+    "finished_utc": "2026-11-22T03:32:34.9262398Z"
+  },
+  "serve": {
+    "checks": {
+      "clean_load": "pass",
+      "text_completion": "fail",
+      "chat_completion": "pass",
+      "closed_artifacts": "no_known_names_observed"
+    },
+    "started_utc": "2026-11-22T03:47:12.375747+00:00",
+    "ended_utc": "2026-11-22T04:06:30.835291+00:00",
+    "error": "RuntimeError('Pinned POST /v1/completions did not return a nonempty completion (HTTP 404)')",
+    "failure_phase": "text_completion",
+    "health": {
+      "utc": "2026-11-22T04:06:27.753103+00:00",
+      "route": "/health",
+      "status": 200,
+      "request": null,
+      "body": {
+        "status": "ok",
+        "max_context": 4096,
+        "model": "qwen3.8-flash-next",
+        "images": false,
+        "api_key": false,
+        "loaded": true,
+        "loading": false,
+        "service": "basalt",
+        "percent": null,
+        "swap": null
+      }
+    },
+    "models": {
+      "utc": "2026-11-22T04:06:27.839278+00:00",
+      "route": "/v1/models",
+      "status": 200,
+      "request": null,
+      "body": {
+        "object": "list",
+        "data": [
+          {
+            "id": "qwen3.8-flash-next",
+            "object": "model",
+            "created": 1795320362,
+            "owned_by": "basalt",
+            "status": {
+              "value": "loaded"
+            },
+            "asleep": false,
+            "meta": {
+              "n_ctx": 4096
+            },
+            "architecture": {
+              "input_modalities": [
+                "text"
+              ],
+              "output_modalities": [
+                "text"
+              ]
+            }
+          }
+        ],
+        "models": [
+          {
+            "id": "qwen3.8-flash-next",
+            "object": "model",
+            "created": 1795320362,
+            "owned_by": "basalt",
+            "status": {
+              "value": "loaded"
+            },
+            "asleep": false,
+            "meta": {
+              "n_ctx": 4096
+            },
+            "architecture": {
+              "input_modalities": [
+                "text"
+              ],
+              "output_modalities": [
+                "text"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "text_completion": {
+      "utc": "2026-11-22T04:06:28.000404+00:00",
+      "route": "/v1/completions",
+      "status": 404,
+      "request": {
+        "model": "qwen3.8-flash-next",
+        "max_tokens": 16,
+        "temperature": 0,
+        "stream": false,
+        "prompt": "Count in English: one, two, three,"
+      },
+      "body": {
+        "error": {
+          "message": "not found"
+        }
+      }
+    },
+    "chat_completion": {
+      "utc": "2026-11-22T04:06:28.322182+00:00",
+      "route": "/v1/chat/completions",
+      "status": 200,
+      "request": {
+        "model": "qwen3.8-flash-next",
+        "max_tokens": 16,
+        "temperature": 0,
+        "stream": false,
+        "messages": [
+          {
+            "role": "user",
+            "content": "What is 2 + 2? Answer briefly."
+          }
+        ],
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        }
+      },
+      "body": {
+        "id": "chatcmpl-95717639ae0d4bd49fc5c6ff",
+        "object": "chat.completion",
+        "created": 1795320388,
+        "model": "qwen3.8-flash-next",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "4"
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 23,
+          "completion_tokens": 2,
+          "total_tokens": 25,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 23,
+          "prompt_ms": 180.0,
+          "prompt_per_token_ms": 7.826,
+          "prompt_per_second": 127.8,
+          "predicted_n": 2,
+          "predicted_ms": 123.7,
+          "predicted_per_token_ms": 61.85,
+          "predicted_per_second": 16.2,
+          "draft_n": 4,
+          "draft_n_accepted": 4
+        }
+      }
+    },
+    "cleanup": {
+      "job_processes_before_force": 0,
+      "job_active_after_stop": 0,
+      "launcher_exit": 0
+    },
+    "memory": {
+      "samples": 37,
+      "last_sample": {
+        "utc": "2026-11-22T04:06:28.322413+00:00",
+        "phase": "completion",
+        "committed_bytes": 119898157056,
+        "commit_limit_bytes": 135821451264,
+        "headroom_bytes": 15923294208,
+        "headroom_gib": 14.829723358154297,
+        "gpu_utc": "2026-11-22T04:06:28.377616+00:00",
+        "gpu_used_mib": 74620,
+        "gpu_total_mib": 98304
+      },
+      "commit_metric": "GetPerformanceInfo commit pages × page size",
+      "gpu_metric": "nvidia-smi GPU 0 memory.used/total MiB, device-wide framebuffer; excludes Windows shared GPU memory",
+      "gpu_argv": [
+        "$WINDOWS\\system32\\nvidia-smi.exe",
+        "-i",
+        "0",
+        "--query-gpu=memory.used,memory.total",
+        "--format=csv,noheader,nounits"
+      ],
+      "before_load": {
+        "utc": "2026-11-22T04:05:52.365977+00:00",
+        "phase": "before_load",
+        "committed_bytes": 38178496512,
+        "commit_limit_bytes": 135821451264,
+        "headroom_bytes": 97642954752,
+        "headroom_gib": 90.93708801269531,
+        "gpu_utc": "2026-11-22T04:05:52.430830+00:00",
+        "gpu_used_mib": 4310,
+        "gpu_total_mib": 98304
+      },
+      "lowest_loading_headroom": {
+        "utc": "2026-11-22T04:06:27.677467+00:00",
+        "phase": "loading",
+        "committed_bytes": 119913111552,
+        "commit_limit_bytes": 135821451264,
+        "headroom_bytes": 15908339712,
+        "headroom_gib": 14.8157958984375,
+        "gpu_utc": "2026-11-22T04:06:27.750183+00:00",
+        "gpu_used_mib": 74618,
+        "gpu_total_mib": 98304
+      },
+      "ready": {
+        "utc": "2026-11-22T04:06:27.753391+00:00",
+        "phase": "ready",
+        "committed_bytes": 119913078784,
+        "commit_limit_bytes": 135821451264,
+        "headroom_bytes": 15908372480,
+        "headroom_gib": 14.815826416015625,
+        "gpu_utc": "2026-11-22T04:06:27.799469+00:00",
+        "gpu_used_mib": 74617,
+        "gpu_total_mib": 98304
+      },
+      "completion": {
+        "utc": "2026-11-22T04:06:28.322413+00:00",
+        "phase": "completion",
+        "committed_bytes": 119898157056,
+        "commit_limit_bytes": 135821451264,
+        "headroom_bytes": 15923294208,
+        "headroom_gib": 14.829723358154297,
+        "gpu_utc": "2026-11-22T04:06:28.377616+00:00",
+        "gpu_used_mib": 74620,
+        "gpu_total_mib": 98304
+      }
+    },
+    "launch": {
+      "argv": [
+        "$VENV\\Scripts\\python.exe",
+        "-IBu",
+        "-X",
+        "utf8",
+        "$HOME\\repos\\sp-eval-09\\.scratch\\open-source-replacement-evaluation\\basalt-serve\\smoke.py",
+        "--_server",
+        "$RUN",
+        "$BASALT",
+        "--engine-bin",
+        "$BASALT\\bin\\basalt.exe",
+        "--model",
+        "$BUILDROOT\\pack\\Qwen3.8-FN-NVFP4-DQ6_K.basalt",
+        "--alias",
+        "qwen3.8-flash-next",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "18080",
+        "--gpu",
+        "0",
+        "--parallel",
+        "1",
+        "--vision",
+        "off",
+        "--max-context",
+        "4096",
+        "--kv",
+        "int8"
+      ],
+      "upstream_module": "serve.server",
+      "server_argv": [
+        "--engine-bin",
+        "$BASALT\\bin\\basalt.exe",
+        "--model",
+        "$BUILDROOT\\pack\\Qwen3.8-FN-NVFP4-DQ6_K.basalt",
+        "--alias",
+        "qwen3.8-flash-next",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "18080",
+        "--gpu",
+        "0",
+        "--parallel",
+        "1",
+        "--vision",
+        "off",
+        "--max-context",
+        "4096",
+        "--kv",
+        "int8"
+      ],
+      "cwd": "$BASALT",
+      "path": "$VENV\\Scripts;$CUDA\\bin\\arm64;$CUDA\\bin;$WINDOWS\\System32;$WINDOWS",
+      "cuda_visible_devices": "0",
+      "cuda_device_order": "PCI_BUS_ID"
+    },
+    "server": {
+      "pid": 44560,
+      "parent_pid": 46244,
+      "created": 1795320352.0662796,
+      "exe": "$HOME\\AppData\\Roaming\\uv\\python\\cpython-3.13.18-windows-aarch64-none\\python.exe",
+      "argv": [
+        "$VENV\\Scripts\\python.exe",
+        "-IBu",
+        "-X",
+        "utf8",
+        "$HOME\\repos\\sp-eval-09\\.scratch\\open-source-replacement-evaluation\\basalt-serve\\smoke.py",
+        "--_server",
+        "$RUN",
+        "$BASALT",
+        "--engine-bin",
+        "$BASALT\\bin\\basalt.exe",
+        "--model",
+        "$BUILDROOT\\pack\\Qwen3.8-FN-NVFP4-DQ6_K.basalt",
+        "--alias",
+        "qwen3.8-flash-next",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "18080",
+        "--gpu",
+        "0",
+        "--parallel",
+        "1",
+        "--vision",
+        "off",
+        "--max-context",
+        "4096",
+        "--kv",
+        "int8"
+      ],
+      "executable": "$VENV\\Scripts\\python.exe",
+      "prefix": "$VENV",
+      "base_executable": "$HOME\\AppData\\Roaming\\uv\\python\\cpython-3.13.18-windows-aarch64-none\\python.exe",
+      "launcher_pid": 46244
+    },
+    "engine": {
+      "pid": 46416,
+      "parent_pid": 44560,
+      "created": 1795320362.5791955,
+      "exe": "$BASALT\\bin\\basalt.exe",
+      "argv": [
+        "$BASALT\\bin\\basalt.exe",
+        "--serve",
+        "--model",
+        "$BUILDROOT\\pack\\Qwen3.8-FN-NVFP4-DQ6_K.basalt",
+        "--max-context",
+        "4096",
+        "--kv",
+        "int8",
+        "--gpu",
+        "0",
+        "--grammar",
+        "on"
+      ],
+      "cuda_visible_devices": "0"
+    },
+    "engine_file": {
+      "path": "$BASALT\\bin\\basalt.exe",
+      "machine": "AA64",
+      "bytes": 150975488,
+      "sha256": "27171915d4da389e44f18f77690c869cca23b4c12079845b80db6cd36a93df70"
+    },
+    "inventory": {
+      "ready": {
+        "python": "python-ready.json",
+        "native": "native-ready.json"
+      },
+      "completion": {
+        "python": "python-completion.json",
+        "native": "native-completion.json"
+      }
+    },
+    "effective_config": {
+      "context_tokens": 4096,
+      "kv_mode": "int8",
+      "kv_and_state_allocations": [
+        {
+          "kind": "solo",
+          "target": "cuda0",
+          "allocated_bytes": 186254592,
+          "tokens": 4096,
+          "max_bytes": 186254592
+        },
+        {
+          "kind": "draft",
+          "target": "cuda0",
+          "allocated_bytes": 4857344,
+          "tokens": 4096,
+          "max_bytes": 4857344
+        }
+      ],
+      "engine_log": "home\\.cache\\basalt\\aefd5d98dc650ed4\\engine.log"
+    },
+    "closed_input_scan": [
+      {
+        "root": "$BASALT",
+        "entries": 1302,
+        "hits": [],
+        "links_not_traversed": 0
+      },
+      {
+        "root": "$VENV",
+        "entries": 1476,
+        "hits": [],
+        "links_not_traversed": 0
+      }
+    ],
+    "build_receipt": {
+      "path": "$BUILDROOT\\replay2\\build-receipt.json",
+      "sha256": "1f3e0b5901ce0a6b460f3dc897e80914cb0a6ccee41da0f7a56e09aab136e421",
+      "verified": true
+    },
+    "pack": {
+      "path": "$BUILDROOT\\pack\\Qwen3.8-FN-NVFP4-DQ6_K.basalt",
+      "expected_bytes": 131681979197,
+      "expected_sha256": "177f9b70c63ecd7efd17fc705ad85a8c8253d59e4f04dd10a001b556d15fad33",
+      "bytes": 131681979197,
+      "sha256": "177f9b70c63ecd7efd17fc705ad85a8c8253d59e4f04dd10a001b556d15fad33"
+    },
+    "passed": false,
+    "limitations": [
+      "Ready/completion snapshots cover Windows loader images of the live server and native engine and the server's Python sys.modules; not transient helper processes or unloaded images.",
+      "The preflight filename scan covers the checkout and private venv, except Git metadata and directory links; it does not inspect archive members.",
+      "Python audit observes named imports/opens in the server after its interpreter started. No native file-open trace, CUDA cubin/map inspection, or protection against renamed artifacts.",
+      "Memory peaks between samples may be missed; framebuffer accounting is not Windows shared GPU or per-engine memory.",
+      "Full-file verification precedes memory sampling and may affect filesystem-cache state. This is not a benchmark."
+    ],
+    "raw_files_sha256": {
+      "closed-audit.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "memory.jsonl": "f84b318348cfd302a4e7a073928e3715de7d31b4034a40eb438e3c46c087f5d8",
+      "native-completion.json": "bfbbd1caa980e25d02e3aa4f363f20173b21cc8e98821110999b2a32b6a4699d",
+      "native-ready.json": "bfbbd1caa980e25d02e3aa4f363f20173b21cc8e98821110999b2a32b6a4699d",
+      "python-completion.json": "8548740f10b30a65830ff570709d8c1663db6a22f4fa50e736cf18c9d473174e",
+      "python-ready.json": "8548740f10b30a65830ff570709d8c1663db6a22f4fa50e736cf18c9d473174e",
+      "report.json": "63b1c4b32de38920307df8f87b93687d487c6809ed1da1cfb5161bb97ce2df46",
+      "server-pid.json": "69e57f6d2ad46944fe120e25cf77270d31acf45d2927193a31b060172bf3daa0",
+      "server.log": "14282b84567caf16fec572aaa704005e6cdff114327087b01a0364f3078e1c59",
+      "build-receipt.json": "1f3e0b5901ce0a6b460f3dc897e80914cb0a6ccee41da0f7a56e09aab136e421"
+    }
+  },
+  "host": {
+    "pagefile": [
+      {
+        "Name": "C:\\pagefile.sys",
+        "InitialSize": 98304,
+        "MaximumSize": 131072
+      }
+    ],
+    "system_visible_bytes": 32742236160,
+    "os": "10.0.28000.0",
+    "python": "3.13.18 ARM64",
+    "committed_bytes": 36465528832,
+    "gpu0_smi": "0, NVIDIA RTX Spark N1X (6144-core Blackwell RTX GPU), 12.1, 621.14, 98304, 3513",
+    "pagefile_currently_allocated_mib": 98304,
+    "utc": "2026-11-22T03:11:52.0886557Z",
+    "commit_limit": 135821451264,
+    "note": "preparation snapshot, not the measured pre-load sample",
+    "automatic_pagefile": false
+  },
+  "compiler_executables": [
+    {
+      "name": "cl.exe",
+      "version": "19.52.37029.0",
+      "sha256": "e989545a94195f3d2d2fdf703803a2822a5618e423004e7052ff23005c4334e3"
+    },
+    {
+      "name": "link.exe",
+      "version": "14.52.37029.0",
+      "sha256": "1aff960aa5228bb0e237287833b210733977f98ced6600607c1b15f28f9f7fa3"
+    },
+    {
+      "name": "nvcc.exe",
+      "version": "6.14.11.9000",
+      "sha256": "77b6d04d9c7dc73b45b4377efb8de74d46595b3e713891f93b317ed7b52d4ad1"
+    },
+    {
+      "name": "cmake.exe",
+      "version": "4.4.4",
+      "sha256": "3a6afefa46f0acd68c2fdc1c73e115d7162ab826d5e6976dcc535e25d538cf16"
+    },
+    {
+      "name": "ninja.exe",
+      "version": null,
+      "sha256": "4f3dc56614a3d89071624d452d1f30f14fdebfa4be94b0a18e2e37be96789a1d"
+    }
+  ],
+  "cuda_archives": {
+    "cuda_nvcc": {
+      "version": "13.5.37",
+      "relative_path": "cuda_nvcc/windows-arm64/cuda_nvcc-windows-arm64-13.5.37-archive.zip",
+      "sha256": "95257306e88e163f6c23ddba8708111db0422ec18b7901e121bfe21acff5ea98",
+      "md5": "b2b57c8e229f964e2e9fc526625e01b8",
+      "size": "31857659"
+    },
+    "cuda_crt": {
+      "version": "13.5.37",
+      "relative_path": "cuda_crt/windows-arm64/cuda_crt-windows-arm64-13.5.37-archive.zip",
+      "sha256": "d473996aed38f077a59fdf3bae637da5f424dc41dc3db26a7eedf3f5710d2144",
+      "md5": "c8e16317835efedaa35c87806a82f145",
+      "size": "177719"
+    },
+    "libnvvm": {
+      "version": "13.5.37",
+      "relative_path": "libnvvm/windows-arm64/libnvvm-windows-arm64-13.5.37-archive.zip",
+      "sha256": "69c107867727c4bc2d52c4db8307256ec6f5207eeb466526d774bd8bc390208e",
+      "md5": "6b2e5adf5c715671889618bc17a64446",
+      "size": "58373006"
+    },
+    "libnvptxcompiler": {
+      "version": "13.5.37",
+      "relative_path": "libnvptxcompiler/windows-arm64/libnvptxcompiler-windows-arm64-13.5.37-archive.zip",
+      "sha256": "678b11ef15fe634a89214b4c2d9fba620b5e64ba225475797374a344a0486206",
+      "md5": "b2cd8c2e81ebf97f31e6a2806c65a0c1",
+      "size": "45092115"
+    },
+    "cuda_cudart": {
+      "version": "13.5.37",
+      "relative_path": "cuda_cudart/windows-arm64/cuda_cudart-windows-arm64-13.5.37-archive.zip",
+      "sha256": "2327bb5c60b24dfdfec4ab12504afc32d93eb22b35c116d1ba8a6f63648e2376",
+      "md5": "4caabb5ee983352fa01d4aab452a2538",
+      "size": "2781725"
+    },
+    "cccl": {
+      "version": "13.3.5.0.6",
+      "relative_path": "cccl/windows-arm64/cccl-windows-arm64-13.3.5.0.6-archive.zip",
+      "sha256": "b640d71365ed2f0c70de918f41ded5e84474f773cefeff094f395c5d1e5a7a53",
+      "md5": "e54d01731bf806dbb3f3e6e02ef30038",
+      "size": "4154100"
+    },
+    "libcublas": {
+      "version": "13.10.0.20",
+      "relative_path": "libcublas/windows-arm64/libcublas-windows-arm64-13.10.0.20-archive.zip",
+      "sha256": "346c7a5a18b2b1955b48d8a9daf7b7090eba3175e3b721538b2b41ac61954685",
+      "md5": "e16dae01097dd6a9af7fe3726581c97d",
+      "size": "279913616"
+    },
+    "cuda_nvml_dev": {
+      "version": "13.5.37",
+      "relative_path": "cuda_nvml_dev/windows-arm64/cuda_nvml_dev-windows-arm64-13.5.37-archive.zip",
+      "sha256": "b163899dc00918585c3bcaf578f1804a306dc534dbb893f65073206767e34d81",
+      "md5": "761fb6e678dad7890ad8bcd2c0fa25ec",
+      "size": "200688"
+    },
+    "cuda_profiler_api": {
+      "version": "13.5.25",
+      "relative_path": "cuda_profiler_api/windows-arm64/cuda_profiler_api-windows-arm64-13.5.25-archive.zip",
+      "sha256": "d28a8686980ee2f4604299121cb35e45265c6d730aa1bd3c152a016da543f299",
+      "md5": "0116f0ba1f90d107cf426ce6dc79bcc3",
+      "size": "21733"
+    },
+    "cuda_nvtx": {
+      "version": "13.5.25",
+      "relative_path": "cuda_nvtx/windows-arm64/cuda_nvtx-windows-arm64-13.5.25-archive.zip",
+      "sha256": "0eabbcf8a81847c44894f6b784289db82b3b3beefb0f2c8434512f059564c636",
+      "md5": "371c396c010c2a9e59e3d3058b62d231",
+      "size": "197506"
+    },
+    "cuda_cuobjdump": {
+      "version": "13.5.37",
+      "relative_path": "cuda_cuobjdump/windows-arm64/cuda_cuobjdump-windows-arm64-13.5.37-archive.zip",
+      "sha256": "d2630f568051ebb8bef83d21866a44b238615c2489b86db08cde6f95e3f1dd8f",
+      "md5": "1a7f6bf24164514b896fae235f9874d2",
+      "size": "6326503"
+    },
+    "cuda_nvdisasm": {
+      "version": "13.5.37",
+      "relative_path": "cuda_nvdisasm/windows-arm64/cuda_nvdisasm-windows-arm64-13.5.37-archive.zip",
+      "sha256": "e0a77929a083702ddadcbff781914614fb33928f62161d17a17f1375b2d4518c",
+      "md5": "96afbf244b5454146cbabb0ba9447677",
+      "size": "5438760"
+    }
+  },
+  "server_requirements": [
+    "colorama==0.4.6",
+    "jinja2==3.1.6",
+    "markupsafe==3.0.3",
+    "numpy==2.5.3",
+    "pillow==12.3.0",
+    "psutil==7.2.2",
+    "pypdf==7.0.1",
+    "pyyaml==6.0.3",
+    "regex==2026.9.10",
+    "tqdm==4.70.1"
+  ],
+  "published_digests": {
+    "memory.jsonl.gz": "b3fa53609100c9f00795d9f1175cae6c23519152e136fb1a213e1fc59ca7b2f2",
+    "modules.json.gz": "756ea44a012dc64de6202a387dc05847e95c4b641e97a4c1387956da8150ec42"
+  }
+}
