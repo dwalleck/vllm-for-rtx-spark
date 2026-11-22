@@ -4,11 +4,15 @@
 
 **Blocked by:** 01.
 
-**Status:** ready-for-agent
+**Status:** resolved
 
-- [ ] Build or import the pinned FlashInfer b12x path on Windows ARM64.
-- [ ] Record the compiler, CUDA toolkit, Python and architecture used.
-- [ ] Run the public tests that do not require another GPU.
-- [ ] Record Windows-related fixes and open blockers, including the relevant upstream pull requests.
-- [ ] Confirm that the import path does not require a closed MBX library.
-- [ ] Publish the build/import evidence for the decision gate.
+- [x] Build or import the pinned FlashInfer b12x path on Windows ARM64.
+- [x] Record the compiler, CUDA toolkit, Python and architecture used.
+- [x] Run the public tests that do not require another GPU.
+- [x] Record Windows-related fixes and open blockers, including the relevant upstream pull requests.
+- [x] Confirm that the import path does not require a closed MBX library.
+- [x] Publish the build/import evidence for the decision gate.
+
+## Comments
+
+Resolved as an **import pass, not a drop-in runtime pass**. All seven release-wheel probes passed; observed process inventories were clear of known closed MBX modules. Native calibration and CUDA graph replay worked. Normal dependency resolution and the wider public suite did not pass. [Replay and upstream fixes](../windows-build/README.md) · [machine-readable result for 34 stock test groups](../windows-build/result.json).
