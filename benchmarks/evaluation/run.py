@@ -102,6 +102,11 @@ def main() -> int:
     parser.add_argument("--ple-map", type=Path, help="Existing NVMe table map (read-only).")
     parser.add_argument("--ple-wheel", type=Path, help="Pinned FlashInfer 0.7.5 wheel.")
     parser.add_argument("--ple-evidence", type=Path, help="New JSON file for the native PLE evidence.")
+    parser.add_argument("--loader-model", type=Path, help="Pinned local Flash-Next checkpoint for exact reads.")
+    parser.add_argument("--loader-wheel", type=Path, help="FlashInfer 0.7.5 wheel to verify and execute.")
+    parser.add_argument("--loader-evidence", type=Path, help="New JSON file for native loader evidence.")
+    parser.add_argument("--loader-host-values-control", action="store_true",
+                        help="Linux diagnostic only: request explicit host values, not CUDA weight materialization.")
     args = parser.parse_args()
 
     selected = set(args.check or CHECK_NAMES)
@@ -110,6 +115,11 @@ def main() -> int:
     ple_inputs = (args.ple_model, args.ple_map, args.ple_wheel, args.ple_evidence)
     if any(ple_inputs) and (not all(ple_inputs) or "ple" not in selected):
         parser.error("--ple-model, --ple-map, --ple-wheel and --ple-evidence require each other and a selected ple check")
+    loader_inputs = (args.loader_model, args.loader_wheel, args.loader_evidence)
+    if any(loader_inputs) and (not all(loader_inputs) or "loader" not in selected):
+        parser.error("--loader-model, --loader-wheel and --loader-evidence require each other and a selected loader check")
+    if args.loader_host_values_control and not all(loader_inputs):
+        parser.error("--loader-host-values-control requires the loader inputs")
     pins, pin_error = load_pins(args.pins) if args.pins is not None else ({}, None)
     checks = [evaluate(name, pins, pin_error) for name in CHECK_NAMES if name in selected]
     if "csf" in selected:
@@ -130,6 +140,15 @@ def main() -> int:
             else:
                 ple["failure_reason"] = {"code": "ple_inputs_required",
                                          "message": "Supply --ple-model, --ple-map, --ple-wheel and --ple-evidence."}
+    if "loader" in selected:
+        loader = next(check for check in checks if check["check"] == "loader")
+        if loader["status"] == "not_run":
+            if args.loader_model:
+                from loader_check import run_loader
+                run_loader(loader, *loader_inputs, host_values=args.loader_host_values_control)
+            else:
+                loader["failure_reason"] = {"code": "loader_inputs_required",
+                                            "message": "Supply --loader-model, --loader-wheel and --loader-evidence."}
     status, exit_code = summarize(checks)
     report = {"schema_version": 1, "status": status, "checks": checks}
     sys.stdout.buffer.write((json.dumps(report, indent=2, sort_keys=True) + "\n").encode("utf-8"))

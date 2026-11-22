@@ -36,7 +36,8 @@ class EvaluationCliTests(unittest.TestCase):
             self.assertEqual(item["evidence"], [])
             self.assertIsNone(item["candidate_version"])
             self.assertEqual(item["failure_reason"]["code"],
-                             {"csf": "csf_inputs_required", "ple": "ple_inputs_required"}.get(
+                             {"csf": "csf_inputs_required", "ple": "ple_inputs_required",
+                              "loader": "loader_inputs_required"}.get(
                                  item["check"], "adapter_not_available"))
         self.assertEqual(result.stdout, self.run_cli().stdout)
 
@@ -133,6 +134,14 @@ class EvaluationCliTests(unittest.TestCase):
                                   "--ple-wheel", root / "absent.whl", "--pins", pins)
             check = self.report(result, 1)["checks"][0]
             self.assertEqual(check["failure_reason"]["code"], "candidate_pin_mismatch")
+            self.assertFalse(output.exists())
+
+    def test_loader_rejects_partial_inputs_before_reading_checkpoint(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "unused.json"
+            result = self.run_cli("--check", "loader", "--loader-evidence", output)
+            self.assertEqual(result.returncode, 2)
+            self.assertEqual(result.stdout, b"")
             self.assertFalse(output.exists())
 
     def test_unreadable_or_invalid_pin_file_produces_structured_failure(self):
