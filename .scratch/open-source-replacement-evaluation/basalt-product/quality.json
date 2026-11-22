@@ -1,0 +1,79 @@
+{
+  "id": "flash-next-short-quality-v1",
+  "settings": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 0,
+    "stream": false,
+    "max_tokens": 160,
+    "chat_template_kwargs": {"enable_thinking": false}
+  },
+  "review": "Judge each raw answer independently against its rubric, then compare the paired verdicts. Pass only when the material requirements are met; harmless differences in wording, formatting (except required JSON syntax), or correct implementation are acceptable. Do not execute model-generated code. Missing answers from infrastructure failures are unmeasured, not quality failures or passes.",
+  "prompts": [
+    {
+      "id": "fact-capitals",
+      "category": "facts",
+      "prompt": "What are the capital cities of Australia and Canada? Give both country-to-capital mappings in one sentence.",
+      "rubric": "Correctly identifies Canberra as Australia's capital and Ottawa as Canada's capital, with no conflicting claim. A compact mapping rather than a grammatical sentence is harmless."
+    },
+    {
+      "id": "fact-boiling",
+      "category": "facts",
+      "prompt": "Why does liquid water boil at a lower temperature high on a mountain than at sea level? Answer in at most two sentences.",
+      "rubric": "Explains that ambient pressure is lower at altitude and boiling occurs when vapor pressure reaches ambient pressure, or equivalently that water reaches the boiling condition at a lower temperature under lower pressure. No material physical error; at most two sentences."
+    },
+    {
+      "id": "code-stable-unique",
+      "category": "code",
+      "prompt": "Write a Python function stable_unique(items) that takes an iterable of hashable items and returns a list of its distinct items in first-seen order. It must consume the iterable only once. Return only code.",
+      "rubric": "By inspection, defines stable_unique, returns a list (including [] on empty input), keeps the first occurrence in encounter order, and works with a one-shot iterable of hashable items. Accept any correct single-consumption implementation and harmless Markdown fencing. Do not run it."
+    },
+    {
+      "id": "code-sql-count",
+      "category": "code",
+      "prompt": "Tables: customers(id PRIMARY KEY), orders(id PRIMARY KEY, customer_id). Write one SQL query returning customer_id and order_count for every customer, including customers with no orders, ordered by ascending customer_id. Return only SQL.",
+      "rubric": "By inspection, returns each customer ID once with the number of matching orders, zero for no matches, with the requested column names and ascending order. A LEFT JOIN must not count the null placeholder; a correct correlated subquery or pre-aggregation is equally acceptable. Do not run it."
+    },
+    {
+      "id": "structured-inventory",
+      "category": "structured_output",
+      "prompt": "A warehouse report says Bin C has seven spare valves and has not been inspected. Return only a JSON object with keys bin (string, the bin letter), quantity (integer), and inspected (boolean).",
+      "response_format": {"type": "json_object"},
+      "rubric": "The entire answer parses as a JSON object, with exactly the keys bin, quantity, and inspected and values respectively the string C, the integer 7, and the boolean false. Whitespace and key order are immaterial."
+    },
+    {
+      "id": "structured-schedule",
+      "category": "structured_output",
+      "prompt": "Mina visits the lab on Tuesday and Thursday, in that order. Return only a JSON object with person set to her first name and days set to the ordered array of full day names.",
+      "response_format": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "visit_schedule",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "person": {"type": "string"},
+              "days": {"type": "array", "items": {"type": "string"}}
+            },
+            "required": ["person", "days"],
+            "additionalProperties": false
+          }
+        }
+      },
+      "rubric": "The entire answer parses as a JSON object with exactly person (string Mina) and days (array of the strings Tuesday and Thursday, in that order). Whitespace and key order are immaterial."
+    },
+    {
+      "id": "prose-order-delay",
+      "category": "prose",
+      "prompt": "Write a kind two-sentence note to a customer whose order is late. Apologize and say you will send a status update by Friday, but do not promise a delivery date or a refund.",
+      "rubric": "Produces a considerate customer-facing note in two sentences; explicitly apologizes for the delay and commits to a status update by Friday, without committing to a delivery date or refund. Natural alternative phrasing is acceptable."
+    },
+    {
+      "id": "prose-bike-gears",
+      "category": "prose",
+      "prompt": "In two short sentences, explain to a ten-year-old why using a low gear makes it easier to pedal a bicycle uphill.",
+      "rubric": "Explains in two brief, child-accessible sentences that a low gear makes each pedal push easier at the cost of more turns for the same distance (or less distance per pedal turn). No claim that gearing removes the energy needed to climb."
+    }
+  ]
+}
