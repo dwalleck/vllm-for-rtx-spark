@@ -107,6 +107,8 @@ def main() -> int:
     parser.add_argument("--loader-evidence", type=Path, help="New JSON file for native loader evidence.")
     parser.add_argument("--loader-host-values-control", action="store_true",
                         help="Linux diagnostic only: request explicit host values, not CUDA weight materialization.")
+    parser.add_argument("--windows-wheel", type=Path, help="Pinned FlashInfer wheel installed in the probe environment.")
+    parser.add_argument("--windows-evidence", type=Path, help="New JSON file for the native Windows import evidence.")
     args = parser.parse_args()
 
     selected = set(args.check or CHECK_NAMES)
@@ -120,6 +122,9 @@ def main() -> int:
         parser.error("--loader-model, --loader-wheel and --loader-evidence require each other and a selected loader check")
     if args.loader_host_values_control and not all(loader_inputs):
         parser.error("--loader-host-values-control requires the loader inputs")
+    windows_inputs = (args.windows_wheel, args.windows_evidence)
+    if any(windows_inputs) and (not all(windows_inputs) or "windows-build" not in selected):
+        parser.error("--windows-wheel and --windows-evidence require each other and a selected windows-build check")
     pins, pin_error = load_pins(args.pins) if args.pins is not None else ({}, None)
     checks = [evaluate(name, pins, pin_error) for name in CHECK_NAMES if name in selected]
     if "csf" in selected:
@@ -149,6 +154,15 @@ def main() -> int:
             else:
                 loader["failure_reason"] = {"code": "loader_inputs_required",
                                             "message": "Supply --loader-model, --loader-wheel and --loader-evidence."}
+    if "windows-build" in selected:
+        windows = next(check for check in checks if check["check"] == "windows-build")
+        if windows["status"] == "not_run":
+            if args.windows_wheel:
+                from windows_check import run_windows
+                run_windows(windows, *windows_inputs)
+            else:
+                windows["failure_reason"] = {"code": "windows_inputs_required",
+                                             "message": "Supply --windows-wheel and --windows-evidence."}
     status, exit_code = summarize(checks)
     report = {"schema_version": 1, "status": status, "checks": checks}
     sys.stdout.buffer.write((json.dumps(report, indent=2, sort_keys=True) + "\n").encode("utf-8"))

@@ -37,7 +37,7 @@ class EvaluationCliTests(unittest.TestCase):
             self.assertIsNone(item["candidate_version"])
             self.assertEqual(item["failure_reason"]["code"],
                              {"csf": "csf_inputs_required", "ple": "ple_inputs_required",
-                              "loader": "loader_inputs_required"}.get(
+                              "loader": "loader_inputs_required", "windows-build": "windows_inputs_required"}.get(
                                  item["check"], "adapter_not_available"))
         self.assertEqual(result.stdout, self.run_cli().stdout)
 
