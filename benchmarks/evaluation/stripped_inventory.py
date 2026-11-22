@@ -430,7 +430,15 @@ def _external_site(path, roots, extra=()):
 
 
 def _native_allowed(path, roots):
-    return _under(path, (roots.windows, roots.venv, roots.base, roots.work, *roots.tools))
+    if _under(path, (roots.windows, roots.venv, roots.base, roots.work, *roots.tools)):
+        return True
+    # Windows Defender injects this OS image into JIT/compiler processes. Do
+    # not admit the whole ProgramData tree or grant a new DLL search root.
+    defender = Path(os.environ["ProgramData"]) / "Microsoft/Windows Defender/Platform"
+    if path.parent.parent == defender and path.name.casefold() == "mpoav.dll":
+        with path.open("rb") as handle:
+            return file_digest(handle, "sha256").hexdigest() == "33bd1161a183241cc55cab987506ebe003162b1b3adf04051f2b00c8e99ad607"
+    return False
 
 
 def _python_allowed(path, roots, extra):
@@ -458,8 +466,9 @@ def snapshot(*, extra_import_roots: tuple[Path, ...] = ()) -> dict:
             _scan(directory, private=True)
         result["import_roots"] = list(map(str, _get_import_roots(roots, extra)))
         current_path = tuple(_absolute(value).resolve(strict=True) for value in os.environ["PATH"].split(os.pathsep))
-        if current_path != roots.path or not _plain_path(Path.cwd()).is_relative_to(roots.work):
-            _invalid("Native search PATH or cwd changed after resolver preparation")
+        if (current_path != roots.path or _cache_paths(roots.work) != roots.caches
+                or not _plain_path(Path.cwd()).is_relative_to(roots.work)):
+            _invalid("Native search PATH, caches or cwd changed after resolver preparation")
         for path in _native_images():
             result["native_images"].append(str(path))
             canonical = path.resolve(strict=True)

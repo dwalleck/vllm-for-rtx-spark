@@ -48,7 +48,9 @@ foreach ($e in @(Get-ChildItem Env: | Where-Object Name -Match '^(MBX|PYTHON|FLA
 Remove-Item Env:LIBPATH, Env:CPATH, Env:C_INCLUDE_PATH, Env:CPLUS_INCLUDE_PATH, Env:PKG_CONFIG_PATH, Env:PKG_CONFIG_LIBDIR, Env:CMAKE_PREFIX_PATH, Env:TMPDIR -ErrorAction SilentlyContinue
 $env:INCLUDE = @($env:INCLUDE -split ';' | Where-Object { $_ -and ($_.StartsWith($env:VCToolsInstallDir, 'OrdinalIgnoreCase') -or $_.StartsWith($env:WindowsSdkDir, 'OrdinalIgnoreCase')) }) -join ';'
 $env:Path = @((Split-Path $py),(Split-Path $cl),"$CudaRoot/bin","$CudaRoot/bin/arm64",(Split-Path $cc),"$env:SystemRoot/System32",$env:SystemRoot) -join ';'
-$env:CUDA_HOME = $env:CUDA_PATH = $CudaRoot; $env:CC = $cc
+$env:CUDA_HOME = $env:CUDA_PATH = $CudaRoot
+# The upstream C99 builder parses CC with POSIX shlex, even on Windows.
+$env:CC = $cc.Replace('\', '/')
 $env:CUDA_VISIBLE_DEVICES = '0'; $env:MAX_JOBS = '2'; $env:MBX_LOADER_PREPARE = '0'
 $env:TEMP = $env:TMP = "$work/tmp"
 $env:XDG_CACHE_HOME = "$work/cache"; $env:FLASHINFER_WORKSPACE_BASE = "$work/flashinfer"
