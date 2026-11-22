@@ -92,8 +92,7 @@ FOCUSED = (
 )
 SOURCE_SCOPE = (
     "tests", "pytest.ini", "pyproject.toml", "scripts/test_sharding",
-    "benchmarks/experimental/b12x", "flashinfer/experimental/b12x",
-    "flashinfer/cute_dsl/sparse/bsa_utils",
+    "benchmarks/experimental/b12x", "flashinfer",
 )
 
 # pytest.ini uses importlib mode. Append (never prepend) the checkout so
@@ -154,7 +153,9 @@ def verify_checkout(root: Path) -> list[str]:
     if git(root, "ls-files", "--others", "-z", "--", *SOURCE_SCOPE):
         raise SystemExit("Untracked/ignored files present in upstream tests, config or helpers")
     tracked = [entry[2:] for entry in paths]
-    for path in ("tests/conftest.py", "scripts/test_sharding/state.py", SOURCE_SCOPE[-1] + "/cache_utils.py"):
+    for path in ("tests/conftest.py", "scripts/test_sharding/state.py",
+                 "flashinfer/gemm/kernels/dense_blockscaled_gemm_sm120_b12x.py",
+                 "flashinfer/cute_dsl/sparse/bsa_utils/cache_utils.py"):
         if path not in tracked or not (root / path).is_file():
             raise SystemExit(f"Required tracked source missing: {path}")
     return tracked
@@ -244,7 +245,7 @@ def run_group(root, out, env, expected_origins, name, targets, timeout, cutoff=N
     report = path / "junit.xml"
     origins = path / "origins.json"
     pytest_args = [
-        "-c", "pytest.ini", "-ra", "--tb=short",
+        "-c", "pytest.ini", "-v", "-ra", "--tb=short",
         "-p", "no:cacheprovider", "--continue-on-collection-errors", "--color=no",
         f"--junitxml={report}", f"--basetemp={path / 'tmp'}",
     ]
@@ -259,7 +260,7 @@ def run_group(root, out, env, expected_origins, name, targets, timeout, cutoff=N
         pytest_list.write_text("\n".join(pytest_args) + "\n", encoding="utf-8")
         pytest_args = [f"@{pytest_list}"]
     args = [
-        sys.executable, "-I", "-B", "-c", PYTEST_MAIN, str(origins),
+        sys.executable, "-I", "-B", "-X", "utf8", "-c", PYTEST_MAIN, str(origins),
         json.dumps(expected_origins), *pytest_args,
     ]
     (path / "command.json").write_text(json.dumps(args, indent=2), encoding="utf-8")
@@ -330,12 +331,13 @@ def main() -> int:
     out.mkdir(parents=True, exist_ok=False)
 
     env = dict(os.environ)
-    removed = ("PYTHONPATH", "PYTHONHOME", "PYTEST_ADDOPTS", "PYTEST_PLUGINS", "PYTEST_DISABLE_PLUGIN_AUTOLOAD")
+    removed = ("PYTHONPATH", "PYTHONHOME", "PYTEST_ADDOPTS", "PYTEST_PLUGINS", "PYTEST_DISABLE_PLUGIN_AUTOLOAD",
+               "CC", "CXX", "NVCC", "CUDAHOSTCXX")
     for key in removed:
         env.pop(key, None)
     settings = dict(
         CUDA_VISIBLE_DEVICES="0", PYTHONSAFEPATH="1", PYTHONNOUSERSITE="1",
-        PYTHONDONTWRITEBYTECODE="1", PYTHONIOENCODING="utf-8",
+        PYTHONDONTWRITEBYTECODE="1", PYTHONIOENCODING="utf-8", PYTHONUTF8="1",
         FLASHINFER_WORKSPACE_BASE=str(out / "workspace"),
         CUTE_DSL_CACHE_DIR=str(out / "cute-dsl-cache"),
         B12X_COMPILE_CACHE_DIR=str(out / "b12x-compile-cache"),
@@ -347,6 +349,7 @@ def main() -> int:
         controlled_environment=settings, cleared_environment=removed,
         checkout_direct_sources=[
             "scripts/test_sharding/state.py",
+            "flashinfer/gemm/kernels/dense_blockscaled_gemm_sm120_b12x.py",
             "flashinfer/cute_dsl/sparse/bsa_utils/cache_utils.py",
         ],
         group_timeout_seconds=args.group_timeout,
