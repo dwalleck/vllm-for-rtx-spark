@@ -10,7 +10,6 @@ import re
 from collections import Counter
 from datetime import UTC, datetime
 from pathlib import Path
-from tempfile import NamedTemporaryFile
 
 CHAT = "/v1/chat/completions"
 MATCHED_BASALT_CONTEXT = 4096  # Effective context in the pinned ticket-09 run.
@@ -177,24 +176,21 @@ class Run:
             "requests": [],
         }
         args.output.parent.mkdir(parents=True, exist_ok=True)
-        with args.output.open("x", encoding="utf-8", newline="\n") as out:
-            self.write_report(out)
+        if args.output.exists():
+            raise FileExistsError(args.output)
+        self.journal = args.output.with_suffix(".journal")
+        self.journal.touch(exist_ok=False)
 
     def write_report(self, out):
         json.dump(self.report, out, indent=2, ensure_ascii=True, allow_nan=False)
         out.write("\n")
 
     def save(self):
-        temp = None
-        try:
-            with NamedTemporaryFile(mode="w", encoding="utf-8", newline="\n", delete=False,
-                                    dir=self.args.output.parent, prefix=".product-") as out:
-                temp = Path(out.name)
-                self.write_report(out)
-            temp.replace(self.args.output)
-        finally:
-            if temp is not None:
-                temp.unlink(missing_ok=True)
+        # Append just the changed row. Readers of live evidence must not prevent
+        # the next write on Windows; the final JSON is created once, never renamed.
+        with self.journal.open("a", encoding="utf-8", newline="\n") as out:
+            json.dump(self.report["requests"][-1], out, ensure_ascii=True, allow_nan=False)
+            out.write("\n")
 
     def chat(self, messages, max_tokens, **extra):
         return {"model": self.args.model, **CHAT_SETTINGS, "messages": messages,
@@ -463,9 +459,10 @@ def main():
         collect(run)
         completed = True
     finally:
-        outcomes = dict(Counter(row["outcome"] for row in run.report["requests"]))
+        outcomes = dict(Counter(row.get("outcome", "interrupted") for row in run.report["requests"]))
         run.report.update(status="complete" if completed else "interrupted", finished_utc=utc_now(), outcomes=outcomes)
-        run.save()
+        with args.output.open("x", encoding="utf-8", newline="\n") as out:
+            run.write_report(out)
     print(json.dumps({"output": str(args.output), "outcomes": outcomes}))
     return 2 if outcomes.get("infrastructure_error") else 0
 

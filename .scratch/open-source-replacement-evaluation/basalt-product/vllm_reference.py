@@ -36,7 +36,9 @@ PROFILE_SHA = "42089047992c063c4156afa57f92eb211c3f8a4bc275be433b49705db82f2af5"
 MAP = "map-9745478ddb83"
 MAP_BYTES = 31_207_772_160
 FLOOR = 2 << 30
-BASELINE_CHARGE = 120_423_092_224 - 5_185_777_664
+# 03 retry memory.csv: preload headroom minus minimum sampled during startup
+# (15:26:13.040Z), not the larger headroom sampled after readiness.
+BASELINE_CHARGE = 120_423_092_224 - 4_858_847_232
 SAMPLE_INTERVAL = 1.0  # as in ticket 03; discrete observations only
 
 # Reuse the Windows job, locked-reader and telemetry implementation of ticket 09.
@@ -415,7 +417,7 @@ def main():
         parser.error("--port must be in 1..65535")
     home, out = Path.home(), args.output.resolve()
     worktree = home / "sb03/port"
-    if any(out.is_relative_to(root.resolve()) for root in (home / "sb03", HERE.parents[1], MODEL)):
+    if any(out.is_relative_to(root.resolve()) for root in (home / "sb03", HERE.parents[2], MODEL)):
         parser.error("Evidence must be outside the model, ticket 03 inputs and ticket 10 worktree")
     out.mkdir()
     report = {"schema": 1, "passed": False, "phase": "preflight", "events": {"start": win.utc()},

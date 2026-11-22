@@ -1,5 +1,7 @@
 # Ticket 10: Basalt as a vLLM replacement
 
+**Reference arm — no paired quality result.** The pinned vLLM wheel and model inputs verified. Windows reported 109,381,263,360 bytes of pre-launch headroom. The launcher required 117,384,798,208 (historical **post-ready** charge plus 2 GiB) and stopped before starting the model. Both owned jobs drained; there was no HTTP result on this arm. Independent review of ticket 03’s 203 samples found the lowest headroom **before** readiness. The replay command now requires 117,711,728,640 bytes (historical peak observed charge plus 2 GiB); at the recorded headroom it would also refuse, short by 8,330,465,280 bytes. No page-file or carveout change was made.
+
 ## Repeat the comparison
 
 Reserve the single GPU; run one engine at a time on loopback. Do not change the Windows page file or GPU carveout between arms. Use the [09 native build and pack verification](../basalt-serve/README.md) for Basalt and the [01 clean wheel and checkpoint](../baseline-and-candidate-pins.md) for vLLM. `$ClientPython` is a native Python interpreter with `benchmarks/requirements.txt` installed; the HTTP client does not import either serving engine. Use new evidence directories outside the evaluation worktree. Keep the full responses, server logs, process inventories and timestamped memory readings there.

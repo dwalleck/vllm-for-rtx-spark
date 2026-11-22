@@ -1,4 +1,4 @@
-"""Ticket 09 only. Run with the isolated Basalt Windows ARM64 Python venv and GPU 0 reserved."""
+"""Native Basalt smoke and product evidence. Run in the isolated ARM64 venv with GPU 0 reserved."""
 
 import argparse
 import contextlib
@@ -461,6 +461,20 @@ def stop(wrapper, job, started, force=False):
             "launcher_exit": None if wrapper is None else wrapper.returncode}
 
 
+def finish_product_collection(report, out):
+    client = report["clients"]
+    product = json.loads((out / "product.json").read_bytes())
+    perf = json.loads((out / "performance/report.json").read_bytes())
+    report["product_collection"] = product["status"]
+    report["benchmark_outcome"] = perf["benchmark"]["status"]
+    report["speed_gate"] = perf["ten_percent_gate"]["status"]
+    require(client["product"]["exit_code"] == 0 and product["status"] == "complete"
+            and perf["benchmark"]["exit_code"] is not None
+            and (client["performance"]["exit_code"] == 0
+                 or (client["performance"]["exit_code"] == 3 and report["speed_gate"] == "inconclusive")),
+            "Client collection failed; see product/performance receipts")
+
+
 def run_product_clients(python, port, out, report, smi, server):
     clients = Path(__file__).resolve().parent.parent / "basalt-product"
     report["clients"] = {}
@@ -609,7 +623,7 @@ def serve(args, report, smi, out):
                 report["phase"] = "text_completion"
                 require(text_ok, f"Pinned POST /v1/completions did not return a nonempty completion (HTTP {text['status']})")
             else:
-                require(all(p["exit_code"] == 0 for p in report["clients"].values()), "See product/performance client receipts")
+                finish_product_collection(report, out)
         except CommitFloor:
             force_stop = True
             raise
