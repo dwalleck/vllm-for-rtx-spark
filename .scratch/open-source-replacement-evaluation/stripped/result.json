@@ -1,0 +1,408 @@
+{
+  "arms": {
+    "csf": {
+      "adapter_status": "pass",
+      "audit": {
+        "closed_findings_in": [],
+        "operation_exit_code": 0,
+        "operation_invoked": true,
+        "phases": {
+          "after": "pass",
+          "before": "pass",
+          "python_audit": "pass",
+          "setup": "pass"
+        },
+        "pid": 39632,
+        "status": "pass"
+      },
+      "completed_passes": 2,
+      "data_path": {
+        "candidate_operation_attempted": true,
+        "completed_passes": 2,
+        "last_candidate_call": {
+          "attempt": 2,
+          "projection": "model.language_model.layers.47.mlp.experts.0.gate_proj",
+          "symbol": "decode_nvfp4_csf_pair adapter"
+        },
+        "returned_outputs": 20,
+        "status": "pass"
+      },
+      "detail": "pass",
+      "failure_reason": null,
+      "gpu": "NVIDIA RTX Spark N1X (6144-core Blackwell RTX GPU)",
+      "harness": "pass",
+      "matched_prior_linux_outputs": true,
+      "projection_sha256": {
+        "model.language_model.layers.0.mlp.experts.0.down_proj": "e7a16aa0efb0bebaf528eb5053d011875e12ed7b06e183ecebd07ff14ea99220",
+        "model.language_model.layers.0.mlp.experts.0.gate_proj": "425623551a68b087cc6a8827d42e43006ceaca909b874220491ec4f55db74c96",
+        "model.language_model.layers.0.mlp.experts.0.up_proj": "5804c9766845b2f0462e676d339771126cd09884df323b5ad0eeb41e5d0efbe4",
+        "model.language_model.layers.1.mlp.experts.0.down_proj": "bbf861658e5d2517877fac009768816c4ad35949e6f206d8543aba857dbf1f4f",
+        "model.language_model.layers.1.mlp.experts.0.gate_proj": "bf759ee8c00816b2d1b6c990063d369309f4a3f583aae18f85b392f73a5f1d38",
+        "model.language_model.layers.1.mlp.experts.0.up_proj": "8d1800366e1cdc431cb77b38601a10f57678b5b2a911d18b3180894fb66cd37a",
+        "model.language_model.layers.2.mlp.experts.0.down_proj": "323c85a96bd59edd56631ed66b65f9be62856530efa9273ed255d947969165f3",
+        "model.language_model.layers.2.mlp.experts.0.gate_proj": "1ad3201da6ea08b870cb241419a2397f07da53a78e67fc14c542a59809f34536",
+        "model.language_model.layers.47.mlp.experts.0.down_proj": "c6ff1c3374e33df90f22ea142bc88f5168521b710c9dec02fc0fbb4f4430d559",
+        "model.language_model.layers.47.mlp.experts.0.gate_proj": "df5f93c6e3ce18de3391200c9a800f9da44cad604a7ddf8712ebe1ab66d6634a"
+      },
+      "receipts": {
+        "csf.audit.before.json": {
+          "sha256": "9be012afbd9b8cc790a4c4032e661522c49cdfb1ba067effcec766448867c014"
+        },
+        "csf.audit.json": {
+          "sha256": "048d509aa09687259339f25501b035bd358a9a1a28a608728abe45fdf268ab05"
+        },
+        "csf.details.json": {
+          "sha256": "66a51165d93ff1fb44cdabf43f4356db9b7c10c2ed561189908106f52fd144f0"
+        },
+        "csf.report.json": {
+          "sha256": "8e1a1b1d4ce39601b9a8420b82859b3336a1aee05e8aff9cd300407426c07a1c"
+        },
+        "csf.stderr.log": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "scale_bytes_per_projection": [
+        102400
+      ]
+    },
+    "loader": {
+      "adapter_status": "fail",
+      "audit": {
+        "closed_findings_in": [],
+        "operation_exit_code": 1,
+        "operation_invoked": true,
+        "phases": {
+          "after": "pass",
+          "before": "pass",
+          "python_audit": "pass",
+          "setup": "pass"
+        },
+        "pid": 36556,
+        "status": "pass"
+      },
+      "candidate_error": {
+        "message": "b12x.loader native build failed:\nIn file included from C:\\Users\\dwall\\sb08\\proof\\work\\stripped\\loader\\tmp\\fi-2li7zxg5\\flashinfer\\experimental\\b12x\\loader\\_storage.c:4:\nIn file included from C:\\Users\\dwall\\sb01\\cuda-13.4.3\\include/cuda_runtime_api.h:148:\nC:\\Users\\dwall\\sb01\\cuda-13.4.3\\include/crt/host_defines.h:98:9: error: '__cdecl' macro redefined [-Werror,-Wmacro-redefined]\n   98 | #define __cdecl\n      |         ^\n<built-in>:425:9: note: previous definition is here\n  425 | #define __cdecl __attribute__((__cdecl__))\n      |         ^\nIn file included from C:\\Users\\dwall\\sb08\\proof\\work\\stripped\\loader\\tmp\\fi-2li7zxg5\\flashinfer\\experimental\\b12x\\loader\\_storage.c:71:\nC:\\Users\\dwall\\sb08\\proof\\work\\stripped\\loader\\tmp\\fi-2li7zxg5\\flashinfer\\experimental\\b12x\\loader/_direct.c:26:15: error: call to undeclared function 'posix_memalign'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]\n   26 |   int error = posix_memalign(&reader->scratch, IO_ALIGNMENT, IO_SCRATCH_BYTES);\n      |               ^\nC:\\Users\\dwall\\sb08\\proof\\work\\stripped\\loader\\tmp\\fi-2li7zxg5\\flashinfer\\experimental\\b12x\\loader/_direct.c:43:15: error: call to undeclared function 'fcntl'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]\n   43 |   int flags = fcntl(fd, F_GETFL);\n      |               ^\nC:\\Users\\dwall\\sb08\\proof\\work\\stripped\\loader\\tmp\\fi-2li7zxg5\\flashinfer\\experimental\\b12x\\loader/_direct.c:43:25: error: use of undeclared identifier 'F_GETFL'\n   43 |   int flags = fcntl(fd, F_GETFL);\n      |                         ^~~~~~~\nC:\\Users\\dwall\\sb08\\proof\\work\\stripped\\loader\\tmp\\fi-2li7zxg5\\flashinfer\\experimental\\b12x\\loader/_direct.c:44:30: error: use of undeclared identifier 'O_DIRECT'\n   44 |   if (flags < 0 || !(flags & O_DIRECT)) {\n      |                              ^~~~~~~~\nC:\\Users\\dwall\\sb08\\proof\\work\\stripped\\loader\\tmp\\fi-2li7zxg5\\flashinfer\\experimental\\b12x\\loader/_direct.c:73:15: error: call to undeclared function 'pread'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]\n   73 |       count = pread(fd, buffer, length, aligned_offset);\n      |               ^\nIn file included from C:\\Users\\dwall\\sb08\\proof\\work\\stripped\\loader\\tmp\\fi-2li7zxg5\\flashinfer\\experimental\\b12x\\loader\\_storage.c:72:\nIn file included from C:\\Users\\dwall\\sb08\\proof\\work\\stripped\\loader\\tmp\\fi-2li7zxg5\\flashinfer\\experimental\\b12x\\loader/_ple_reader.c:8:\nC:\\Users\\dwall\\sb08\\proof\\work\\stripped\\loader\\tmp\\fi-2li7zxg5\\flashinfer\\experimental\\b12x\\loader/_row_plan.h:113:36: error: use of undeclared identifier 'O_CLOEXEC'\n  113 |     int fd = open(path, O_RDONLY | O_CLOEXEC | O_NONBLOCK | O_DIRECT);\n      |                                    ^~~~~~~~~\nC:\\Users\\dwall\\sb08\\proof\\work\\stripped\\loader\\tmp\\fi-2li7zxg5\\flashinfer\\experimental\\b12x\\loader/_row_plan.h:113:48: error: use of undeclared identifier 'O_NONBLOCK'\n  113 |     int fd = open(path, O_RDONLY | O_CLOEXEC | O_NONBLOCK | O_DIRECT);\n      |                                                ^~~~~~~~~~\nC:\\Users\\dwall\\sb08\\proof\\work\\stripped\\loader\\tmp\\fi-2li7zxg5\\flashinfer\\experimental\\b12x\\loader/_row_plan.h:113:61: error: use of undeclared identifier 'O_DIRECT'\n  113 |     int fd = open(path, O_RDONLY | O_CLOEXEC | O_NONBLOCK | O_DIRECT);\n      |                                                             ^~~~~~~~\n9 errors generated.\n",
+        "type": "RuntimeError"
+      },
+      "data_path": {
+        "candidate_operation_attempted": true,
+        "matched_tensors": 0,
+        "returned_outputs": 0,
+        "stage": "native_build",
+        "status": "fail"
+      },
+      "detail": "pass",
+      "failure_reason": {
+        "code": "loader_windows_transport_unavailable",
+        "message": "The pinned native loader did not build against Windows. No Windows hash-parity claim."
+      },
+      "harness": "pass",
+      "matches_ticket06_oracle": true,
+      "oracle_sha256": {
+        "model.language_model.layers.0.linear_attn.in_proj_a.weight": "cae79298b6c32b5728487604fc99e5dae61d83bb67e089f92c8bf7f29ed3e4a4",
+        "model.language_model.layers.0.linear_attn.in_proj_a.weight_scale": "c5af32cac408684ea4f43cd1f0b80faff479be24deee7da6e8a975ce82a7945c",
+        "model.language_model.layers.23.attn_hyper_connection.block_inject_weight.weight": "cf2d302f4f3350571859fe548777d4f409eb07b91a0b6a672a4b5bbaaa18fbd7",
+        "model.language_model.layers.47.mlp.experts.0.down_proj.weight": "06a25b77e9069bdbaa73a1a6ef776e0b54191bd6d047a28606df63419fd679a9",
+        "model.language_model.layers.47.mlp.experts.0.down_proj.weight_scale.nvfp4_csf_exceptions": "ef1d70000cb7d6739dfa12c045186159b8140c7f8117b26f1bcd9d48f4c85bdf",
+        "model.language_model.layers.47.mlp.experts.0.down_proj.weight_scale.nvfp4_csf_fixed": "26bd504dcf60d84b096c864cb553d044c4e8ddbd9cda2c201f9dcc3f7f3622a5",
+        "model.language_model.layers.47.mlp.experts.0.down_proj.weight_scale_2": "b245af79d6e17e536ec7917716a7685bc7ee4a67bb7d04ba224a96384cf9e5fa",
+        "model.visual.blocks.0.mlp.linear_fc1.weight_scale": "e5fd7b9cd3722aac802dc2d953b4aed64970eae46c5a0ef16ce4ca18414d869c"
+      },
+      "receipts": {
+        "loader.audit.before.json": {
+          "sha256": "4595a873c1f93d2cc81cb8ec6ce8eb5e45d0a14f6c9477bf1e2d9105dd4c0b8b"
+        },
+        "loader.audit.json": {
+          "sha256": "39bb237f7bbda676a6fd06f736162d99be566d8fcdc64626f7bf558868013a57"
+        },
+        "loader.details.json": {
+          "sha256": "57d5ed16d4aa49ec5bb015edac80fa7be4214193c44dfebe2b03ad4b5829f163"
+        },
+        "loader.report.json": {
+          "sha256": "972ca198a05d725f75bc673863f9f87703f6e4f60ab1dc94d738d7651cf32d71"
+        },
+        "loader.stderr.log": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    "ple": {
+      "adapter_status": "fail",
+      "audit": {
+        "closed_findings_in": [],
+        "operation_exit_code": 1,
+        "operation_invoked": true,
+        "phases": {
+          "after": "pass",
+          "before": "pass",
+          "python_audit": "pass",
+          "setup": "pass"
+        },
+        "pid": 39524,
+        "status": "pass"
+      },
+      "candidate_rows": 0,
+      "data_path": {
+        "candidate_operation_attempted": true,
+        "native_calls": [
+          "import b12x.loader._native",
+          "b12x.loader._native.load()"
+        ],
+        "public_registration_complete": false,
+        "returned_outputs": 0,
+        "stage": "load",
+        "status": "fail",
+        "worker_exit_code": 0
+      },
+      "detail": "pass",
+      "failure_reason": {
+        "code": "ple_backend_unavailable_and_format_incompatible",
+        "message": "Native backend did not load; no candidate rows. Independently verified: public planar addresses differ from the packed map at checkpoint shard geometry."
+      },
+      "format_incompatible": true,
+      "full_map": {
+        "bytes_read": 31207772160,
+        "file": "map-9745478ddb83",
+        "open_ns": 107500,
+        "sha256": "cdd2cd9923278a0b013b223145c9e6d4ccee210f959c9e1728f8eca57138268a",
+        "stream_ns": 256340655600
+      },
+      "harness": "pass",
+      "matches_ticket05_map": true,
+      "native_error": "b12x.loader native build failed:\nIn file included from C:\\Users\\dwall\\sb08\\proof\\work\\stripped\\ple\\tmp\\ple-candidate-sr9eobyg\\source\\flashinfer\\experimental\\b12x\\loader\\_storage.c:4:\nIn file included from C:\\Users\\dwall\\sb01\\cuda-13.4.3\\include/cuda_runtime_api.h:148:\nC:\\Users\\dwall\\sb01\\cuda-13.4.3\\include/crt/host_defines.h:98:9: error: '__cdecl' macro redefined [-Werror,-Wmacro-redefined]\n   98 | #define __cdecl\n      |         ^\n<built-in>:425:9: note: previous definition is here\n  425 | #define __cdecl __attribute__((__cdecl__))\n      |         ^\nIn file included from C:\\Users\\dwall\\sb08\\proof\\work\\stripped\\ple\\tmp\\ple-candidate-sr9eobyg\\source\\flashinfer\\experimental\\b12x\\loader\\_storage.c:71:\nC:\\Users\\dwall\\sb08\\proof\\work\\stripped\\ple\\tmp\\ple-candidate-sr9eobyg\\source\\flashinfer\\experimental\\b12x\\loader/_direct.c:26:15: error: call to undeclared function 'posix_memalign'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]\n   26 |   int error = posix_memalign(&reader->scratch, IO_ALIGNMENT, IO_SCRATCH_BYTES);\n      |               ^\nC:\\Users\\dwall\\sb08\\proof\\work\\stripped\\ple\\tmp\\ple-candidate-sr9eobyg\\source\\flashinfer\\experimental\\b12x\\loader/_direct.c:43:15: error: call to undeclared function 'fcntl'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]\n   43 |   int flags = fcntl(fd, F_GETFL);\n      |               ^\nC:\\Users\\dwall\\sb08\\proof\\work\\stripped\\ple\\tmp\\ple-candidate-sr9eobyg\\source\\flashinfer\\experimental\\b12x\\loader/_direct.c:43:25: error: use of undeclared identifier 'F_GETFL'\n   43 |   int flags = fcntl(fd, F_GETFL);\n      |                         ^~~~~~~\nC:\\Users\\dwall\\sb08\\proof\\work\\stripped\\ple\\tmp\\ple-candidate-sr9eobyg\\source\\flashinfer\\experimental\\b12x\\loader/_direct.c:44:30: error: use of undeclared identifier 'O_DIRECT'\n   44 |   if (flags < 0 || !(flags & O_DIRECT)) {\n      |                              ^~~~~~~~\nC:\\Users\\dwall\\sb08\\proof\\work\\stripped\\ple\\tmp\\ple-candidate-sr9eobyg\\source\\flashinfer\\experimental\\b12x\\loader/_direct.c:73:15: error: call to undeclared function 'pread'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]\n   73 |       count = pread(fd, buffer, length, aligned_offset);\n      |               ^\nIn file included from C:\\Users\\dwall\\sb08\\proof\\work\\stripped\\ple\\tmp\\ple-candidate-sr9eobyg\\source\\flashinfer\\experimental\\b12x\\loader\\_storage.c:72:\nIn file included from C:\\Users\\dwall\\sb08\\proof\\work\\stripped\\ple\\tmp\\ple-candidate-sr9eobyg\\source\\flashinfer\\experimental\\b12x\\loader/_ple_reader.c:8:\nC:\\Users\\dwall\\sb08\\proof\\work\\stripped\\ple\\tmp\\ple-candidate-sr9eobyg\\source\\flashinfer\\experimental\\b12x\\loader/_row_plan.h:113:36: error: use of undeclared identifier 'O_CLOEXEC'\n  113 |     int fd = open(path, O_RDONLY | O_CLOEXEC | O_NONBLOCK | O_DIRECT);\n      |                                    ^~~~~~~~~\nC:\\Users\\dwall\\sb08\\proof\\work\\stripped\\ple\\tmp\\ple-candidate-sr9eobyg\\source\\flashinfer\\experimental\\b12x\\loader/_row_plan.h:113:48: error: use of undeclared identifier 'O_NONBLOCK'\n  113 |     int fd = open(path, O_RDONLY | O_CLOEXEC | O_NONBLOCK | O_DIRECT);\n      |                                                ^~~~~~~~~~\nC:\\Users\\dwall\\sb08\\proof\\work\\stripped\\ple\\tmp\\ple-candidate-sr9eobyg\\source\\flashinfer\\experimental\\b12x\\loader/_row_plan.h:113:61: error: use of undeclared identifier 'O_DIRECT'\n  113 |     int fd = open(path, O_RDONLY | O_CLOEXEC | O_NONBLOCK | O_DIRECT);\n      |                                                             ^~~~~~~~\n9 errors generated.\n",
+      "oracle_rows_matching": 13,
+      "receipts": {
+        "ple.audit.before.json": {
+          "sha256": "404021da65b13692928b7675b1c3b94eeb8f8f220a8cea687af3034c4af7e8d6"
+        },
+        "ple.audit.json": {
+          "sha256": "32811bf17537827640bfe12c82f5eceb9d6cd3398c12da1a6005e591f82c021b"
+        },
+        "ple.details.json": {
+          "sha256": "de11ac5cef84d5f605e2bf73debec022f802ebf8420ebe77b1e22292c2b39447"
+        },
+        "ple.report.json": {
+          "sha256": "e93015c950f335c682b51a19d552c9eac6c6758776109041de85dbb28ec64229"
+        },
+        "ple.stderr.log": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "ple.worker.audit.before.json": {
+          "sha256": "7af1a983a3cd55a2efb2be25604f95adfbb947581553d13c825957ec598e8d8b"
+        },
+        "ple.worker.audit.json": {
+          "sha256": "3bbe1715a2646450d11414cd70938b535c2fe30547e77f21db1a0cdc3ed8b289"
+        }
+      },
+      "worker_audit": {
+        "closed_findings_in": [],
+        "operation_exit_code": 0,
+        "operation_invoked": true,
+        "phases": {
+          "after": "pass",
+          "before": "pass",
+          "python_audit": "pass",
+          "setup": "pass"
+        },
+        "pid": 36560,
+        "status": "pass"
+      }
+    }
+  },
+  "boundaries": {
+    "closed_artifact_isolation": "pass",
+    "confirmed_adapter_negatives": [
+      "ple",
+      "loader"
+    ],
+    "full_adapter_compatibility": "fail",
+    "harness_execution": "pass",
+    "public_candidate_attempts": "pass",
+    "public_data_paths": {
+      "csf": "pass",
+      "loader": "fail",
+      "ple": "fail"
+    },
+    "serving_path": "not_run"
+  },
+  "candidate_version": {
+    "commit": "9aa920602276537b27e017a762a71e3437fc7f0d",
+    "release": "0.7.5",
+    "wheel_sha256": "f7f3ba5c7e6b437734e9687d59ce6f5258642d5ac17c3ffbda78e290fe650ec3"
+  },
+  "checkpoint_revision": "b9ce18a6887e18c089fdea8509a33e63429a3300",
+  "controls": {
+    "absent_tree_rejection": {
+      "code": "stripped_closed_artifact",
+      "message": "Closed identity found: C:\\Users\\dwall\\sb08\\proof\\tree\\benchmarks\\evaluation\\marlin_csf.sm_121a.cubin"
+    },
+    "closed_open_denial": {
+      "closed_attempt_count": 1,
+      "denied_attempt_count": 2,
+      "denied_attempts": [
+        {
+          "event": "os.add_dll_directory",
+          "kind": "foreign_search_root",
+          "target": "C:\\Users\\dwall\\sb08\\proof"
+        },
+        {
+          "event": "open",
+          "kind": "closed_identity",
+          "target": "C:\\Users\\dwall\\sb08\\proof\\tree\\benchmarks\\evaluation\\marlin_csf.sm_121a.cubin"
+        }
+      ],
+      "method": "CPython audit events only; no native/OS-open tracing",
+      "status": "fail"
+    },
+    "foreign_resolver_denial": {
+      "closed_attempt_count": 0,
+      "denied_attempt_count": 1,
+      "denied_attempts": [
+        {
+          "event": "os.add_dll_directory",
+          "kind": "foreign_search_root",
+          "target": "C:\\Users\\dwall\\sb08\\proof"
+        }
+      ],
+      "method": "CPython audit events only; no native/OS-open tracing",
+      "status": "inconclusive"
+    },
+    "loaded_module_rejection": {
+      "code": "stripped_closed_artifact",
+      "message": "Closed identities appeared in the process inventory"
+    }
+  },
+  "defender_image": {
+    "authenticode_status": "Valid",
+    "basename": "MpOav.dll",
+    "is_os_binary": true,
+    "sha256": "33bd1161a183241cc55cab987506ebe003162b1b3adf04051f2b00c8e99ad607",
+    "signer": "Microsoft Windows"
+  },
+  "failure_reason": {
+    "code": "stripped_public_adapter_failed",
+    "message": "Public adapter checks failed under clean isolation: ple, loader."
+  },
+  "filesystem_scans": {
+    "base_python": {
+      "archive_members": 478,
+      "archives": 1,
+      "entries": 3699
+    },
+    "source": {
+      "archive_members": 0,
+      "archives": 0,
+      "entries": 20
+    },
+    "venv": {
+      "archive_members": 0,
+      "archives": 0,
+      "entries": 44936
+    },
+    "work": {
+      "archive_members": 0,
+      "archives": 0,
+      "entries": 12
+    }
+  },
+  "gpu_capability": [
+    12,
+    1
+  ],
+  "inventories": {
+    "csf+": {
+      "images": 182,
+      "python": 2345,
+      "status": "pass"
+    },
+    "csf-": {
+      "images": 32,
+      "python": 130,
+      "status": "pass"
+    },
+    "loader+": {
+      "images": 160,
+      "python": 1219,
+      "status": "pass"
+    },
+    "loader-": {
+      "images": 32,
+      "python": 130,
+      "status": "pass"
+    },
+    "ple+": {
+      "images": 52,
+      "python": 155,
+      "status": "pass"
+    },
+    "ple-": {
+      "images": 32,
+      "python": 130,
+      "status": "pass"
+    },
+    "ple.worker+": {
+      "images": 144,
+      "python": 1268,
+      "status": "pass"
+    },
+    "ple.worker-": {
+      "images": 34,
+      "python": 137,
+      "status": "pass"
+    }
+  },
+  "inventory_receipts": {
+    "csf+": {
+      "file": "csf.audit.json",
+      "sha256": "048d509aa09687259339f25501b035bd358a9a1a28a608728abe45fdf268ab05"
+    },
+    "csf-": {
+      "file": "csf.audit.before.json",
+      "sha256": "9be012afbd9b8cc790a4c4032e661522c49cdfb1ba067effcec766448867c014"
+    },
+    "loader+": {
+      "file": "loader.audit.json",
+      "sha256": "39bb237f7bbda676a6fd06f736162d99be566d8fcdc64626f7bf558868013a57"
+    },
+    "loader-": {
+      "file": "loader.audit.before.json",
+      "sha256": "4595a873c1f93d2cc81cb8ec6ce8eb5e45d0a14f6c9477bf1e2d9105dd4c0b8b"
+    },
+    "ple+": {
+      "file": "ple.audit.json",
+      "sha256": "32811bf17537827640bfe12c82f5eceb9d6cd3398c12da1a6005e591f82c021b"
+    },
+    "ple-": {
+      "file": "ple.audit.before.json",
+      "sha256": "404021da65b13692928b7675b1c3b94eeb8f8f220a8cea687af3034c4af7e8d6"
+    },
+    "ple.worker+": {
+      "file": "ple.worker.audit.json",
+      "sha256": "3bbe1715a2646450d11414cd70938b535c2fe30547e77f21db1a0cdc3ed8b289"
+    },
+    "ple.worker-": {
+      "file": "ple.worker.audit.before.json",
+      "sha256": "7af1a983a3cd55a2efb2be25604f95adfbb947581553d13c825957ec598e8d8b"
+    }
+  },
+  "measured_source": "604156995f9ddfc2c32d8d7eda4fd884120b7a97",
+  "model_scan": {
+    "input": "C:\\models\\Qwen3.8-Flash-Next-FP4-Local",
+    "resolved": "C:\\Users\\dwall\\.cache\\huggingface\\hub\\models--nvidia--Qwen3.8-Flash-Next-FP4-Local\\snapshots\\b9ce18a6887e18c089fdea8509a33e63429a3300",
+    "scan": {
+      "archive_members": 0,
+      "archives": 0,
+      "entries": 34
+    },
+    "status": "pass"
+  },
+  "native_search_directory_count": 6,
+  "published_files": {
+    "native-images.tsv": "32eefaa6e0486f4e567eec75d82e4055b8e6125c63b58dc10633e7dffa495a35",
+    "python-modules.tsv.gz": "1ba867db9ce02699986b6442d7de57cea00ab8b45ba6479b9f1200e2394ccfbb"
+  },
+  "raw_report_sha256": "c3686a33d49838d713cb82e2b9b66e16dd0c9caf1d77b4a7111908743a186208",
+  "raw_summary_sha256": "4cbf1a1845b25aad3fe194045b265cb9bafdd07e96a34844f161dbdd1b3f7ed5",
+  "status": "fail",
+  "wheel_sha256": "f7f3ba5c7e6b437734e9687d59ce6f5258642d5ac17c3ffbda78e290fe650ec3"
+}

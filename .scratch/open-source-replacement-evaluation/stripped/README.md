@@ -1,5 +1,15 @@
 # Ticket 08: stripped-artifact proof
 
+**Decision: the stripped harness runs; the three public adapters are not a drop-in Windows replacement.** All three reached their public candidate calls on RTX Spark SM121. No known closed identity appeared in the inspected paths or processes. Only CSF returned correct candidate data.
+
+| Windows ARM64 adapter | Public output | Decision |
+|---|---|---|
+| CSF | 10 distinct projections × 2 passes; 102,400 scale bytes per projection | Byte-identical to the port oracle and the ticket 04 Linux hashes. |
+| PLE | 0 candidate rows | The public C99 backend did not build. Independently, the original 31,207,772,160-byte map matched ticket 05's digest and 13 oracle rows matched the source shards. The public planar layout is not the packed layout. |
+| Loader | 0 candidate tensors | Native transport compilation failed on POSIX operations including `posix_memalign`, `fcntl` and `pread`. The port reader reproduced ticket 06's eight hashes; none came from the public loader. |
+
+[Decision receipt](result.json) · [native image list](native-images.tsv) · [Python modules and origins (gzip TSV)](python-modules.tsv.gz). In either list, `-` marks an inventory before the operation and `+` after it. `ple.worker` is the child that actually called the public PLE backend. `$TREE`, `$WORK`, `$VENV`, `$PYTHON`, `$WINDOWS` and `$HOME` stand for measured path prefixes; the full-path raw files are identified by SHA-256. Inspect with `gzip -dc python-modules.tsv.gz` or `uv run --no-project python -m gzip -d python-modules.tsv.gz`.
+
 ## What is stripped
 
 This checks **the three evaluation adapters**, not a vLLM install or a serving process. [run.ps1](run.ps1) exports 12 allowlisted harness sources and the two port oracle helpers (`raw_reader.py` and `csf_codec.py`) with `git archive`. It does not copy `assets/native`, a port wheel, recipe modules, a populated kernel cache, or site-packages from the serving environment. The private venv contains fresh physical copies of public dependencies, including the original FlashInfer wheel. Model shards and the existing PLE map are data inputs, not Python import roots. Nothing is removed from the user's installations.
@@ -7,6 +17,8 @@ This checks **the three evaluation adapters**, not a vLLM install or a serving p
 The known closed identities include `mbx_mtp.dll`, `mbx_original_csf_native_host.dll`, `mbx_ple_{async,nvme}.dll`, the Marlin CSF cubin, and the five Cython module names `mbx_csf`, `mbx_depth`, `mbx_loader`, `mbx_marlin_csf` and `mbx_proxy` (including ABI-tagged extensions). See the [artifact provenance](../../../docs/provenance-findings.md). [controls.py](controls.py) uses an inert cubin-named marker and an inert loaded Python module to exercise the real rejection paths. The controls run in a disposable process; neither marker is present in the measurement.
 
 **Scope of the claim:** absence by construction and inspection of the evaluation's file and module search paths. This is not a machine-wide access-control policy, proof against arbitrary renamed binaries, a driver-level trace of device module loads, or an assertion that two endpoint inventories see every transient native load. A public call that stops before producing data can show where execution got to without the closed artifacts; it cannot prove independence of the unexecuted path. The prior [Linux CSF file-open trace](../csf/README.md) and [Linux host-value control](../loader/README.md) are not counted as Windows successes.
+
+On the measurement host, the post-call Python process inventories included Defender's `MpOav.dll` from its versioned platform directory. `Get-AuthenticodeSignature` reported `Valid`, `IsOSBinary=True`, signer `Microsoft Windows`. Only that image name, location and [measured SHA-256](../../../benchmarks/evaluation/stripped_inventory.py) are accepted, not a new DLL search path. A Defender update that changes the hash yields an inconclusive inventory until the new image is verified; do not disable Defender.
 
 ## Replay
 
