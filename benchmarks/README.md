@@ -88,6 +88,8 @@ For the native Windows ARM64 PLE check, supply `--check ple --ple-model <local-c
 
 For loader read-through, supply `--check loader --loader-model <local-checkpoint> --loader-wheel <flashinfer-wheel> --loader-evidence <new-json-file>`. [Ticket 06](../.scratch/open-source-replacement-evaluation/loader/README.md) distinguishes native CUDA payload reads from Linux diagnostic results; a successful Linux comparison cannot pass the Windows gate.
 
+For native Windows imports, use `--check windows-build --windows-wheel <flashinfer-wheel> --windows-evidence <new-json-file>` from the isolated probe environment. [Ticket 07](../.scratch/open-source-replacement-evaluation/windows-build/README.md) reports which public symbols imported, stock versus diagnostic pytest results, and the limits of that evidence. An import is not a kernel build or a model load.
+
 ## NVIDIA reference
 
 The main README also includes figures from NVIDIA's Windows llama.cpp recipe. These use separate benchmarks and clients:
