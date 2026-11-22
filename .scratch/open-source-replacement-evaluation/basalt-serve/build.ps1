@@ -124,7 +124,7 @@ function Set-BuildEnvironment([string]$Name, $Value) {
 }
 
 try {
-    $git = (Get-Command git.exe -CommandType Application).Source
+    $git = (Get-Command git.exe -CommandType Application | Select-Object -First 1).Source
     $windows = Get-Item -LiteralPath $WindowsSdkRoot
     $cuda = (Get-Item -LiteralPath $CudaRoot).FullName
     $series, $toolSeries, $nvccVersion, $cudaRelease, $vsRange = if ($DiagnosticVs2022) {
@@ -203,8 +203,8 @@ try {
         if (-not $CMakePath) { $CMakePath = "$cmakeTools/CMake/bin/cmake.exe" }
         if (-not $NinjaPath) { $NinjaPath = "$cmakeTools/Ninja/ninja.exe" }
     } else {
-        if (-not $CMakePath) { $CMakePath = (Get-Command cmake.exe -CommandType Application).Source }
-        if (-not $NinjaPath) { $NinjaPath = (Get-Command ninja.exe -CommandType Application).Source }
+        if (-not $CMakePath) { $CMakePath = (Get-Command cmake.exe -CommandType Application | Select-Object -First 1).Source }
+        if (-not $NinjaPath) { $NinjaPath = (Get-Command ninja.exe -CommandType Application | Select-Object -First 1).Source }
     }
     $cmake = Get-NativeArm64Tool $CMakePath
     $ninja = Get-NativeArm64Tool $NinjaPath
