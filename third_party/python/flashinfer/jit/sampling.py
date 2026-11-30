@@ -14,6 +14,10 @@ See the License for the specific language governing permissions and
 limitations under the License.
 """
 
+# Modified from FlashInfer 0.7.0.post1 (commit 946200de1ae94fc93fdd0926f0a13afd1fa7f0f1), Apache-2.0,
+# for vllm-for-rtx-spark: on Windows, gen_sampling_module returns the prebuilt native sampling spec.
+# See LICENSE and NOTICE in the flashinfer package directory.
+
 from . import env as jit_env
 from .core import JitSpec, gen_jit_spec
 

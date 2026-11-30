@@ -10,6 +10,60 @@
     "commit": "8d36258ed111619ec40186c28bbb22f1c2c8c23f",
     "image_digest": "sha256:ed5df971ee2ffada90d8801609fbfe7ee21088f8964ae2b28d6d8cddae52945f"
   },
+  "b12x": {
+    "repository": "https://github.com/local-inference-lab/b12x",
+    "commit": "05d2c43b35c81e18743b9e30e377fde1d49e2a8c",
+    "commit_date": "2026-09-13",
+    "license": "Apache-2.0",
+    "upstream_status": "archived; continued at flashinfer-ai/flashinfer flashinfer/experimental/b12x",
+    "path": "src/kernels/cute/device/b12x",
+    "upstream_path": "b12x",
+    "verification": "438 of 438 files byte-identical to the upstream commit (git blob hashes), checked 2026-11"
+  },
+  "flashinfer": {
+    "repository": "https://github.com/flashinfer-ai/flashinfer",
+    "version": "0.7.0.post1",
+    "commit": "946200de1ae94fc93fdd0926f0a13afd1fa7f0f1",
+    "commit_date": "2026-09-29",
+    "license": "Apache-2.0",
+    "license_files": [
+      "LICENSE",
+      "NOTICE",
+      "licenses/"
+    ],
+    "trees": {
+      "third_party/flashinfer-native/vendor/csrc": {
+        "upstream_path": "csrc",
+        "verification": "1790 of 1790 files byte-identical; subset of 1849 upstream files"
+      },
+      "third_party/flashinfer-native/vendor/include": {
+        "upstream_path": "include",
+        "verification": "255 of 255 files byte-identical"
+      },
+      "third_party/python/flashinfer": {
+        "upstream_path": "flashinfer",
+        "verification": "1070 files byte-identical; 3 modified; the rest is wheel-layout data/ and build metadata",
+        "modified": [
+          "gdn_kernels/delta_rule_dsl/delta_rule_sm120.py",
+          "gdn_kernels/delta_rule_dsl/varlen_helper.py",
+          "jit/sampling.py"
+        ]
+      },
+      "src/kernels/cute/device/flashinfer": {
+        "upstream_path": "flashinfer",
+        "verification": "7 of 7 files byte-identical"
+      }
+    },
+    "kda": "csrc/kda and flashinfer/kda_kernels are FlashInfer Apache-2.0 files at this commit. The later kda-for-kda release (PR #5665, 2026-09-30, MIT, LICENSE.kda-for-kda.txt) is not included.",
+    "verified": "2026-11-29"
+  },
+  "recover_ssm": {
+    "repository": "https://github.com/vllm-project/vllm",
+    "pull_request": 58863,
+    "upstream_status": "open-unmerged",
+    "head_at_investigation": "3694757f68bc9dc82f29be876a9de4c4da2b051a",
+    "scope": "RecoverSSM for Qwen GDN and the PLE short conv; local GDN/PLE adaptations, image base files sha256-checked"
+  },
   "csf": {
     "implementation": "original-cubin"
   },
@@ -44,6 +98,66 @@
       "pull_request": 54397,
       "upstream_status": "closed-unmerged",
       "scope": "SWA-only adaptation preserving pinned Mamba/FullAttention/base-CoW"
+    }
+  },
+  "committed_binaries": {
+    "note": "Hashes of the binaries as committed, recorded 2026-11-29. They identify the shipped files; they do not show that a rebuild from source reproduces them. scripts/build_native_assets.py --install replaces the native files, after which these entries must be refreshed.",
+    "files": {
+      "assets/native/flashinfer_sampling.dll": {
+        "sha256": "602c2b5ccea90bdd57b4b96138eabf2a32a6bc266f44857258691f6b7ae32cec",
+        "bytes": 1587712,
+        "last_changed": "46cbf3e29b7f5d97269ba8c6c7197279b4b4c68a"
+      },
+      "assets/native/marlin_csf.sm121a.cubin": {
+        "sha256": "c1bb55bca1818454d2888ddbd1fd3b0cbd85842006b7da12fec85a8b2f529219",
+        "bytes": 1748200,
+        "last_changed": "46cbf3e29b7f5d97269ba8c6c7197279b4b4c68a"
+      },
+      "assets/native/mbx_mtp.dll": {
+        "sha256": "fada31674c280106540fe4b3da6fdf60fd62ed6ad11fbbc759cacd796371f64e",
+        "bytes": 103424,
+        "last_changed": "46cbf3e29b7f5d97269ba8c6c7197279b4b4c68a"
+      },
+      "assets/native/mbx_original_csf_native_host.dll": {
+        "sha256": "d2c4bda2a7ff96737eac8e3413a35f889e1a32f102c8fb4c71932314fc37804b",
+        "bytes": 201728,
+        "last_changed": "46cbf3e29b7f5d97269ba8c6c7197279b4b4c68a"
+      },
+      "assets/native/mbx_ple_async.dll": {
+        "sha256": "4311cd1f5136ba48444944449e4aefb59ed4e586553a075eab15c35436c5e2ae",
+        "bytes": 128000,
+        "last_changed": "46cbf3e29b7f5d97269ba8c6c7197279b4b4c68a"
+      },
+      "assets/native/mbx_ple_nvme.dll": {
+        "sha256": "484ef82e17620b8736b896d631471439a4923c91c12a225ecfc8b6d217e8e0f3",
+        "bytes": 156672,
+        "last_changed": "66b4d7c6608dde986d87f1622dd81f04ba456431"
+      },
+      "assets/native/rtx_hc_upmix.dll": {
+        "sha256": "028002528c369600b306015c1dcd2d73658a4de845c70c328cc746b985544e27",
+        "bytes": 49152,
+        "last_changed": "9f5b042bdd330d862aa6db9e6cfb2548c5393a8a"
+      },
+      "assets/kernels/lib/b12x.dll": {
+        "sha256": "ae658b8d41533914366c5959c352bd4bb15f9d70e6146115984ee1021effe5d1",
+        "bytes": 3833856,
+        "last_changed": "46cbf3e29b7f5d97269ba8c6c7197279b4b4c68a"
+      },
+      "assets/kernels/lib/gdn.dll": {
+        "sha256": "99a1b82ad3c8c48414da40bed30eb282ba3b3192d41ff3d8009801878ed6fc92",
+        "bytes": 606720,
+        "last_changed": "46cbf3e29b7f5d97269ba8c6c7197279b4b4c68a"
+      },
+      "assets/kernels/lib/hc.dll": {
+        "sha256": "45ec64ec29dc977d15ef863fdd4e9c0d044ccece4eee2dae8613e3eef0c5cb9d",
+        "bytes": 220672,
+        "last_changed": "46cbf3e29b7f5d97269ba8c6c7197279b4b4c68a"
+      },
+      "assets/kernels/lib/skinny.dll": {
+        "sha256": "e4dcc95459c0dece5f4118232daf0f2270ba9b088435eada41b0793f3b9896c6",
+        "bytes": 1646080,
+        "last_changed": "46cbf3e29b7f5d97269ba8c6c7197279b4b4c68a"
+      }
     }
   }
 }

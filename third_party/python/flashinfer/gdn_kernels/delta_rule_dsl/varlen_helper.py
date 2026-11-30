@@ -1,3 +1,6 @@
+# Modified from FlashInfer 0.7.0.post1 (commit 946200de1ae94fc93fdd0926f0a13afd1fa7f0f1), Apache-2.0,
+# for vllm-for-rtx-spark: CuTe DSL imports and GPU definitions are removed; the host planner remains.
+# See LICENSE and NOTICE in the flashinfer package directory.
 """Original FI pure-host planner; GPU DSL definitions stay in the compiled archive."""
 import math
 import torch

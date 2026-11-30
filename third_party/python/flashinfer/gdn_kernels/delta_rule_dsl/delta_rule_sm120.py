@@ -1,3 +1,7 @@
+# Modified from FlashInfer 0.7.0.post1 (commit 946200de1ae94fc93fdd0926f0a13afd1fa7f0f1), Apache-2.0,
+# for vllm-for-rtx-spark: the CuTe DSL kernel definitions are replaced by a host API over the
+# ahead-of-time compiled ARM64 kernels.
+# See LICENSE and NOTICE in the flashinfer package directory.
 """Original FI host API with the original compiled ARM64 C-host getter."""
 from __future__ import annotations
 from types import SimpleNamespace
