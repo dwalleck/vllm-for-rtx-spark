@@ -1,0 +1,27 @@
+Third-party CuTe DSL kernel sources in this directory
+
+b12x/
+  Copyright the b12x authors.
+  Licensed under the Apache License, Version 2.0.
+  Source: https://github.com/local-inference-lab/b12x (archived)
+  Revision: 05d2c43b35c81e18743b9e30e377fde1d49e2a8c (13 September 2026)
+  Upstream path: b12x/
+  All 438 files are unmodified copies of that revision.
+  The project continues at
+  https://github.com/flashinfer-ai/flashinfer (flashinfer/experimental/b12x).
+
+flashinfer/gdn_kernels/
+  Copyright 2025-2026 NVIDIA
+  Copyright 2023-2026 FlashInfer community (https://flashinfer.ai/)
+  Licensed under the Apache License, Version 2.0.
+  Source: https://github.com/flashinfer-ai/flashinfer
+  Revision: 946200de1ae94fc93fdd0926f0a13afd1fa7f0f1 (0.7.0.post1)
+  Upstream path: flashinfer/gdn_kernels/
+  All 7 files are unmodified copies of that revision.
+
+hc/ and skinny/
+  Adapted from vLLM (Apache-2.0); see the SPDX headers and docstrings in
+  each file.
+
+The Apache-2.0 text ships as assets/kernels/licenses/Apache-2.0.txt.
+Revisions are also recorded in sources.lock.json at the repository root.
