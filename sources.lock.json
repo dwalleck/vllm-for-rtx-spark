@@ -10,6 +10,23 @@
     "commit": "8d36258ed111619ec40186c28bbb22f1c2c8c23f",
     "image_digest": "sha256:ed5df971ee2ffada90d8801609fbfe7ee21088f8964ae2b28d6d8cddae52945f"
   },
+  "b12x": {
+    "repository": "https://github.com/local-inference-lab/b12x",
+    "commit": "05d2c43b35c81e18743b9e30e377fde1d49e2a8c",
+    "commit_date": "2026-09-13",
+    "license": "Apache-2.0",
+    "upstream_status": "archived; continued at flashinfer-ai/flashinfer flashinfer/experimental/b12x",
+    "path": "src/kernels/cute/device/b12x",
+    "upstream_path": "b12x",
+    "verification": "438 of 438 files byte-identical to the upstream commit (git blob hashes), checked 2026-11"
+  },
+  "recover_ssm": {
+    "repository": "https://github.com/vllm-project/vllm",
+    "pull_request": 58863,
+    "upstream_status": "open-unmerged",
+    "head_at_investigation": "3694757f68bc9dc82f29be876a9de4c4da2b051a",
+    "scope": "RecoverSSM for Qwen GDN and the PLE short conv; local GDN/PLE adaptations, image base files sha256-checked"
+  },
   "csf": {
     "implementation": "original-cubin"
   },
@@ -163,6 +180,121 @@
       "sha256": "067b87594130d1858c90119879d355ea2a732aca93da2b4aef5b3146d3c1bf0a",
       "filename": "humming-2a83a065c399b5b5b4f8e3963044173c935ff4db.tar.gz",
       "kind": "sdist"
+    }
+  },
+  "committed_binaries": {
+    "note": "Hashes of the binaries as committed, recorded 2026-12-04 at upstream 4d46b3c. They identify the shipped files; they do not show that a rebuild from source reproduces them. Refresh these entries whenever a binary is rebuilt and committed.",
+    "files": {
+      "assets/kernels/lib/b12x.dll": {
+        "sha256": "ae658b8d41533914366c5959c352bd4bb15f9d70e6146115984ee1021effe5d1",
+        "bytes": 3833856,
+        "last_changed": "46cbf3e29b7f5d97269ba8c6c7197279b4b4c68a"
+      },
+      "assets/kernels/lib/gdn.dll": {
+        "sha256": "99a1b82ad3c8c48414da40bed30eb282ba3b3192d41ff3d8009801878ed6fc92",
+        "bytes": 606720,
+        "last_changed": "46cbf3e29b7f5d97269ba8c6c7197279b4b4c68a"
+      },
+      "assets/kernels/lib/hc.dll": {
+        "sha256": "45ec64ec29dc977d15ef863fdd4e9c0d044ccece4eee2dae8613e3eef0c5cb9d",
+        "bytes": 220672,
+        "last_changed": "46cbf3e29b7f5d97269ba8c6c7197279b4b4c68a"
+      },
+      "assets/kernels/lib/skinny.dll": {
+        "sha256": "e4dcc95459c0dece5f4118232daf0f2270ba9b088435eada41b0793f3b9896c6",
+        "bytes": 1646080,
+        "last_changed": "46cbf3e29b7f5d97269ba8c6c7197279b4b4c68a"
+      },
+      "assets/native/flashinfer_sampling.dll": {
+        "sha256": "602c2b5ccea90bdd57b4b96138eabf2a32a6bc266f44857258691f6b7ae32cec",
+        "bytes": 1587712,
+        "last_changed": "46cbf3e29b7f5d97269ba8c6c7197279b4b4c68a"
+      },
+      "assets/native/humming/in4linear.cubin": {
+        "sha256": "fca634daff7cce2cb6902aa09c271dedaadad35c5843c8ca4cc7727ac6b2d224",
+        "bytes": 80442,
+        "last_changed": "b550211b60ef6b8b5014ad00c589886fcf1a7a23"
+      },
+      "assets/native/humming/in4regular.cubin": {
+        "sha256": "e2faf2126d895d5da3f6b40cd311adb5d86ef90b0cb5fd751b863ac54585decc",
+        "bytes": 60100,
+        "last_changed": "b550211b60ef6b8b5014ad00c589886fcf1a7a23"
+      },
+      "assets/native/humming/out8.cubin": {
+        "sha256": "38de893d97d4c037852b39a564026c49628349db6e8fc67aad115e6daccbb903",
+        "bytes": 43192,
+        "last_changed": "b550211b60ef6b8b5014ad00c589886fcf1a7a23"
+      },
+      "assets/native/humming/out8_m16.cubin": {
+        "sha256": "1a1f77dd41cdb0bb7797a3ecddf29f35f8a3541fab6c46923cbcdea9265c41d0",
+        "bytes": 46192,
+        "last_changed": "b550211b60ef6b8b5014ad00c589886fcf1a7a23"
+      },
+      "assets/native/humming/repack4.cubin": {
+        "sha256": "5e4efd4728b8227ba148d90f5524c77fd78496ac2b323a44ab4f306a3c1b4f5d",
+        "bytes": 20694,
+        "last_changed": "b550211b60ef6b8b5014ad00c589886fcf1a7a23"
+      },
+      "assets/native/humming/repack8.cubin": {
+        "sha256": "71815df408c754060d8f0f2da576f8ef6e370f67fdd8b68b95eb62331fc53a40",
+        "bytes": 25366,
+        "last_changed": "b550211b60ef6b8b5014ad00c589886fcf1a7a23"
+      },
+      "assets/native/humming/vllm_spark_humming.dll": {
+        "sha256": "1df2c2d6392ba46f6b4e59ece24d9b723205881052ffd98e36c1a594adedf7fb",
+        "bytes": 311808,
+        "last_changed": "b550211b60ef6b8b5014ad00c589886fcf1a7a23"
+      },
+      "assets/native/marlin_csf.sm121a.cubin": {
+        "sha256": "c1bb55bca1818454d2888ddbd1fd3b0cbd85842006b7da12fec85a8b2f529219",
+        "bytes": 1748200,
+        "last_changed": "46cbf3e29b7f5d97269ba8c6c7197279b4b4c68a"
+      },
+      "assets/native/mbx_mtp.dll": {
+        "sha256": "fada31674c280106540fe4b3da6fdf60fd62ed6ad11fbbc759cacd796371f64e",
+        "bytes": 103424,
+        "last_changed": "46cbf3e29b7f5d97269ba8c6c7197279b4b4c68a"
+      },
+      "assets/native/mbx_original_csf_native_host.dll": {
+        "sha256": "d2c4bda2a7ff96737eac8e3413a35f889e1a32f102c8fb4c71932314fc37804b",
+        "bytes": 201728,
+        "last_changed": "46cbf3e29b7f5d97269ba8c6c7197279b4b4c68a"
+      },
+      "assets/native/mbx_ple_async.dll": {
+        "sha256": "4311cd1f5136ba48444944449e4aefb59ed4e586553a075eab15c35436c5e2ae",
+        "bytes": 128000,
+        "last_changed": "46cbf3e29b7f5d97269ba8c6c7197279b4b4c68a"
+      },
+      "assets/native/mbx_ple_nvme.dll": {
+        "sha256": "822d23869fbd5cb916bfbc1c4d332d3129378983b651634d6448248e0ce79d62",
+        "bytes": 156672,
+        "last_changed": "68c16334e84f4ca81ef9a9c04bbc11dbf3ac6d0d"
+      },
+      "assets/native/rtx_csf_decode.dll": {
+        "sha256": "2cea12bdfb9ad92b2fd44d98ee5c67c567e0c525ec45e9dac5ebfe6a718ec98b",
+        "bytes": 107008,
+        "last_changed": "68c16334e84f4ca81ef9a9c04bbc11dbf3ac6d0d"
+      },
+      "assets/native/rtx_csf_verify.dll": {
+        "sha256": "245fb0ab1def56477e84c8edd5ffbb5a678443126b328f98e6a0099048b3ca21",
+        "bytes": 249856,
+        "last_changed": "b550211b60ef6b8b5014ad00c589886fcf1a7a23"
+      },
+      "assets/native/rtx_hc_upmix.dll": {
+        "sha256": "028002528c369600b306015c1dcd2d73658a4de845c70c328cc746b985544e27",
+        "bytes": 49152,
+        "last_changed": "9f5b042bdd330d862aa6db9e6cfb2548c5393a8a"
+      },
+      "assets/native/rtx_head_fingerprint.dll": {
+        "sha256": "c7093699b7f7b18191b2f1958d260644960e58ef8934687a87bba06a0715b53f",
+        "bytes": 114176,
+        "last_changed": "68c16334e84f4ca81ef9a9c04bbc11dbf3ac6d0d"
+      },
+      "assets/native/rtx_lossless_head.dll": {
+        "sha256": "0f9e0f88f9f639395a335a4a25c63a27488f54d19d6d6a2c583f20e85d6d389e",
+        "bytes": 129024,
+        "last_changed": "68c16334e84f4ca81ef9a9c04bbc11dbf3ac6d0d"
+      }
     }
   }
 }
