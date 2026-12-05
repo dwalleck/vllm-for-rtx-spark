@@ -1,0 +1,349 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ctl="using:SparkMonitor.Controls">
+    <!-- The Monitor's look: a page of grouped cards in a narrow column, plain buttons that light up
+         under the pointer, capsule switches, and one accent, the vLLM mark's green. It follows the
+         system's light or dark appearance. -->
+    <Styles.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Dark">
+                    <SolidColorBrush x:Key="Bg" Color="#1E1E20" />
+                    <SolidColorBrush x:Key="SidebarBg" Color="#19191B" />
+                    <SolidColorBrush x:Key="BarBg" Color="#252528" />
+                    <SolidColorBrush x:Key="Card" Color="#10FFFFFF" />
+                    <SolidColorBrush x:Key="CardLine" Color="#14FFFFFF" />
+                    <SolidColorBrush x:Key="Well" Color="#0BFFFFFF" />
+                    <SolidColorBrush x:Key="Line" Color="#1FFFFFFF" />
+                    <SolidColorBrush x:Key="Text1" Color="#F2F2F4" />
+                    <SolidColorBrush x:Key="Text2" Color="#A3A3AA" />
+                    <SolidColorBrush x:Key="Text3" Color="#6E6E76" />
+                    <SolidColorBrush x:Key="Hover" Color="#14FFFFFF" />
+                    <SolidColorBrush x:Key="Pressed" Color="#24FFFFFF" />
+                    <SolidColorBrush x:Key="Track" Color="#14FFFFFF" />
+                    <SolidColorBrush x:Key="Pill" Color="#2BFFFFFF" />
+                    <SolidColorBrush x:Key="Control" Color="#1FFFFFFF" />
+                    <SolidColorBrush x:Key="ControlHover" Color="#2BFFFFFF" />
+                    <SolidColorBrush x:Key="ControlLine" Color="#00FFFFFF" />
+                    <SolidColorBrush x:Key="Accent" Color="#76B900" />
+                    <SolidColorBrush x:Key="AccentHover" Color="#86CC10" />
+                    <SolidColorBrush x:Key="OnAccent" Color="#0E1500" />
+                    <SolidColorBrush x:Key="AccentText" Color="#93D62A" />
+                    <SolidColorBrush x:Key="Danger" Color="#FF6B62" />
+                    <SolidColorBrush x:Key="Warn" Color="#FFD60A" />
+                    <SolidColorBrush x:Key="OnWarn" Color="#1E1E20" />
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="Light">
+                    <SolidColorBrush x:Key="Bg" Color="#F5F5F7" />
+                    <SolidColorBrush x:Key="SidebarBg" Color="#ECECEF" />
+                    <SolidColorBrush x:Key="BarBg" Color="#FBFBFC" />
+                    <SolidColorBrush x:Key="Card" Color="#0B000000" />
+                    <SolidColorBrush x:Key="CardLine" Color="#12000000" />
+                    <SolidColorBrush x:Key="Well" Color="#0A000000" />
+                    <SolidColorBrush x:Key="Line" Color="#1F000000" />
+                    <SolidColorBrush x:Key="Text1" Color="#1D1D1F" />
+                    <SolidColorBrush x:Key="Text2" Color="#6A6A70" />
+                    <SolidColorBrush x:Key="Text3" Color="#A0A0A6" />
+                    <SolidColorBrush x:Key="Hover" Color="#0F000000" />
+                    <SolidColorBrush x:Key="Pressed" Color="#1C000000" />
+                    <SolidColorBrush x:Key="Track" Color="#0F000000" />
+                    <SolidColorBrush x:Key="Pill" Color="#FFFFFF" />
+                    <SolidColorBrush x:Key="Control" Color="#FFFFFF" />
+                    <SolidColorBrush x:Key="ControlHover" Color="#F4F4F6" />
+                    <SolidColorBrush x:Key="ControlLine" Color="#24000000" />
+                    <SolidColorBrush x:Key="Accent" Color="#4C8400" />
+                    <SolidColorBrush x:Key="AccentHover" Color="#437500" />
+                    <SolidColorBrush x:Key="OnAccent" Color="#FFFFFF" />
+                    <SolidColorBrush x:Key="AccentText" Color="#417200" />
+                    <SolidColorBrush x:Key="Danger" Color="#D70015" />
+                    <SolidColorBrush x:Key="Warn" Color="#E6A100" />
+                    <SolidColorBrush x:Key="OnWarn" Color="#FFFFFF" />
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
+
+            <FontFamily x:Key="Sans">Segoe UI Variable Text, Segoe UI, Inter, sans-serif</FontFamily>
+            <FontFamily x:Key="Mono">Cascadia Mono, Consolas, monospace</FontFamily>
+
+            <!-- Icons, drawn in strokes on the grid of their size. -->
+            <StreamGeometry x:Key="IconCheck">M2,6.5 L5,9.5 L10.5,3</StreamGeometry>
+            <StreamGeometry x:Key="IconChevron">M2,1 L6,5 L2,9</StreamGeometry>
+            <StreamGeometry x:Key="IconClose">M1,1 L9,9 M9,1 L1,9</StreamGeometry>
+            <StreamGeometry x:Key="IconCopy">M4.5,4.5 H11.5 V12.5 H4.5 Z M2.5,9.5 H1.5 V1.5 H8.5 V2.5</StreamGeometry>
+            <StreamGeometry x:Key="IconLogs">M1.5,1.5 H14.5 V12.5 H1.5 Z M4.5,5 L7,7 L4.5,9 M8.5,9.5 H11.5</StreamGeometry>
+            <StreamGeometry x:Key="IconSearch">M9,5 A4,4 0 1 1 1,5 A4,4 0 1 1 9,5 M8,8 L11.5,11.5</StreamGeometry>
+            <StreamGeometry x:Key="IconMore">M3,7 A1.2,1.2 0 1 1 3,6.99 Z M8,7 A1.2,1.2 0 1 1 8,6.99 Z M13,7 A1.2,1.2 0 1 1 13,6.99 Z</StreamGeometry>
+            <StreamGeometry x:Key="IconWarning">F0 M7,1 L13.5,12.5 H0.5 Z M6.3,5 H7.7 V8.9 H6.3 Z M6.3,9.9 H7.7 V11.2 H6.3 Z</StreamGeometry>
+        </ResourceDictionary>
+    </Styles.Resources>
+
+    <Style Selector="Window">
+        <Setter Property="Background" Value="{DynamicResource Bg}" />
+        <Setter Property="Foreground" Value="{DynamicResource Text1}" />
+        <Setter Property="FontFamily" Value="{StaticResource Sans}" />
+        <Setter Property="FontSize" Value="13" />
+    </Style>
+
+    <!-- Text. -->
+    <Style Selector="TextBlock.title">
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="FontSize" Value="13" />
+    </Style>
+    <Style Selector="TextBlock.header">
+        <Setter Property="Margin" Value="10,0,10,10" />
+    </Style>
+    <Style Selector="TextBlock.callout">
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="Foreground" Value="{DynamicResource Text2}" />
+    </Style>
+    <Style Selector="TextBlock.sub">
+        <Setter Property="FontSize" Value="11.5" />
+        <Setter Property="Foreground" Value="{DynamicResource Text2}" />
+    </Style>
+    <Style Selector="TextBlock.secondary">
+        <Setter Property="Foreground" Value="{DynamicResource Text2}" />
+    </Style>
+    <Style Selector="TextBlock.tertiary">
+        <Setter Property="Foreground" Value="{DynamicResource Text3}" />
+    </Style>
+    <Style Selector="TextBlock.mono, SelectableTextBlock.mono">
+        <Setter Property="FontFamily" Value="{StaticResource Mono}" />
+    </Style>
+    <Style Selector="TextBlock.num">
+        <Setter Property="FontFeatures" Value="+tnum" />
+    </Style>
+
+    <!-- Cards. -->
+    <Style Selector="Border.card">
+        <Setter Property="Background" Value="{DynamicResource Card}" />
+        <Setter Property="CornerRadius" Value="11" />
+    </Style>
+    <Style Selector="Border.well">
+        <Setter Property="Background" Value="{DynamicResource Well}" />
+        <Setter Property="CornerRadius" Value="8" />
+    </Style>
+    <Style Selector="ctl|CardRows">
+        <Setter Property="LineBrush" Value="{DynamicResource CardLine}" />
+    </Style>
+    <Style Selector="Border.track">
+        <Setter Property="Background" Value="{DynamicResource Track}" />
+        <Setter Property="CornerRadius" Value="16" />
+        <Setter Property="Padding" Value="2" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+
+    <!-- Icons. -->
+    <Style Selector="Path.icon">
+        <Setter Property="Stroke" Value="{DynamicResource Text2}" />
+        <Setter Property="StrokeThickness" Value="1.3" />
+        <Setter Property="StrokeLineCap" Value="Round" />
+        <Setter Property="StrokeJoin" Value="Round" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Path.check">
+        <Setter Property="Stroke" Value="{DynamicResource AccentText}" />
+        <Setter Property="StrokeThickness" Value="1.8" />
+        <Setter Property="Opacity" Value="0" />
+    </Style>
+    <Style Selector="Path.check.shown">
+        <Setter Property="Opacity" Value="1" />
+    </Style>
+    <Style Selector="Path.warning">
+        <Setter Property="Fill" Value="{DynamicResource Warn}" />
+        <Setter Property="Data" Value="{StaticResource IconWarning}" />
+        <Setter Property="Width" Value="14" />
+        <Setter Property="Height" Value="13" />
+    </Style>
+
+    <!-- The server's light: gray while none runs, the accent while one does, pulsing while one
+         starts or stops, red where it failed. -->
+    <Style Selector="Ellipse.light">
+        <Setter Property="Width" Value="7" />
+        <Setter Property="Height" Value="7" />
+        <Setter Property="Fill" Value="{DynamicResource Text3}" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Ellipse.light.big">
+        <Setter Property="Width" Value="10" />
+        <Setter Property="Height" Value="10" />
+    </Style>
+    <Style Selector="Ellipse.light.on">
+        <Setter Property="Fill" Value="{DynamicResource Accent}" />
+    </Style>
+    <Style Selector="Ellipse.light.failed">
+        <Setter Property="Fill" Value="{DynamicResource Danger}" />
+    </Style>
+    <Style Selector="Ellipse.light.loading">
+        <Setter Property="Fill" Value="{DynamicResource Accent}" />
+        <Style.Animations>
+            <Animation Duration="0:0:0.9" IterationCount="INFINITE" PlaybackDirection="Alternate">
+                <KeyFrame Cue="0%">
+                    <Setter Property="Opacity" Value="1" />
+                </KeyFrame>
+                <KeyFrame Cue="100%">
+                    <Setter Property="Opacity" Value="0.25" />
+                </KeyFrame>
+            </Animation>
+        </Style.Animations>
+    </Style>
+
+    <!-- Buttons: one plain template, the looks by class. -->
+    <Style Selector="Button.hover, Button.plain, Button.prominent, Button.seg, Button.row, Button.icon, ToggleButton.row">
+        <Setter Property="Template">
+            <ControlTemplate>
+                <ContentPresenter Name="Body"
+                                  Background="{TemplateBinding Background}"
+                                  BorderBrush="{TemplateBinding BorderBrush}"
+                                  BorderThickness="{TemplateBinding BorderThickness}"
+                                  CornerRadius="{TemplateBinding CornerRadius}"
+                                  Padding="{TemplateBinding Padding}"
+                                  Content="{TemplateBinding Content}"
+                                  ContentTemplate="{TemplateBinding ContentTemplate}"
+                                  HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                  VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+            </ControlTemplate>
+        </Setter>
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{DynamicResource Text1}" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="MinHeight" Value="0" />
+        <Setter Property="MinWidth" Value="0" />
+        <Setter Property="Cursor" Value="Arrow" />
+        <Setter Property="RenderTransform" Value="none" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Button.hover:disabled, Button.plain:disabled, Button.prominent:disabled, Button.icon:disabled, Button.row:disabled, ToggleButton.row:disabled">
+        <Setter Property="Opacity" Value="0.4" />
+    </Style>
+
+    <Style Selector="Button.hover">
+        <Setter Property="Padding" Value="6,3" />
+        <Setter Property="CornerRadius" Value="7" />
+    </Style>
+    <Style Selector="Button.hover.tint">
+        <Setter Property="Foreground" Value="{DynamicResource AccentText}" />
+    </Style>
+    <Style Selector="Button.icon">
+        <Setter Property="Width" Value="28" />
+        <Setter Property="Height" Value="28" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="CornerRadius" Value="7" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Button.icon.small">
+        <Setter Property="Width" Value="22" />
+        <Setter Property="Height" Value="22" />
+    </Style>
+    <Style Selector="Button.row, ToggleButton.row">
+        <Setter Property="Padding" Value="8,4" />
+        <Setter Property="Margin" Value="-8,-4" />
+        <Setter Property="CornerRadius" Value="7" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    </Style>
+    <Style Selector="Button.hover:pointerover, Button.icon:pointerover, Button.row:pointerover, ToggleButton.row:pointerover">
+        <Setter Property="Background" Value="{DynamicResource Hover}" />
+    </Style>
+    <Style Selector="Button.hover:pressed, Button.icon:pressed, Button.row:pressed, ToggleButton.row:pressed">
+        <Setter Property="Background" Value="{DynamicResource Pressed}" />
+    </Style>
+    <Style Selector="ToggleButton.row Path.chevron">
+        <Setter Property="RenderTransform" Value="rotate(0deg)" />
+        <Setter Property="Transitions">
+            <Transitions>
+                <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.15" />
+            </Transitions>
+        </Setter>
+    </Style>
+    <Style Selector="ToggleButton.row:checked Path.chevron">
+        <Setter Property="RenderTransform" Value="rotate(90deg)" />
+    </Style>
+
+    <Style Selector="Button.plain, Button.prominent">
+        <Setter Property="Padding" Value="12,5" />
+        <Setter Property="CornerRadius" Value="7" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Button.plain">
+        <Setter Property="Background" Value="{DynamicResource Control}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource ControlLine}" />
+        <Setter Property="BorderThickness" Value="1" />
+    </Style>
+    <Style Selector="Button.plain:pointerover">
+        <Setter Property="Background" Value="{DynamicResource ControlHover}" />
+    </Style>
+    <Style Selector="Button.prominent">
+        <Setter Property="Background" Value="{DynamicResource Accent}" />
+        <Setter Property="Foreground" Value="{DynamicResource OnAccent}" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+    </Style>
+    <Style Selector="Button.prominent:pointerover">
+        <Setter Property="Background" Value="{DynamicResource AccentHover}" />
+    </Style>
+    <Style Selector="Button.large">
+        <Setter Property="Padding" Value="16,7" />
+        <Setter Property="CornerRadius" Value="8" />
+    </Style>
+
+    <!-- A switch's segments, in a track; the picked one on a pill. -->
+    <Style Selector="Button.seg">
+        <Setter Property="Height" Value="28" />
+        <Setter Property="Padding" Value="14,0" />
+        <Setter Property="CornerRadius" Value="14" />
+        <Setter Property="FontWeight" Value="Medium" />
+        <Setter Property="Foreground" Value="{DynamicResource Text2}" />
+    </Style>
+    <Style Selector="Button.seg.small">
+        <Setter Property="Height" Value="24" />
+        <Setter Property="Padding" Value="11,0" />
+        <Setter Property="CornerRadius" Value="12" />
+        <Setter Property="FontSize" Value="12" />
+    </Style>
+    <Style Selector="Button.seg:pointerover">
+        <Setter Property="Background" Value="{DynamicResource Hover}" />
+    </Style>
+    <Style Selector="Button.seg.picked">
+        <Setter Property="Background" Value="{DynamicResource Pill}" />
+        <Setter Property="Foreground" Value="{DynamicResource Text1}" />
+    </Style>
+
+    <!-- The Requests list. -->
+    <Style Selector="ListBox.requests">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Padding" Value="8,0,8,8" />
+    </Style>
+    <Style Selector="ListBox.requests ListBoxItem">
+        <Setter Property="Template">
+            <ControlTemplate>
+                <ContentPresenter Name="Body"
+                                  Background="{TemplateBinding Background}"
+                                  CornerRadius="7"
+                                  Padding="{TemplateBinding Padding}"
+                                  Content="{TemplateBinding Content}"
+                                  ContentTemplate="{TemplateBinding ContentTemplate}" />
+            </ControlTemplate>
+        </Setter>
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Padding" Value="10,7" />
+        <Setter Property="Margin" Value="0,1" />
+        <Setter Property="MinHeight" Value="0" />
+    </Style>
+    <Style Selector="ListBox.requests ListBoxItem:pointerover">
+        <Setter Property="Background" Value="{DynamicResource Hover}" />
+    </Style>
+    <Style Selector="ListBox.requests ListBoxItem:selected">
+        <Setter Property="Background" Value="{DynamicResource Pressed}" />
+    </Style>
+
+    <Style Selector="ProgressBar">
+        <Setter Property="Foreground" Value="{DynamicResource Accent}" />
+        <Setter Property="Background" Value="{DynamicResource Track}" />
+        <Setter Property="MinHeight" Value="4" />
+        <Setter Property="Height" Value="4" />
+        <Setter Property="CornerRadius" Value="2" />
+    </Style>
+</Styles>

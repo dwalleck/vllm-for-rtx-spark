@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="SparkMonitor.Tests/SparkMonitor.Tests.csproj" />
+  <Project Path="SparkMonitor/SparkMonitor.csproj" />
+</Solution>

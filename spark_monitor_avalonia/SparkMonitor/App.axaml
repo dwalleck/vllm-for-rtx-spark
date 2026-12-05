@@ -1,0 +1,23 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="SparkMonitor.App"
+             Name="vLLM Monitor"
+             RequestedThemeVariant="Default">
+    <Application.Styles>
+        <Fluent2Theme />
+        <StyleInclude Source="avares://SparkMonitor/Theme/Theme.axaml" />
+    </Application.Styles>
+
+    <TrayIcon.Icons>
+        <TrayIcons>
+            <TrayIcon Icon="avares://SparkMonitor/Assets/monitor.ico" ToolTipText="vLLM Monitor" Clicked="OpenClicked">
+                <TrayIcon.Menu>
+                    <NativeMenu>
+                        <NativeMenuItem Header="Open Monitor" Click="OpenClicked" />
+                        <NativeMenuItem Header="Exit Monitor" Click="ExitClicked" />
+                    </NativeMenu>
+                </TrayIcon.Menu>
+            </TrayIcon>
+        </TrayIcons>
+    </TrayIcon.Icons>
+</Application>

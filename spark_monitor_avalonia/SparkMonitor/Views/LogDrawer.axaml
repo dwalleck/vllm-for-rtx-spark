@@ -1,0 +1,33 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:SparkMonitor.ViewModels"
+             x:Class="SparkMonitor.Views.LogDrawer"
+             x:DataType="vm:MainViewModel">
+    <!-- The drawer under the window's parts: the server's log, the Monitor's events, and what the
+         Monitor itself has to say. Its top edge drags to size it. -->
+    <Border Background="{DynamicResource Bg}" BorderBrush="{DynamicResource Line}" BorderThickness="0,1,0,0">
+        <Grid RowDefinitions="Auto,*">
+            <Grid ColumnDefinitions="Auto,*,Auto" Height="38" Margin="12,0,8,0">
+                <Border Classes="track">
+                    <StackPanel Orientation="Horizontal" Spacing="2">
+                        <Button Classes="seg small" Classes.picked="{Binding IsServerLog}" Content="Server"
+                                Command="{Binding ShowLogCommand}" CommandParameter="Server" />
+                        <Button Classes="seg small" Classes.picked="{Binding IsEventLog}" Content="Events"
+                                Command="{Binding ShowLogCommand}" CommandParameter="Events" />
+                        <Button Classes="seg small" Classes.picked="{Binding IsMonitorLog}" Content="Monitor"
+                                Command="{Binding ShowLogCommand}" CommandParameter="Monitor" />
+                    </StackPanel>
+                </Border>
+                <Button Grid.Column="2" Classes="icon" Command="{Binding ToggleDrawerCommand}" ToolTip.Tip="Hide Logs (Ctrl+J)"
+                        AutomationProperties.Name="Hide Logs" VerticalAlignment="Center">
+                    <Path Classes="icon" Data="{StaticResource IconClose}" Width="10" Height="10" />
+                </Button>
+            </Grid>
+            <Border Name="Grip" Height="6" VerticalAlignment="Top" Background="Transparent" Cursor="SizeNorthSouth" />
+            <ScrollViewer Name="Scroll" Grid.Row="1" HorizontalScrollBarVisibility="Auto">
+                <SelectableTextBlock Name="Log" Classes="mono" FontSize="12" LineHeight="18" Margin="14,2,14,10"
+                                     Text="{Binding LogText}" />
+            </ScrollViewer>
+        </Grid>
+    </Border>
+</UserControl>

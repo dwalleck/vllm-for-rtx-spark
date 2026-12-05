@@ -1,0 +1,275 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:SparkMonitor.ViewModels"
+             xmlns:ctl="using:SparkMonitor.Controls"
+             x:Class="SparkMonitor.Views.ServerView"
+             x:DataType="vm:MainViewModel">
+    <!-- The Server: what the model that runs has done, anything that needs saying, the models and
+         profiles to pick from and their files, in a column of cards; under them all, what runs,
+         with Start, Stop and Restart. -->
+    <Grid RowDefinitions="*,Auto">
+        <ScrollViewer>
+            <StackPanel MaxWidth="640" Margin="20" Spacing="20">
+
+                <StackPanel IsVisible="{Binding ShowActivity}">
+                    <TextBlock Classes="title header" Text="Activity" />
+                    <Border Classes="card">
+                        <ctl:CardRows>
+                            <ItemsControl ItemsSource="{Binding ActivityFigures}" Margin="0,6">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <UniformGrid Rows="1" />
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                            </ItemsControl>
+                            <StackPanel>
+                                <ToggleButton Classes="row" IsChecked="{Binding RequestsOpen}">
+                                    <StackPanel Orientation="Horizontal" Spacing="7">
+                                        <Path Classes="icon chevron" Data="{StaticResource IconChevron}" Width="8" Height="10" />
+                                        <TextBlock Text="Requests" />
+                                        <TextBlock Classes="callout num" Text="{Binding RequestTotals}" VerticalAlignment="Center" />
+                                    </StackPanel>
+                                </ToggleButton>
+                                <Border Classes="well" Height="180" Margin="0,12,0,0" IsVisible="{Binding RequestsOpen}">
+                                    <Panel>
+                                        <TextBlock Classes="callout tertiary" Text="No requests yet." Margin="12,12"
+                                                   IsVisible="{Binding NoRequests}" />
+                                        <ScrollViewer>
+                                            <ItemsControl ItemsSource="{Binding Requests}" Margin="10,8">
+                                                <ItemsControl.ItemTemplate>
+                                                    <DataTemplate x:DataType="vm:RequestItem">
+                                                        <Button Classes="row" Margin="-6,0" Padding="6,0" Height="24"
+                                                                Command="{Binding $parent[ItemsControl].((vm:MainViewModel)DataContext).OpenRequestCommand}"
+                                                                CommandParameter="{Binding}" ToolTip.Tip="{Binding Id}">
+                                                            <Grid ColumnDefinitions="62,Auto,Auto,*">
+                                                                <TextBlock Classes="sub tertiary num" Text="{Binding Time}" VerticalAlignment="Center" />
+                                                                <Ellipse Grid.Column="1" Classes="light" Classes.loading="{Binding Active}"
+                                                                         Classes.failed="{Binding Failed}" Width="6" Height="6" Margin="0,0,8,0" />
+                                                                <TextBlock Grid.Column="2" Classes="num" FontSize="12" Text="{Binding Headline}"
+                                                                           VerticalAlignment="Center" />
+                                                                <TextBlock Grid.Column="3" Classes="callout num" Text="{Binding Facts}" Margin="8,0,0,0"
+                                                                           TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                                                            </Grid>
+                                                        </Button>
+                                                    </DataTemplate>
+                                                </ItemsControl.ItemTemplate>
+                                            </ItemsControl>
+                                        </ScrollViewer>
+                                    </Panel>
+                                </Border>
+                            </StackPanel>
+                        </ctl:CardRows>
+                    </Border>
+                </StackPanel>
+
+                <Border Classes="card" IsVisible="{Binding ShowNotices}">
+                    <ctl:CardRows>
+                        <Grid ColumnDefinitions="Auto,*,Auto,Auto" IsVisible="{Binding ShowNotice}" Margin="0,4">
+                            <Path Classes="warning" VerticalAlignment="Top" Margin="0,2,10,0" />
+                            <StackPanel Grid.Column="1" Spacing="4">
+                                <TextBlock Classes="title" Text="{Binding NoticeTitle}" TextWrapping="Wrap" />
+                                <SelectableTextBlock Text="{Binding NoticeMessage}" FontSize="12" Foreground="{DynamicResource Text2}"
+                                                     TextWrapping="Wrap" MaxLines="4" TextTrimming="CharacterEllipsis"
+                                                     ToolTip.Tip="{Binding NoticeMessage}" />
+                            </StackPanel>
+                            <Button Grid.Column="2" Classes="plain" Content="Show Log" Margin="12,0,0,0" VerticalAlignment="Top"
+                                    Command="{Binding ShowLogCommand}" CommandParameter="Server" />
+                            <Button Grid.Column="3" Classes="icon small" Margin="6,2,0,0" VerticalAlignment="Top"
+                                    IsVisible="{Binding NoticeDismissable}" Command="{Binding DismissNoticeCommand}"
+                                    ToolTip.Tip="Dismiss" AutomationProperties.Name="Dismiss">
+                                <Path Classes="icon" Data="{StaticResource IconClose}" Width="10" Height="10" />
+                            </Button>
+                        </Grid>
+                        <StackPanel Spacing="9" IsVisible="{Binding IsStarting}" Margin="0,4">
+                            <TextBlock Classes="title" Text="{Binding StartingTitle}" />
+                            <ProgressBar IsIndeterminate="True" />
+                            <TextBlock Classes="callout" Text="{Binding StartingMessage}" TextTrimming="CharacterEllipsis" />
+                        </StackPanel>
+                        <StackPanel Spacing="9" IsVisible="{Binding IsDownloading}" Margin="0,4">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <TextBlock Classes="title" Text="{Binding DownloadTitle}" VerticalAlignment="Center" />
+                                <Button Grid.Column="1" Classes="plain" Content="Cancel" Command="{Binding DownloadCommand}"
+                                        IsEnabled="{Binding DownloadEnabled}" />
+                            </Grid>
+                            <ProgressBar Value="{Binding DownloadPercent}" IsIndeterminate="{Binding DownloadIndeterminate}" />
+                            <TextBlock Classes="callout num" Text="{Binding DownloadMessage}" TextTrimming="CharacterEllipsis" />
+                        </StackPanel>
+                    </ctl:CardRows>
+                </Border>
+
+                <StackPanel IsVisible="{Binding Loaded}">
+                    <TextBlock Classes="title header" Text="Model" />
+                    <Border Classes="card">
+                        <ItemsControl ItemsSource="{Binding Models}" IsHitTestVisible="{Binding CanSelect}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <ctl:CardRows />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:ModelItem">
+                                    <Button Classes="row"
+                                            Command="{Binding $parent[ItemsControl].((vm:MainViewModel)DataContext).SelectModelCommand}"
+                                            CommandParameter="{Binding}">
+                                        <Grid ColumnDefinitions="*,Auto,Auto">
+                                            <StackPanel Spacing="2">
+                                                <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" />
+                                                <TextBlock Classes="callout" Text="{Binding Detail}" TextTrimming="CharacterEllipsis" />
+                                            </StackPanel>
+                                            <TextBlock Grid.Column="1" Classes="secondary" Text="{Binding Phase}" VerticalAlignment="Center"
+                                                       Margin="12,0" />
+                                            <Path Grid.Column="2" Classes="icon check" Classes.shown="{Binding Selected}"
+                                                  Data="{StaticResource IconCheck}" Width="12" Height="12" Margin="0,0,2,0" />
+                                        </Grid>
+                                    </Button>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </Border>
+                </StackPanel>
+
+                <StackPanel IsVisible="{Binding Loaded}">
+                    <TextBlock Classes="title header" Text="Profile" />
+                    <Border Classes="card">
+                        <ItemsControl ItemsSource="{Binding Profiles}" IsHitTestVisible="{Binding CanSelect}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <ctl:CardRows />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:ProfileItem">
+                                    <Button Classes="row" ToolTip.Tip="{Binding Id}"
+                                            Command="{Binding $parent[ItemsControl].((vm:MainViewModel)DataContext).SelectProfileCommand}"
+                                            CommandParameter="{Binding}">
+                                        <Grid ColumnDefinitions="Auto,*,Auto,Auto">
+                                            <Path Classes="warning" IsVisible="{Binding Broken}" VerticalAlignment="Center" Margin="0,0,10,0" />
+                                            <StackPanel Grid.Column="1" Spacing="2">
+                                                <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" />
+                                                <TextBlock Classes="callout num" Text="{Binding Detail}" TextWrapping="Wrap" />
+                                            </StackPanel>
+                                            <TextBlock Grid.Column="2" Classes="secondary" Text="{Binding Phase}" VerticalAlignment="Center"
+                                                       Margin="12,0" />
+                                            <Path Grid.Column="3" Classes="icon check" Classes.shown="{Binding Selected}"
+                                                  Data="{StaticResource IconCheck}" Width="12" Height="12" Margin="0,0,2,0" />
+                                        </Grid>
+                                    </Button>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </Border>
+                    <TextBlock Classes="sub" Margin="10,10,10,0" TextWrapping="Wrap" IsVisible="{Binding HasSelectHint}"
+                               Text="{Binding SelectHint}" />
+                </StackPanel>
+
+                <StackPanel IsVisible="{Binding Loaded}">
+                    <TextBlock Classes="title header" Text="Model Files" />
+                    <Border Classes="card">
+                        <ctl:CardRows>
+                            <Grid ColumnDefinitions="*,Auto">
+                                <StackPanel Spacing="2" VerticalAlignment="Center">
+                                    <TextBlock Classes="num" Text="{Binding WeightsText}" />
+                                    <TextBlock Classes="callout" Text="{Binding WeightsDetail}" TextTrimming="CharacterEllipsis"
+                                               ToolTip.Tip="{Binding WeightsDetail}" />
+                                </StackPanel>
+                                <Button Grid.Column="1" Classes="plain" Content="{Binding DownloadText}" Margin="16,0,0,0"
+                                        VerticalAlignment="Center" Command="{Binding DownloadCommand}" IsEnabled="{Binding DownloadEnabled}" />
+                            </Grid>
+                            <Grid ColumnDefinitions="*,Auto">
+                                <StackPanel Spacing="2" VerticalAlignment="Center">
+                                    <TextBlock Text="Storage" />
+                                    <StackPanel Orientation="Horizontal" Spacing="6">
+                                        <TextBlock Classes="callout" Text="{Binding StorageText}" TextTrimming="CharacterEllipsis" />
+                                        <TextBlock Classes="callout tertiary num" Text="{Binding StorageDetail}" />
+                                    </StackPanel>
+                                </StackPanel>
+                                <Button Grid.Column="1" Classes="plain" Content="Change…" Margin="16,0,0,0" VerticalAlignment="Center"
+                                        Command="{Binding ChangeStorageCommand}" IsEnabled="{Binding CanChangeFiles}" />
+                            </Grid>
+                            <Grid ColumnDefinitions="*,Auto">
+                                <StackPanel Spacing="2" VerticalAlignment="Center">
+                                    <TextBlock Text="Weights already on this PC" />
+                                    <TextBlock Classes="callout" Text="Use a folder that holds this model’s weights instead of downloading them."
+                                               TextWrapping="Wrap" />
+                                </StackPanel>
+                                <Button Grid.Column="1" Classes="plain" Content="Choose Folder…" Margin="16,0,0,0" VerticalAlignment="Center"
+                                        Command="{Binding ImportFolderCommand}" IsEnabled="{Binding CanChangeFiles}" />
+                            </Grid>
+                        </ctl:CardRows>
+                    </Border>
+                    <TextBlock Classes="sub" Margin="10,10,10,0" TextWrapping="Wrap" Text="{Binding HardwareText}" LineHeight="17" />
+                </StackPanel>
+
+                <StackPanel IsVisible="{Binding Loaded}">
+                    <TextBlock Classes="title header" Text="Configuration" />
+                    <Border Classes="card">
+                        <ctl:CardRows>
+                            <StackPanel>
+                                <ToggleButton Classes="row" IsChecked="{Binding YamlOpen}">
+                                    <Grid ColumnDefinitions="Auto,Auto,*">
+                                        <Path Classes="icon chevron" Data="{StaticResource IconChevron}" Width="8" Height="10" />
+                                        <TextBlock Grid.Column="1" Text="Profile YAML" Margin="7,0" />
+                                        <TextBlock Grid.Column="2" Classes="callout" Text="{Binding YamlPath}" TextTrimming="PathSegmentEllipsis"
+                                                   VerticalAlignment="Center" />
+                                    </Grid>
+                                </ToggleButton>
+                                <Border Classes="well" Margin="0,12,0,0" MaxHeight="320" IsVisible="{Binding YamlOpen}">
+                                    <ScrollViewer HorizontalScrollBarVisibility="Auto">
+                                        <SelectableTextBlock Classes="mono" FontSize="12" Margin="12,10" Text="{Binding YamlText}" />
+                                    </ScrollViewer>
+                                </Border>
+                            </StackPanel>
+                            <StackPanel IsVisible="{Binding HasRunningConfig}">
+                                <ToggleButton Classes="row" IsChecked="{Binding RunningConfigOpen}">
+                                    <StackPanel Orientation="Horizontal" Spacing="7">
+                                        <Path Classes="icon chevron" Data="{StaticResource IconChevron}" Width="8" Height="10" />
+                                        <TextBlock Text="Running Configuration" />
+                                        <TextBlock Classes="callout" Text="What the server that runs was started with" VerticalAlignment="Center" />
+                                    </StackPanel>
+                                </ToggleButton>
+                                <ItemsControl ItemsSource="{Binding RunningConfig}" Margin="15,10,0,0" IsVisible="{Binding RunningConfigOpen}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate x:DataType="vm:ConfigRow">
+                                            <Grid ColumnDefinitions="190,*" Margin="0,3">
+                                                <TextBlock Classes="callout" Text="{Binding Name}" />
+                                                <SelectableTextBlock Grid.Column="1" Classes="mono" FontSize="12" Text="{Binding Value}"
+                                                                     TextWrapping="Wrap" />
+                                            </Grid>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </ctl:CardRows>
+                    </Border>
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- The control bar: the model that runs, or the one picked, what it does, and what to do next. -->
+        <Border Grid.Row="1" Background="{DynamicResource BarBg}" BorderBrush="{DynamicResource Line}" BorderThickness="0,1,0,0">
+            <Grid MaxWidth="600" Margin="30,12" ColumnDefinitions="Auto,*,Auto">
+                <Ellipse Classes="light big" Classes.on="{Binding LightOn}" Classes.loading="{Binding LightLoading}"
+                         Classes.failed="{Binding LightFailed}" />
+                <StackPanel Grid.Column="1" Margin="12,0" Spacing="2" VerticalAlignment="Center" ClipToBounds="True">
+                    <TextBlock Classes="title" FontSize="14" Text="{Binding BarTitle}" TextTrimming="CharacterEllipsis" />
+                    <StackPanel Orientation="Horizontal" Spacing="4">
+                        <TextBlock Classes="callout num" Text="{Binding BarDetail}" VerticalAlignment="Center" />
+                        <Button Classes="icon small" IsVisible="{Binding CanCopy}" Command="{Binding CopyEndpointCommand}"
+                                ToolTip.Tip="{Binding Endpoint, StringFormat='Copy API address: {0}'}"
+                                AutomationProperties.Name="Copy API address">
+                            <Path Classes="icon" Data="{StaticResource IconCopy}" Width="13" Height="14" />
+                        </Button>
+                    </StackPanel>
+                </StackPanel>
+                <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                    <Button Classes="plain large" Content="Restart" IsVisible="{Binding ShowRestart}"
+                            IsEnabled="{Binding RestartEnabled}" Command="{Binding RestartCommand}" />
+                    <Button Classes="plain large" Content="Stop" IsVisible="{Binding ShowStop}" IsEnabled="{Binding StopEnabled}"
+                            Command="{Binding StopCommand}" />
+                    <Button Classes="prominent large" Content="{Binding PrimaryText}" IsVisible="{Binding ShowPrimary}"
+                            IsEnabled="{Binding PrimaryEnabled}" Command="{Binding PrimaryCommand}" />
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

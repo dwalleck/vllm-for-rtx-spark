@@ -1,0 +1,145 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:SparkMonitor.ViewModels"
+             xmlns:ctl="using:SparkMonitor.Controls"
+             x:Class="SparkMonitor.Views.RequestsView"
+             x:DataType="vm:MainViewModel">
+    <!-- The Requests: the server's recent ones in a sidebar, to search and filter, and beside it
+         the one picked: how long each of its steps took, its tokens, and its text. -->
+    <Grid ColumnDefinitions="330,Auto,*">
+        <Border Background="{DynamicResource SidebarBg}">
+            <Grid RowDefinitions="Auto,Auto,*">
+                <TextBox Name="SearchBox" Margin="12,12,12,8" PlaceholderText="Search requests" Text="{Binding Search}" CornerRadius="7">
+                    <TextBox.InnerLeftContent>
+                        <Path Classes="icon" Data="{StaticResource IconSearch}" Width="13" Height="13" Margin="9,0,0,0" />
+                    </TextBox.InnerLeftContent>
+                </TextBox>
+                <Grid Grid.Row="1" ColumnDefinitions="Auto,*" Margin="12,0,14,8">
+                    <ComboBox ItemsSource="{Binding StatusFilters}" SelectedIndex="{Binding StatusFilter}" MinWidth="140" CornerRadius="7"
+                              AutomationProperties.Name="Request status" />
+                    <TextBlock Grid.Column="1" Classes="sub num" Text="{Binding ResultCount}" HorizontalAlignment="Right"
+                               VerticalAlignment="Center" />
+                </Grid>
+                <ListBox Grid.Row="2" Classes="requests" ItemsSource="{Binding Visible}" SelectedItem="{Binding Selected}">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate x:DataType="vm:RequestItem">
+                            <Grid ColumnDefinitions="Auto,*,Auto" RowDefinitions="Auto,Auto" ToolTip.Tip="{Binding Id}">
+                                <Ellipse Classes="light" Classes.loading="{Binding Active}" Classes.failed="{Binding Failed}"
+                                         Width="6" Height="6" Margin="0,0,8,0" />
+                                <TextBlock Grid.Column="1" Classes="mono" FontSize="12" Text="{Binding ShortId}" TextTrimming="CharacterEllipsis" />
+                                <TextBlock Grid.Column="2" Classes="sub tertiary num" Text="{Binding Time}" Margin="8,0,0,0"
+                                           VerticalAlignment="Center" />
+                                <Grid Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" ColumnDefinitions="Auto,*" Margin="0,3,0,0">
+                                    <TextBlock Classes="num" FontSize="12" Text="{Binding Headline}" />
+                                    <TextBlock Grid.Column="1" Classes="callout num" Text="{Binding Facts}" Margin="6,0,0,0"
+                                               TextTrimming="CharacterEllipsis" />
+                                </Grid>
+                            </Grid>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+                <TextBlock Grid.Row="2" Classes="callout tertiary" Text="{Binding EmptyText}" IsVisible="{Binding NoneVisible}"
+                           Margin="22,10" />
+            </Grid>
+        </Border>
+        <Border Grid.Column="1" Width="1" Background="{DynamicResource Line}" />
+
+        <Panel Grid.Column="2">
+            <StackPanel IsVisible="{Binding !HasSelection}" HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="4">
+                <TextBlock Classes="title" Text="No Request Selected" HorizontalAlignment="Center" />
+                <TextBlock Classes="callout" Text="Pick a request to see how long its steps took, and its text."
+                           HorizontalAlignment="Center" />
+            </StackPanel>
+
+            <Grid IsVisible="{Binding HasSelection}" RowDefinitions="Auto,*">
+                <Grid ColumnDefinitions="*,Auto,Auto" Margin="30,16,18,12">
+                    <StackPanel Spacing="3">
+                        <SelectableTextBlock Classes="mono" FontSize="14" FontWeight="SemiBold" Text="{Binding Selected.Id}"
+                                             TextTrimming="CharacterEllipsis" />
+                        <TextBlock Classes="callout num" Text="{Binding DetailMeta}" TextWrapping="Wrap" />
+                    </StackPanel>
+                    <Button Grid.Column="1" Classes="icon" VerticalAlignment="Top" Command="{Binding CopyRequestIdCommand}"
+                            ToolTip.Tip="Copy request ID" AutomationProperties.Name="Copy request ID">
+                        <Path Classes="icon" Data="{StaticResource IconCopy}" Width="13" Height="14" />
+                    </Button>
+                    <Button Grid.Column="2" Classes="icon" VerticalAlignment="Top" Command="{Binding CloseDetailCommand}"
+                            ToolTip.Tip="Close (Esc)" AutomationProperties.Name="Close request" HotKey="Escape">
+                        <Path Classes="icon" Data="{StaticResource IconClose}" Width="10" Height="10" />
+                    </Button>
+                </Grid>
+
+                <ScrollViewer Grid.Row="1">
+                    <StackPanel Margin="20,0,20,20" Spacing="20" MaxWidth="760">
+                        <Border Classes="card" IsVisible="{Binding HasDetailError}">
+                            <ctl:CardRows>
+                                <Grid ColumnDefinitions="Auto,*" Margin="0,4">
+                                    <Path Classes="warning" VerticalAlignment="Top" Margin="0,2,10,0" />
+                                    <StackPanel Grid.Column="1" Spacing="4">
+                                        <TextBlock Classes="title" Text="This request failed" />
+                                        <SelectableTextBlock Text="{Binding DetailError}" FontSize="12" Foreground="{DynamicResource Text2}"
+                                                             TextWrapping="Wrap" />
+                                    </StackPanel>
+                                </Grid>
+                            </ctl:CardRows>
+                        </Border>
+
+                        <Border Classes="card">
+                            <ctl:CardRows>
+                                <ItemsControl ItemsSource="{Binding TimingFigures}" Margin="0,6">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <UniformGrid Rows="1" />
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                </ItemsControl>
+                                <ItemsControl ItemsSource="{Binding TokenFigures}" Margin="0,6">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <UniformGrid Rows="1" />
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                </ItemsControl>
+                            </ctl:CardRows>
+                        </Border>
+
+                        <StackPanel>
+                            <Grid ColumnDefinitions="*,Auto" Margin="10,0,0,10">
+                                <TextBlock Classes="title" Text="Text" VerticalAlignment="Center" />
+                                <Border Grid.Column="1" Classes="track">
+                                    <StackPanel Orientation="Horizontal" Spacing="2">
+                                        <Button Classes="seg small" Classes.picked="{Binding IsContent}" Content="Content"
+                                                Command="{Binding ShowContentTabCommand}" />
+                                        <Button Classes="seg small" Classes.picked="{Binding IsJson}" Content="JSON"
+                                                Command="{Binding ShowJsonTabCommand}" />
+                                    </StackPanel>
+                                </Border>
+                            </Grid>
+                            <Border Classes="card" IsVisible="{Binding IsContent}">
+                                <ctl:CardRows>
+                                    <StackPanel Spacing="8">
+                                        <TextBlock Classes="sub" FontWeight="SemiBold" Text="Prompt" />
+                                        <ScrollViewer MaxHeight="300">
+                                            <SelectableTextBlock Classes="mono" FontSize="12" LineHeight="18" TextWrapping="Wrap"
+                                                                 Text="{Binding PromptText}" />
+                                        </ScrollViewer>
+                                    </StackPanel>
+                                    <StackPanel Spacing="8">
+                                        <TextBlock Classes="sub" FontWeight="SemiBold" Text="Response" />
+                                        <ScrollViewer MaxHeight="300">
+                                            <SelectableTextBlock FontSize="13" LineHeight="20" TextWrapping="Wrap" Text="{Binding ResponseText}" />
+                                        </ScrollViewer>
+                                    </StackPanel>
+                                </ctl:CardRows>
+                            </Border>
+                            <Border Classes="card" IsVisible="{Binding IsJson}">
+                                <ScrollViewer MaxHeight="620" HorizontalScrollBarVisibility="Auto">
+                                    <SelectableTextBlock Classes="mono" FontSize="12" LineHeight="18" Margin="12,10" Text="{Binding JsonText}" />
+                                </ScrollViewer>
+                            </Border>
+                        </StackPanel>
+                    </StackPanel>
+                </ScrollViewer>
+            </Grid>
+        </Panel>
+    </Grid>
+</UserControl>
